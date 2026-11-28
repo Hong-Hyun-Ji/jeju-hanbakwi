@@ -257,3 +257,112 @@ class Status(BaseModel):
     ai: Literal["ai", "rule"]
     login: Literal["on", "off"]
     photos: int
+
+
+# ---------- 기업 주제 (routers/topics.py) ----------
+class Topic(BaseModel):
+    """기업이 낸 주제 하나와, 그것을 푼 샘플 기능의 이름."""
+    id: Literal["coast", "global", "local"]
+    company: str
+    field: str
+    question: str
+    title: str
+    summary: str
+
+
+class CoastSpot(Spot):
+    kind: Literal["포구 · 항", "해변", "해안 명소"]
+    section: Literal["north", "east", "south", "west"]
+
+
+class CoastSection(BaseModel):
+    id: Literal["north", "east", "south", "west"]
+    label: str
+    count: int
+
+
+class CoastTour(BaseModel):
+    """해안 한 바퀴. items 는 북쪽에서 시작해 시계 방향 순서입니다."""
+    sections: list[CoastSection]
+    kinds: list[str]
+    items: list[CoastSpot]
+
+
+class GuideText(BaseModel):
+    title: str
+    body: str
+
+
+class GuideLang(BaseModel):
+    code: str
+    label: str
+
+
+class GuidePick(BaseModel):
+    theme: str
+    name: str
+    blurb: str
+    spot: Spot | None = None   # DB 에서 같은 이름을 못 찾았으면 None (글만 보여 줍니다)
+
+
+class QuizOption(BaseModel):
+    theme: str
+    label: str
+
+
+class QuizQuestion(BaseModel):
+    id: str
+    text: str
+    options: list[QuizOption]
+
+
+class GlobalGuide(BaseModel):
+    """외국인용 소개 한 벌. 모든 글이 lang 으로 되어 있습니다."""
+    lang: str
+    langs: list[GuideLang]
+    labels: dict[str, str]    # 화면의 제목 · 단추 글자
+    hero: GuideText
+    reasons: list[GuideText]
+    tips: list[GuideText]
+    themes: dict[str, str]    # 우리말 테마 → 그 말로 된 이름
+    picks: list[GuidePick]
+    quiz: list[QuizQuestion]
+
+
+class LocalDrink(BaseModel):
+    id: str
+    name: str
+    kind: str
+    strength: str
+    story: str
+    taste: str
+    pairing: list[str]
+
+
+class LocalProduct(BaseModel):
+    id: str
+    name: str
+    kind: str
+    area: str
+    months: list[int]
+    note: str
+    in_season: bool
+
+
+class Brewery(BaseModel):
+    id: str
+    name: str
+    area: str
+    town: str
+    lat: float
+    lng: float
+    drinks: list[str]
+    note: str
+
+
+class LocalGuide(BaseModel):
+    month: int
+    notice: str
+    drinks: list[LocalDrink]
+    products: list[LocalProduct]   # 제철인 것이 앞에 옵니다
+    breweries: list[Brewery]

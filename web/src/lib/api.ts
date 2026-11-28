@@ -27,6 +27,10 @@ import type {
   UsageReport,
   Weather,
   NearbySpot,
+  CoastTour,
+  GlobalGuide,
+  LocalGuide,
+  Topic,
 } from "./types";
 
 // 서버에서 미리 그릴 때는 window 가 없어서 null 을 넘깁니다. 고르는 규칙은 lib/apiUrl.ts 에 있습니다.
@@ -96,6 +100,12 @@ export const getSpot = (id: number | string) => request<Spot>(`/spots/${id}`);
 export const getNearbyRestaurants = (id: number | string, size = 4) =>
   request<NearbySpot[]>(`/spots/${id}/restaurants${buildQuery({ size })}`);
 export const getWeather = () => request<Weather>("/weather");
+// 기업 주제(샘플 기능 세 가지). 로그인 없이 봅니다.
+export const getTopics = () => request<Topic[]>("/topics");
+export const getCoastTour = () => request<CoastTour>("/topics/coast");
+export const getGlobalGuide = (lang: string) => request<GlobalGuide>(`/topics/global${buildQuery({ lang })}`);
+/** month 를 주지 않으면 서버가 이번 달로 봅니다. */
+export const getLocalGuide = (month?: number | null) => request<LocalGuide>(`/topics/local${buildQuery({ month })}`);
 /**
  * aiKey: 설정 화면에 넣은 내 AI 키. 있으면 그 키로, 없으면 서버의 기본 방식으로 일정을 짭니다.
  * token: 로그인 토큰. 함께 보내면 서버가 만든 일정을 "내 여행"에 자동으로 저장합니다(응답의 saved_trip).

@@ -31,7 +31,14 @@ function FitBounds({ spots }: { spots: MapSpot[] }) {
   return null;
 }
 
-export default function SpotMap({ spots: all, className = "" }: { spots: MaybeLocated[]; className?: string }) {
+type Props = {
+  spots: MaybeLocated[];
+  className?: string;
+  /** false 면 핀의 말풍선에 "자세히" 링크를 넣지 않습니다(양조장처럼 상세 화면이 없는 곳). */
+  detailLinks?: boolean;
+};
+
+export default function SpotMap({ spots: all, className = "", detailLinks = true }: Props) {
   // 위치가 없는 곳은 지도에 그릴 수 없으니 뺍니다(Leaflet 은 null 좌표에서 오류를 냅니다).
   const spots = useMemo(() => withLocation(all), [all]);
   const first = spots[0];
@@ -49,10 +56,14 @@ export default function SpotMap({ spots: all, className = "" }: { spots: MaybeLo
         <Marker key={spot.id} position={[spot.lat, spot.lng]} icon={pin} title={spot.title}>
           <Popup>
             <strong>{spot.title}</strong>
-            <br />
-            <Link href={`/spots/${spot.id}`} className="text-secondary underline">
-              자세히
-            </Link>
+            {detailLinks && (
+              <>
+                <br />
+                <Link href={`/spots/${spot.id}`} className="text-secondary underline">
+                  자세히
+                </Link>
+              </>
+            )}
           </Popup>
         </Marker>
       ))}

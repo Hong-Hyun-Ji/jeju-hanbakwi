@@ -115,6 +115,10 @@ GET /spots?size=20&cursor=60    → { "items": [61번 ~ 68번], "next_cursor": n
 | POST | `/admin/spots` | 관리자 | 여행지 추가 |
 | PATCH | `/admin/spots/{id}` | 관리자 | 여행지 수정 · 숨김 |
 | GET | `/admin/ai-usage` | 관리자 | 전체 AI 사용량(날짜별 · 사용자별) |
+| GET | `/topics` | - | 기업 주제 세 가지와 샘플 기능 이름 |
+| GET | `/topics/coast` | - | 해안 명소 · 포구를 섬을 한 바퀴 도는 순서로 (트윈쉽스 · 관광) |
+| GET | `/topics/global` | - | 외국인용 제주 소개 — `lang` = `en` · `ja` · `zh` (함께공 · 외국인) |
+| GET | `/topics/local` | - | 전통주 · 제철 특산품 · 양조장 — `month` = 1~12 (탐라아라길 · 로컬상품) |
 
 ### GET /status
 
@@ -306,3 +310,81 @@ GET /spots?size=20&cursor=60    → { "items": [61번 ~ 68번], "next_cursor": n
 - `POST /admin/spots` → `201` AdminSpot. 필수는 `title`(1~60자), `category`, `area`. 선택은 `address`, `one_liner`, `overview`, `theme_tags`(5개까지), `indoor`, `lat`, `lng`, `image_url`(`https://` 로 시작하거나 서버 사진 폴더의 `/photos/파일.jpg`), `image_credit`(200자까지, 저작자 · 라이선스), `image_source_url`(`https://`).
 - `PATCH /admin/spots/{id}` → 고친 뒤의 AdminSpot. 보낸 칸만 고칩니다. 숨기려면 `{ "hidden": true }`, 다시 보이려면 `{ "hidden": false }`. 사진도 `image_url` · `image_credit` · `image_source_url` 로 바꿉니다(받는 모양은 추가와 같음, 엉뚱한 주소는 `422`). 출처 두 칸(`image_credit` · `image_source_url`)은 빈 글자 `""` 로 보내면 지워집니다 — 사진을 바꿀 때 옛 사진의 출처가 남지 않게 하려는 것입니다. 없는 번호면 `404`, 보낸 칸이 없으면 `400`.
 - `category` · `area` · `theme_tags` 는 `/meta` 의 선택지 안에서만 받습니다. 밖의 값이면 `422`.
+
+## 기업 주제 (2026-11-28 추가)
+
+기업이 낸 질문 세 가지를 지금 있는 데이터로 푼 샘플 기능입니다. 로그인 없이 볼 수 있습니다. 계산은 `api/services/topics.py`, 글과 샘플 자료는 `api/data/topic_global.json` · `api/data/topic_local.json` 에 있습니다.
+
+### GET /topics
+
+```json
+[ { "id": "coast", "company": "트윈쉽스", "field": "관광",
+    "question": "여행자가 제주 해안 명소와 포구를 가기 전에 미리 보고 즐기게 하려면?",
+    "title": "미리 보는 제주 해안", "summary": "..." } ]
+```
+
+`id` 는 `coast` · `global` · `local` 세 가지이고, 이 순서로 옵니다.
+
+### GET /topics/coast
+
+바다 테마의 실외 여행지(위치가 있는 곳)를, 섬 가운데에서 본 방향으로 줄 세워 돌려줍니다. 북쪽(제주공항 쪽)에서 시작해 시계 방향으로 한 바퀴입니다.
+
+```json
+{
+  "sections": [ { "id": "north", "label": "북쪽 해안", "count": 3 } ],
+  "kinds": ["포구 · 항", "해변", "해안 명소"],
+  "items": [ { "...Spot 의 모든 값": "", "kind": "해변", "section": "north" } ]
+}
+```
+
+- `sections` 는 늘 `north` · `east` · `south` · `west` 네 개입니다. `count` 는 그 구간의 곳 수.
+- `items[].kind` 는 이름으로 가립니다 — "포구 · 등대 · ○○항"이면 `포구 · 항`, "해수욕장 · 해변"이면 `해변`, 나머지는 `해안 명소`.
+- 한 번에 모두 옵니다(나눠 받지 않음). 구간 · 종류로 거르는 일은 화면이 합니다.
+
+### GET /topics/global
+
+| 쿼리 | 뜻 |
+|---|---|
+| `lang` | `en`(기본) · `ja` · `zh`. 모르는 값이면 영어로 돌려줍니다 |
+
+```json
+{
+  "lang": "en",
+  "langs": [ { "code": "en", "label": "English" } ],
+  "labels": { "why": "Why Jeju", "quiz": "Find your Jeju", "quiz_hint": "...", "result": "Your Jeju is",
+              "retry": "Start over", "picks": "Places to start with", "tips": "Good to know",
+              "detail": "See details", "more": "See more places like this", "korean_note": "..." },
+  "hero": { "title": "...", "body": "..." },
+  "reasons": [ { "title": "...", "body": "..." } ],
+  "tips": [ { "title": "...", "body": "..." } ],
+  "themes": { "바다": "Sea" },
+  "picks": [ { "theme": "바다", "name": "Udo Island", "blurb": "...", "spot": { "...Spot": "" } } ],
+  "quiz": [ { "id": "q1", "text": "...", "options": [ { "theme": "바다", "label": "..." } ] } ]
+}
+```
+
+- `picks[].spot` 은 DB 에서 같은 이름으로 찾은 여행지입니다. 못 찾았거나 숨긴 곳이면 `null` 이고, 화면은 글만 보여 줍니다.
+- `picks[].theme` 과 `quiz[].options[].theme` 은 우리말 테마 이름입니다. 화면은 가장 많이 고른 테마(같으면 먼저 고른 것)를 결과로 삼고, 그 테마의 `picks` 를 보여 줍니다. 보여 줄 이름은 `themes` 에서 찾습니다.
+
+### GET /topics/local
+
+| 쿼리 | 뜻 |
+|---|---|
+| `month` | 1~12. 없으면 한국 시각의 이번 달. 범위를 벗어나면 422 |
+
+```json
+{
+  "month": 11,
+  "notice": "수업용 샘플 자료입니다. ...",
+  "drinks": [ { "id": "omegi", "name": "오메기술", "kind": "맑은 술(약주)", "strength": "13~16도 안팎 (만드는 곳마다 다름)",
+                "story": "...", "taste": "...", "pairing": ["옥돔구이", "빙떡"] } ],
+  "products": [ { "id": "bangeo", "name": "방어", "kind": "수산물", "area": "모슬포", "months": [11, 12, 1, 2],
+                  "note": "...", "in_season": true } ],
+  "breweries": [ { "id": "jeju-saemju", "name": "제주샘주", "area": "제주시", "town": "애월읍",
+                   "lat": 33.433, "lng": 126.357, "drinks": ["오메기술", "고소리술"], "note": "..." } ]
+}
+```
+
+- `products` 는 `month` 에 제철인 것(`in_season` = true)이 앞에 옵니다.
+- `breweries` 의 위치는 마을 수준의 대략 값입니다. 화면은 `notice` 를 반드시 함께 보여 줍니다.
+

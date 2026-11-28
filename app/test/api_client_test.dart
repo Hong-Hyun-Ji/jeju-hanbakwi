@@ -265,4 +265,45 @@ void main() {
     expect(trip.id, 3);
     expect(calls, ['POST /me/favorites', 'DELETE /me/favorites/12', 'POST /me/trips', 'DELETE /me/trips/3']);
   });
+
+  group('기업 주제', () {
+    final urls = <Uri>[];
+    ApiClient make(Object Function(Uri) body) => ApiClient(
+      baseUrl: 'http://fake',
+      client: MockClient((req) async {
+        urls.add(req.url);
+        return jsonResponse(body(req.url));
+      }),
+    );
+
+    setUp(urls.clear);
+
+    test('getTopics: /topics 를 읽는다', () async {
+      final topics = await make((_) => topicsJson()).getTopics();
+      expect(urls.single.path, '/topics');
+      expect(topics.map((t) => t.id), ['coast', 'global', 'local']);
+    });
+
+    test('getCoastTour: /topics/coast', () async {
+      final tour = await make((_) => coastJson()).getCoastTour();
+      expect(urls.single.path, '/topics/coast');
+      expect(tour.items.length, 3);
+    });
+
+    test('getGlobalGuide: lang 쿼리를 붙인다(기본 en)', () async {
+      final api = make((u) => globalJson(lang: u.queryParameters['lang']!));
+      expect((await api.getGlobalGuide()).lang, 'en');
+      expect((await api.getGlobalGuide(lang: 'ja')).lang, 'ja');
+      expect(urls.map((u) => u.queryParameters['lang']), ['en', 'ja']);
+    });
+
+    test('getLocalGuide: month 가 있을 때만 쿼리에 붙인다', () async {
+      final api = make((u) => localJson(month: int.parse(u.queryParameters['month'] ?? '11')));
+      await api.getLocalGuide();
+      expect(urls.last.queryParameters.containsKey('month'), isFalse);
+      final g = await api.getLocalGuide(month: 3);
+      expect(urls.last.queryParameters['month'], '3');
+      expect(g.month, 3);
+    });
+  });
 }

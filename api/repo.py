@@ -6,6 +6,7 @@
 다른 파일이 기대하는 함수는 아래가 전부입니다. 가짜 DB 도 이 이름과 모양만 맞추면 됩니다.
   list_spots(q, theme, area, category, indoor, after_id, size, include_hidden, hidden) → (목록, 전체 개수 또는 None)
   get_spot(spot_id, include_hidden) → 한 곳 또는 None
+  list_by_categories(categories) / list_by_titles(titles) → 목록
   add_spot(row) / update_spot(spot_id, changes) → 한 줄 (없으면 None)
   upsert_spots(rows) → 넣은 개수
   list_favorites(user_id, before_id, size) → [(찜 번호, 관광지)] / has_favorite / add_favorite / remove_favorite
@@ -86,6 +87,13 @@ class SupabaseRepo:
         """주어진 분류에 드는 곳을 모두 돌려줍니다(숨긴 곳 제외). 근처 추천 식당의 후보를 받을 때 씁니다."""
         result = (self.db.table("spots").select("*").in_("category", categories)
                   .eq("hidden", False).order("id").limit(limit).execute())
+        return result.data
+
+    def list_by_titles(self, titles: list[str]) -> list[dict]:
+        """이름이 정확히 같은 곳들(숨긴 곳 제외). 기업 주제의 외국인용 소개가 고른 곳의 사진 · 번호를 찾을 때 씁니다."""
+        if not titles:
+            return []
+        result = self.db.table("spots").select("*").in_("title", titles).eq("hidden", False).order("id").execute()
         return result.data
 
     def get_spot(self, spot_id: int, include_hidden=False):

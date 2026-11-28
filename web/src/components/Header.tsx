@@ -1,9 +1,10 @@
 "use client";
 
-// 넓은 화면: 위쪽 메뉴 / 768px 미만: 아래쪽 탭 4개 (관리자면 "관리자"가 하나 더 붙어 5개)
+// 넓은 화면: 위쪽 메뉴 / 768px 미만: 아래쪽 탭 5개 (관리자면 "관리자"가 하나 더 붙어 6개)
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
+  Building2,
   Compass,
   Heart,
   Home,
@@ -21,6 +22,7 @@ const ICONS: Record<NavItem["icon"], LucideIcon> = {
   home: Home,
   compass: Compass,
   sparkles: Sparkles,
+  building: Building2,
   heart: Heart,
   shield: Shield,
 };
@@ -87,11 +89,11 @@ export function Header() {
         </div>
       </header>
 
-      {/* 좁은 화면에서만 보이는 하단 탭. Tailwind 는 글자 그대로 적힌 클래스만 만들므로 grid-cols-5 / grid-cols-4 를 통째로 고릅니다. */}
+      {/* 좁은 화면에서만 보이는 하단 탭. Tailwind 는 글자 그대로 적힌 클래스만 만들므로 grid-cols-6 / grid-cols-5 를 통째로 고릅니다. */}
       <nav
         aria-label="하단 메뉴"
         className={`fixed inset-x-0 bottom-0 z-40 grid border-t border-line bg-surface md:hidden ${
-          items.length === 5 ? "grid-cols-5" : "grid-cols-4"
+          items.length === 6 ? "grid-cols-6" : "grid-cols-5"
         }`}
       >
         {items.map((item) => {
@@ -102,7 +104,7 @@ export function Header() {
               key={item.href}
               href={item.href}
               aria-current={active ? "page" : undefined}
-              className={`flex flex-col items-center gap-0.5 py-2 text-xs font-semibold ${
+              className={`flex flex-col items-center gap-0.5 whitespace-nowrap py-2 text-[11px] font-semibold ${
                 active ? "text-primary" : "text-muted"
               }`}
             >

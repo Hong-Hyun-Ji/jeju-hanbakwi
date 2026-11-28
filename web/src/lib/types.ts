@@ -192,3 +192,41 @@ export type SpotPatch = Partial<
     "title" | "category" | "area" | "address" | "one_liner" | "overview" | "theme_tags" | "indoor" | "image_url" | "image_credit" | "image_source_url"
   >
 > & { hidden?: boolean };
+
+// ---------- 기업 주제 (docs/api.md "기업 주제") ----------
+export type TopicId = "coast" | "global" | "local";
+
+/** 기업이 낸 주제 하나와, 그것을 푼 샘플 기능의 이름. */
+export type Topic = { id: TopicId; company: string; field: string; question: string; title: string; summary: string };
+
+export type CoastSectionId = "north" | "east" | "south" | "west";
+export type CoastSpot = Spot & { kind: string; section: CoastSectionId };
+/** 해안 한 바퀴. items 는 북쪽에서 시작해 시계 방향 순서입니다. */
+export type CoastTour = {
+  sections: { id: CoastSectionId; label: string; count: number }[];
+  kinds: string[];
+  items: CoastSpot[];
+};
+
+export type GuideText = { title: string; body: string };
+/** spot 은 DB 에서 같은 이름을 못 찾았으면 null (글만 보여 줍니다). */
+export type GuidePick = { theme: string; name: string; blurb: string; spot: Spot | null };
+export type QuizQuestion = { id: string; text: string; options: { theme: string; label: string }[] };
+/** 외국인용 소개 한 벌. 모든 글이 lang 으로 되어 있습니다. */
+export type GlobalGuide = {
+  lang: string;
+  langs: { code: string; label: string }[];
+  labels: Record<string, string>;
+  hero: GuideText;
+  reasons: GuideText[];
+  tips: GuideText[];
+  themes: Record<string, string>;
+  picks: GuidePick[];
+  quiz: QuizQuestion[];
+};
+
+export type LocalDrink = { id: string; name: string; kind: string; strength: string; story: string; taste: string; pairing: string[] };
+export type LocalProduct = { id: string; name: string; kind: string; area: string; months: number[]; note: string; in_season: boolean };
+export type Brewery = { id: string; name: string; area: string; town: string; lat: number; lng: number; drinks: string[]; note: string };
+/** products 는 month 에 제철인 것이 앞에 옵니다. */
+export type LocalGuide = { month: number; notice: string; drinks: LocalDrink[]; products: LocalProduct[]; breweries: Brewery[] };

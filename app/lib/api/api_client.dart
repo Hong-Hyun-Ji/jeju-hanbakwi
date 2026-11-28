@@ -9,6 +9,7 @@ import '../config.dart';
 import '../models/cursor_page.dart';
 import '../models/itinerary.dart';
 import '../models/spot.dart';
+import '../models/topic.dart';
 import '../models/trip.dart';
 import '../models/usage.dart';
 import '../models/weather.dart';
@@ -105,6 +106,23 @@ class ApiClient {
     final json = await _send('POST', '/agent/key-check', headers: {'X-Gemini-Key': key}) as Map<String, dynamic>;
     return (ok: json['ok'] == true, message: (json['message'] ?? '') as String);
   }
+
+  // ---- 기업 주제 (로그인 없이) ----
+
+  Future<List<Topic>> getTopics() async {
+    final json = await _get('/topics') as List;
+    return json.map((e) => Topic.fromJson(e as Map<String, dynamic>)).toList();
+  }
+
+  Future<CoastTour> getCoastTour() async => CoastTour.fromJson(await _get('/topics/coast') as Map<String, dynamic>);
+
+  /// [lang]: en · ja · zh. 서버가 모르는 값은 영어로 돌려줍니다.
+  Future<GlobalGuide> getGlobalGuide({String lang = 'en'}) async =>
+      GlobalGuide.fromJson(await _get('/topics/global', query: {'lang': lang}) as Map<String, dynamic>);
+
+  /// [month] 가 null 이면 서버가 이번 달로 정합니다.
+  Future<LocalGuide> getLocalGuide({int? month}) async => LocalGuide.fromJson(
+      await _get('/topics/local', query: {if (month != null) 'month': '$month'}) as Map<String, dynamic>);
 
   // ---- 로그인이 필요한 주소 ----
 

@@ -12,6 +12,7 @@ export const NAV_ITEMS = [
   { href: "/", label: "홈", icon: "home" },
   { href: "/explore", label: "탐색", icon: "compass" },
   { href: "/planner", label: "AI 플래너", icon: "sparkles" },
+  { href: "/topics", label: "기업 주제", icon: "building" },
   { href: "/my", label: "내 여행", icon: "heart" },
 ] as const;
 

@@ -61,6 +61,9 @@ class FakeRepo:
     def list_by_categories(self, categories, limit=500):
         return [s for s in self.spots if s["category"] in categories and not s["hidden"]][:limit]
 
+    def list_by_titles(self, titles):
+        return [s for s in self.spots if s["title"] in titles and not s["hidden"]]
+
     def get_spot(self, spot_id, include_hidden=False):
         return next((s for s in self.spots if s["id"] == spot_id and (include_hidden or not s["hidden"])), None)
 

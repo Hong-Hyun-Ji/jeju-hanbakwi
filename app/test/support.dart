@@ -3,8 +3,13 @@ import 'dart:async';
 import 'package:jeju_hanbakwi/api/api_client.dart';
 import 'package:jeju_hanbakwi/models/itinerary.dart';
 import 'package:jeju_hanbakwi/models/spot.dart';
+import 'package:jeju_hanbakwi/models/topic.dart';
 import 'package:jeju_hanbakwi/models/trip.dart';
 import 'package:jeju_hanbakwi/models/weather.dart';
+
+import 'topics_support.dart';
+
+export 'topics_support.dart';
 
 /// 테스트에서 쓰는 관광지 JSON (docs/api.md 의 Spot 모양).
 Map<String, dynamic> spotJson({int id = 1, String title = '성산일출봉', bool indoor = false, String? imageUrl}) => {
@@ -52,6 +57,19 @@ class FakeApi extends ApiClient {
 
   @override
   Future<Weather> getWeather() async => Weather.fromJson(weatherJson(rainy: rainy));
+
+  // 기업 주제: 화면 테스트가 서버 없이 돌도록 샘플 응답을 줍니다.
+  @override
+  Future<List<Topic>> getTopics() async => [for (final j in topicsJson()) Topic.fromJson(j)];
+
+  @override
+  Future<CoastTour> getCoastTour() async => CoastTour.fromJson(coastJson());
+
+  @override
+  Future<GlobalGuide> getGlobalGuide({String lang = 'en'}) async => GlobalGuide.fromJson(globalJson(lang: lang));
+
+  @override
+  Future<LocalGuide> getLocalGuide({int? month}) async => LocalGuide.fromJson(localJson(month: month ?? 11));
 
   @override
   Future<SpotPage> getSpots({

@@ -7,8 +7,9 @@ import 'explore_screen.dart';
 import 'home_screen.dart';
 import 'my_trips_screen.dart';
 import 'planner_screen.dart';
+import 'topics/topics_screen.dart';
 
-/// 탭 4개를 담는 틀. 좁은 화면은 하단 탭, 넓은 화면(웹)은 왼쪽 메뉴.
+/// 탭 5개를 담는 틀. 좁은 화면은 하단 탭, 넓은 화면(웹)은 왼쪽 메뉴.
 class HomeShell extends StatelessWidget {
   const HomeShell({super.key});
 
@@ -16,6 +17,7 @@ class HomeShell extends StatelessWidget {
     (icon: Icons.home_outlined, selected: Icons.home, label: '홈'),
     (icon: Icons.explore_outlined, selected: Icons.explore, label: '탐색'),
     (icon: Icons.auto_awesome_outlined, selected: Icons.auto_awesome, label: 'AI 플래너'),
+    (icon: Icons.business_outlined, selected: Icons.business, label: '기업 주제'),
     (icon: Icons.luggage_outlined, selected: Icons.luggage, label: '내 여행'),
   ];
 
@@ -28,7 +30,7 @@ class HomeShell extends StatelessWidget {
         // IndexedStack: 탭을 바꿔도 각 화면이 상태(검색 결과, 입력 중인 글)를 유지합니다.
         final body = IndexedStack(
           index: shell.tab,
-          children: const [HomeScreen(), ExploreScreen(), PlannerScreen(), MyTripsScreen()],
+          children: const [HomeScreen(), ExploreScreen(), PlannerScreen(), TopicsScreen(), MyTripsScreen()],
         );
         final wide = MediaQuery.sizeOf(context).width >= 768;
         if (wide) {
