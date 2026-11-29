@@ -5,11 +5,16 @@ import '../../controllers/topics_controllers.dart';
 import '../../models/topic.dart';
 import '../../theme.dart';
 import '../../widgets/state_views.dart';
+import '../../topics.dart';
 import 'brewery_map.dart';
+import 'topic_brief.dart';
 
 /// 탐라아라길 주제: 달별 제철 특산품 · 전통주 도감 · 양조장 지도.
 class LocalScreen extends StatefulWidget {
-  const LocalScreen({super.key});
+  const LocalScreen({super.key, this.topic});
+
+  /// 목록 화면이 이미 받아 둔 주제(조건 묶음용). 없으면 조건 묶음만 빠집니다.
+  final Topic? topic;
 
   @override
   State<LocalScreen> createState() => _LocalScreenState();
@@ -52,6 +57,7 @@ class _LocalScreenState extends State<LocalScreen> {
               return ListView(
                 padding: const EdgeInsets.all(16),
                 children: [
+                  TopicBriefSection(topic: widget.topic),
                   // 자료가 샘플이라는 안내는 항상 맨 위에 둡니다(숨기지 않습니다).
                   _notice(g.notice),
                   const SizedBox(height: 16),
@@ -95,16 +101,21 @@ class _LocalScreenState extends State<LocalScreen> {
   List<Widget> _content(LocalGuide g, LocalController c) {
     return [
       const SizedBox(height: 24),
-      _heading('${c.shownMonth ?? g.month}월 제철'),
+      _company(g.company),
+      const SizedBox(height: 24),
+      _heading('알기 · 그 달의 꽃'),
+      for (final f in g.flowers) _flowerCard(f),
+      const SizedBox(height: 24),
+      _heading('알기 · ${c.shownMonth ?? g.month}월 제철'),
       if (g.products.isEmpty)
         const Text('등록된 특산품이 없어요.', style: TextStyle(color: AppColors.muted))
       else
         for (final p in g.products) _productCard(p),
       const SizedBox(height: 24),
-      _heading('전통주 도감'),
+      _heading('찾기 · 전통주 도감'),
       for (final d in g.drinks) _drinkCard(d),
       const SizedBox(height: 24),
-      _heading('양조장'),
+      _heading('경험하기 · 양조장'),
       if (g.breweries.isEmpty)
         const Text('등록된 양조장이 없어요.', style: TextStyle(color: AppColors.muted))
       else ...[
@@ -122,6 +133,66 @@ class _LocalScreenState extends State<LocalScreen> {
         padding: const EdgeInsets.only(bottom: 8),
         child: Text(label, style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
       );
+
+  /// 주제를 낸 양조장 소개. 영상에 나온 것만 담겨 있고, 확인할 것은 confirm 이 알려 줍니다.
+  Widget _company(LocalCompany co) {
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(co.name, style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
+            Text(co.where, style: const TextStyle(color: AppColors.muted)),
+            const SizedBox(height: 8),
+            Text(co.nameStory),
+            const SizedBox(height: 8),
+            for (final h in co.history) Padding(padding: const EdgeInsets.only(bottom: 4), child: Text('• $h')),
+            const SizedBox(height: 8),
+            for (final g in co.lineup) ...[
+              Text(g.group, style: const TextStyle(fontWeight: FontWeight.w700)),
+              const SizedBox(height: 4),
+              Wrap(spacing: 6, runSpacing: 6, children: [for (final i in g.items) _Badge(i)]),
+              const SizedBox(height: 8),
+            ],
+            Text('출처: ${co.source}', style: const TextStyle(fontSize: 12, color: AppColors.muted)),
+            Text(co.confirm, style: const TextStyle(fontSize: 12, color: AppColors.muted)),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _flowerCard(LocalFlower f) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      // 지금 피지 않는 꽃은 제철 특산품과 같은 방식으로 흐리게 합니다.
+      child: Opacity(
+        opacity: f.inBloom ? 1 : 0.5,
+        child: Card(
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Text(f.name, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
+                    const SizedBox(width: 8),
+                    if (f.inBloom) const _Badge('지금 피는 꽃'),
+                    const Spacer(),
+                    Text(monthsText(f.months), style: const TextStyle(color: AppColors.muted, fontSize: 12)),
+                  ],
+                ),
+                const SizedBox(height: 4),
+                Text(f.story),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 
   Widget _productCard(LocalProduct p) {
     return Padding(

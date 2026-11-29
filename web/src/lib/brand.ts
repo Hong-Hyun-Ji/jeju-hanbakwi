@@ -7,6 +7,9 @@ export const BRAND = {
   greeting: "어디로 한 바퀴 돌까요?",
 };
 
+// 기업 주제 화면 맨 위에 늘 보이는 표시. 서버(brief.notice)가 같은 글을 주지만, 서버를 못 불러와도 보여야 해서 여기에도 둡니다.
+export const LEARNING_NOTICE = "학습용 결과물입니다. 공식 안내가 아닙니다.";
+
 // 상단 메뉴·하단 탭에서 함께 쓰는 메뉴 목록
 export const NAV_ITEMS = [
   { href: "/", label: "홈", icon: "home" },

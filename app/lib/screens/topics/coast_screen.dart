@@ -11,10 +11,14 @@ import '../../widgets/spot_image.dart';
 import '../../widgets/spot_map.dart';
 import '../../widgets/state_views.dart';
 import '../spot_detail_screen.dart';
+import 'topic_brief.dart';
 
 /// 트윈쉽스 주제: 가기 전에 해안 명소 · 포구를 "미리 한 바퀴" 돌아보는 화면.
 class CoastScreen extends StatefulWidget {
-  const CoastScreen({super.key});
+  const CoastScreen({super.key, this.topic});
+
+  /// 목록 화면이 이미 받아 둔 주제(조건 묶음용). 없으면 조건 묶음만 빠집니다.
+  final Topic? topic;
 
   @override
   State<CoastScreen> createState() => _CoastScreenState();
@@ -73,6 +77,7 @@ class _CoastScreenState extends State<CoastScreen> {
               return ListView(
                 padding: const EdgeInsets.all(16),
                 children: [
+                  TopicBriefSection(topic: widget.topic),
                   _chips(tour, c),
                   const SizedBox(height: 16),
                   if (c.current == null)
@@ -84,6 +89,7 @@ class _CoastScreenState extends State<CoastScreen> {
                     const SizedBox(height: 16),
                     _list(c),
                   ],
+                  ..._extras(tour),
                 ],
               );
             },
@@ -92,6 +98,36 @@ class _CoastScreenState extends State<CoastScreen> {
       ),
     );
   }
+
+  /// 넘겨 보기 아래: 해녀의 바다 낱말 · 보기만 해 주세요 · 공식 안내.
+  List<Widget> _extras(CoastTour tour) {
+    return [
+      const SizedBox(height: 24),
+      _heading(tour.story.title),
+      Text(tour.story.intro),
+      const SizedBox(height: 8),
+      for (final w in tour.story.words)
+        Padding(
+          padding: const EdgeInsets.only(bottom: 4),
+          child: Text.rich(TextSpan(children: [
+            TextSpan(text: w.word, style: const TextStyle(fontWeight: FontWeight.w700)),
+            TextSpan(text: ' — ${w.meaning}'),
+          ])),
+        ),
+      const SizedBox(height: 24),
+      _heading('보기만 해 주세요'),
+      for (final m in tour.manners) Padding(padding: const EdgeInsets.only(bottom: 4), child: Text('• $m')),
+      const SizedBox(height: 24),
+      _heading('가기 전에 공식 안내에서 확인하세요'),
+      Padding(padding: const EdgeInsets.only(bottom: 8), child: Text(tour.official.note)),
+      for (final l in tour.official.links) UrlText(label: l.label, what: l.what, url: l.url),
+    ];
+  }
+
+  Widget _heading(String label) => Padding(
+        padding: const EdgeInsets.only(bottom: 8),
+        child: Text(label, style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
+      );
 
   Widget _chips(CoastTour tour, CoastController c) {
     return Column(

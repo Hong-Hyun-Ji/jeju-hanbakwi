@@ -109,19 +109,80 @@ void main() {
     expect(api.langs, ['en', 'ja']);
   });
 
+  testWidgets('세 주제 화면 모두: 학습용 표시가 보이고, 조건 묶음은 접혀 있다가 펼치면 rules 가 보인다', (tester) async {
+    await openTopicsTab(tester, FakeApi());
+    await openCard(tester, 'coast 샘플 기능');
+
+    expect(find.text('학습용 결과물입니다. 공식 안내가 아닙니다.'), findsOneWidget);
+    expect(find.text('coast 규칙 하나'), findsNothing); // 접힘
+    await tester.tap(find.text('기업이 낸 조건'));
+    await tester.pumpAndSettle();
+    for (final t in ['coast 범위', 'coast 대상', 'coast 형식', 'coast 제주 이야기', '• coast 규칙 하나', '• coast 발표 하나']) {
+      expect(find.text(t), findsOneWidget);
+    }
+  });
+
+  testWidgets('트윈쉽스: 해녀 낱말 · 보기만 해 주세요 · 공식 안내 링크 주소가 보인다', (tester) async {
+    await openTopicsTab(tester, FakeApi());
+    await openCard(tester, 'coast 샘플 기능');
+    await tester.scrollUntilVisible(find.text('https://www.visitjeju.net'), 400, scrollable: find.byType(Scrollable).first);
+
+    expect(find.text('해녀의 바다 낱말'), findsOneWidget);
+    expect(find.text('보기만 해 주세요'), findsOneWidget);
+    expect(find.text('• 해녀 작업장은 보기만 합니다.'), findsOneWidget);
+    expect(find.text('가기 전에 공식 안내에서 확인하세요'), findsOneWidget);
+    expect(find.text('관광지 안내'), findsOneWidget);
+    expect(find.text('https://www.visitjeju.net'), findsOneWidget);
+  });
+
+  testWidgets('함께공: 언어 단추 네 개 · 서귀포 · 지도 링크 · 몸국 카드(Body Soup) · 공식 사이트', (tester) async {
+    await openTopicsTab(tester, FakeApi());
+    await openCard(tester, 'global 샘플 기능');
+
+    for (final l in ['English', '繁體中文', '简体中文', '日本語']) {
+      expect(find.text(l), findsOneWidget);
+    }
+    expect(find.text('Student project.'), findsOneWidget);
+    expect(find.text('Seogwipo'), findsOneWidget); // 새별오름 하나만
+    expect(find.text('Korean name: 새별오름'), findsOneWidget);
+    expect(find.text('Open in Google Maps'), findsOneWidget); // maps_url 이 null 인 곳은 링크가 없음
+
+    await tester.scrollUntilVisible(find.text('Official sites'), 400, scrollable: find.byType(Scrollable).first);
+    expect(find.text('Read the menu'), findsOneWidget);
+    expect(find.text('몸국'), findsOneWidget);
+    expect(find.text('Apps say: Body Soup', findRichText: true), findsOneWidget);
+    expect(find.text('빙떡'), findsOneWidget);
+    expect(find.text('Visit Jeju (official tourism site)'), findsOneWidget);
+  });
+
+  testWidgets('탐라아라길: 양조장 소개 · 지금 피는 꽃 · 알기/찾기/경험하기 제목', (tester) async {
+    await openTopicsTab(tester, FakeApi());
+    await openCard(tester, 'local 샘플 기능');
+    await tester.scrollUntilVisible(find.text('경험하기 · 양조장'), 600, scrollable: find.byType(Scrollable).first);
+
+    expect(find.text('탐라아라길 양조장'), findsOneWidget);
+    expect(find.text('꽃술 3종'), findsOneWidget);
+    expect(find.text('동백꽃'), findsOneWidget);
+    expect(find.text('알기 · 그 달의 꽃'), findsOneWidget);
+    expect(find.text('지금 피는 꽃'), findsOneWidget); // 11월에는 메밀 하나만
+    expect(find.text('9 · 10 · 11월'), findsOneWidget);
+    expect(find.text('알기 · 11월 제철'), findsOneWidget);
+    expect(find.text('찾기 · 전통주 도감'), findsOneWidget);
+  });
+
   testWidgets('탐라아라길: notice 가 보이고, 달을 바꾸면 그 달로 다시 불러온다', (tester) async {
     final api = _RecordingApi();
     await openTopicsTab(tester, api);
     await openCard(tester, 'local 샘플 기능');
 
     expect(find.text('수업용 샘플 자료입니다.'), findsOneWidget);
-    expect(find.text('11월 제철'), findsOneWidget);
+    expect(find.text('알기 · 11월 제철'), findsOneWidget);
     expect(find.text('제철'), findsOneWidget); // 제철인 방어 하나만
 
     await tester.tap(find.text('3월'));
     await tester.pumpAndSettle();
     expect(api.months, [null, 3]);
-    expect(find.text('3월 제철'), findsOneWidget);
+    expect(find.text('알기 · 3월 제철'), findsOneWidget);
   });
 }
 

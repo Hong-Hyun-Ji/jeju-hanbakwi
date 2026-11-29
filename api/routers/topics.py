@@ -28,7 +28,7 @@ def coast(request: Request, repo=Depends(get_repo)):
 
 @router.get("/global", response_model=GlobalGuide)
 def global_guide(request: Request, lang: str = Query(default="en", max_length=5), repo=Depends(get_repo)):
-    """함께공(외국인) — lang(en · ja · zh)으로 된 제주 소개. 모르는 말이면 영어."""
+    """함께공(외국인) — lang(en · zh-TW · zh · ja)으로 된 제주 · 서귀포 소개. 모르는 말이면 영어."""
     guide = topics.global_guide(lang, repo.list_by_titles(topics.global_pick_titles()))
     for pick in guide["picks"]:
         if pick["spot"]:
@@ -38,5 +38,5 @@ def global_guide(request: Request, lang: str = Query(default="en", max_length=5)
 
 @router.get("/local", response_model=LocalGuide)
 def local_guide(month: int | None = Query(default=None, ge=1, le=12, description="몇 월 기준으로 볼지. 없으면 이번 달")):
-    """탐라아라길(로컬상품) — 전통주 · 제철 특산품 · 양조장."""
+    """탐라아라길(로컬상품) — 양조장 소개 · 꽃 · 제철 특산품 · 전통주 · 양조장 위치."""
     return topics.local_guide(month or topics.this_month())

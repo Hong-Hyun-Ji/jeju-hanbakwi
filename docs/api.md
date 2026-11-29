@@ -117,7 +117,7 @@ GET /spots?size=20&cursor=60    → { "items": [61번 ~ 68번], "next_cursor": n
 | GET | `/admin/ai-usage` | 관리자 | 전체 AI 사용량(날짜별 · 사용자별) |
 | GET | `/topics` | - | 기업 주제 세 가지와 샘플 기능 이름 |
 | GET | `/topics/coast` | - | 해안 명소 · 포구를 섬을 한 바퀴 도는 순서로 (트윈쉽스 · 관광) |
-| GET | `/topics/global` | - | 외국인용 제주 소개 — `lang` = `en` · `ja` · `zh` (함께공 · 외국인) |
+| GET | `/topics/global` | - | 외국인용 제주 · 서귀포 소개 — `lang` = `en` · `zh-TW` · `zh` · `ja` (함께공 · 외국인) |
 | GET | `/topics/local` | - | 전통주 · 제철 특산품 · 양조장 — `month` = 1~12 (탐라아라길 · 로컬상품) |
 
 ### GET /status
@@ -311,19 +311,26 @@ GET /spots?size=20&cursor=60    → { "items": [61번 ~ 68번], "next_cursor": n
 - `PATCH /admin/spots/{id}` → 고친 뒤의 AdminSpot. 보낸 칸만 고칩니다. 숨기려면 `{ "hidden": true }`, 다시 보이려면 `{ "hidden": false }`. 사진도 `image_url` · `image_credit` · `image_source_url` 로 바꿉니다(받는 모양은 추가와 같음, 엉뚱한 주소는 `422`). 출처 두 칸(`image_credit` · `image_source_url`)은 빈 글자 `""` 로 보내면 지워집니다 — 사진을 바꿀 때 옛 사진의 출처가 남지 않게 하려는 것입니다. 없는 번호면 `404`, 보낸 칸이 없으면 `400`.
 - `category` · `area` · `theme_tags` 는 `/meta` 의 선택지 안에서만 받습니다. 밖의 값이면 `422`.
 
-## 기업 주제 (2026-11-28 추가)
+## 기업 주제 (2026-11-28 추가, 11-29 기업의 과제 조건 반영)
 
-기업이 낸 질문 세 가지를 지금 있는 데이터로 푼 샘플 기능입니다. 로그인 없이 볼 수 있습니다. 계산은 `api/services/topics.py`, 글과 샘플 자료는 `api/data/topic_global.json` · `api/data/topic_local.json` 에 있습니다.
+기업이 낸 질문 세 가지를 지금 있는 데이터로 푼 샘플 기능입니다. 로그인 없이 볼 수 있습니다. 계산은 `api/services/topics.py`, 글과 샘플 자료는 `api/data/topic_coast.json` · `topic_global.json` · `topic_local.json` 에 있습니다.
 
 ### GET /topics
 
 ```json
 [ { "id": "coast", "company": "트윈쉽스", "field": "관광",
-    "question": "여행자가 제주 해안 명소와 포구를 가기 전에 미리 보고 즐기게 하려면?",
-    "title": "미리 보는 제주 해안", "summary": "..." } ]
+    "question": "여행자가 제주 해안의 관광지 · 명소 · 포구를 미리 보고 즐길 수 있게 하려면?",
+    "title": "미리 보는 제주 해안", "summary": "...",
+    "brief": { "scope": "제주 해안의 관광지 · 명소 · 포구", "target": "여행자", "format": "자유 — ...",
+               "story": "해녀와 제주어 — 해안에서 만나는 바다 낱말",
+               "rules": ["운항 시간 · 요금 · 개방 여부는 지어내지 않고 공식 링크로 안내합니다.", "..."],
+               "present": ["누구를 위한 것인지 한 문장으로 말하기", "..."],
+               "notice": "학습용 결과물입니다. 공식 안내가 아닙니다." } } ]
 ```
 
-`id` 는 `coast` · `global` · `local` 세 가지이고, 이 순서로 옵니다.
+- `id` 는 `coast` · `global` · `local` 세 가지이고, 이 순서로 옵니다.
+- `brief` 는 기업이 과제 소개 영상에서 내건 조건입니다 — 범위(`scope`) · 대상(`target`) · 형식(`format`), 만들 때 지킬 것(`rules`), 발표에서 보여 줄 것(`present`). `story` 는 이 샘플이 고른 제주 이야기입니다.
+- 화면은 `brief.notice`(학습용 표시)를 주제 화면 맨 위에 늘 보여 줍니다.
 
 ### GET /topics/coast
 
@@ -333,19 +340,24 @@ GET /spots?size=20&cursor=60    → { "items": [61번 ~ 68번], "next_cursor": n
 {
   "sections": [ { "id": "north", "label": "북쪽 해안", "count": 3 } ],
   "kinds": ["포구 · 항", "해변", "해안 명소"],
-  "items": [ { "...Spot 의 모든 값": "", "kind": "해변", "section": "north" } ]
+  "items": [ { "...Spot 의 모든 값": "", "kind": "해변", "section": "north" } ],
+  "story": { "title": "해녀의 바다 낱말", "intro": "...", "words": [ { "word": "바당", "meaning": "바다" } ] },
+  "manners": ["해녀 작업장(불턱 · 탈의장)과 마을어장은 일터입니다. ... 보기만 합니다."],
+  "official": { "note": "운항 시간 · 요금 · 개방 여부는 이 화면에 적지 않았습니다. ...",
+                "links": [ { "label": "비짓제주 (제주관광공사)", "what": "관광지 개방 · 요금 · 섬 여객선 안내", "url": "https://www.visitjeju.net" } ] }
 }
 ```
 
 - `sections` 는 늘 `north` · `east` · `south` · `west` 네 개입니다. `count` 는 그 구간의 곳 수.
 - `items[].kind` 는 이름으로 가립니다 — "포구 · 등대 · ○○항"이면 `포구 · 항`, "해수욕장 · 해변"이면 `해변`, 나머지는 `해안 명소`.
 - 한 번에 모두 옵니다(나눠 받지 않음). 구간 · 종류로 거르는 일은 화면이 합니다.
+- `story`(제주 이야기) · `manners`(보기만 할 곳) · `official`(공식 링크)는 기업의 조건이라 늘 함께 옵니다. 운항 시간 · 요금 · 개방 여부는 응답 어디에도 넣지 않습니다.
 
 ### GET /topics/global
 
 | 쿼리 | 뜻 |
 |---|---|
-| `lang` | `en`(기본) · `ja` · `zh`. 모르는 값이면 영어로 돌려줍니다 |
+| `lang` | `en`(기본) · `zh-TW`(번체) · `zh`(간체) · `ja`. 모르는 값이면 영어로 돌려줍니다 |
 
 ```json
 {
@@ -353,17 +365,25 @@ GET /spots?size=20&cursor=60    → { "items": [61번 ~ 68번], "next_cursor": n
   "langs": [ { "code": "en", "label": "English" } ],
   "labels": { "why": "Why Jeju", "quiz": "Find your Jeju", "quiz_hint": "...", "result": "Your Jeju is",
               "retry": "Start over", "picks": "Places to start with", "tips": "Good to know",
-              "detail": "See details", "more": "See more places like this", "korean_note": "..." },
+              "detail": "See details", "more": "See more places like this", "korean_note": "...",
+              "menu": "Read the menu", "menu_hint": "...", "wrong": "Apps say", "map": "Open in Google Maps",
+              "korean": "Korean name", "seogwipo": "Seogwipo", "links": "Official sites", "learning": "Student project. ..." },
   "hero": { "title": "...", "body": "..." },
   "reasons": [ { "title": "...", "body": "..." } ],
   "tips": [ { "title": "...", "body": "..." } ],
   "themes": { "바다": "Sea" },
-  "picks": [ { "theme": "바다", "name": "Udo Island", "blurb": "...", "spot": { "...Spot": "" } } ],
+  "picks": [ { "theme": "바다", "name": "Udo Island", "blurb": "...", "korean": "우도", "seogwipo": false,
+               "maps_url": "https://www.google.com/maps/search/?api=1&query=33.5,126.95", "spot": { "...Spot": "" } } ],
+  "menu": [ { "korean": "몸국", "roman": "Momguk", "wrong": "Body Soup", "name": "Gulfweed and pork soup", "what": "..." } ],
+  "links": [ { "label": "Visit Jeju (official tourism site)", "url": "https://www.visitjeju.net/en" } ],
   "quiz": [ { "id": "q1", "text": "...", "options": [ { "theme": "바다", "label": "..." } ] } ]
 }
 ```
 
 - `picks[].spot` 은 DB 에서 같은 이름으로 찾은 여행지입니다. 못 찾았거나 숨긴 곳이면 `null` 이고, 화면은 글만 보여 줍니다.
+- `picks[].korean` 은 우리말 이름(택시 · 식당에서 보여 주는 용도), `seogwipo` 는 서귀포시에 있는 곳인지, `maps_url` 은 좌표로 여는 구글 지도 주소입니다. 위치를 모르면 `maps_url` 은 `null` 이고 화면은 링크를 그리지 않습니다.
+- `menu` 는 번역 앱이 틀리는 제주 음식입니다. `wrong` 은 앱이 내놓는 틀린 이름(없으면 `null`), `name` · `what` 은 고른 말로 된 알맞은 이름과 설명입니다.
+- `links` 는 공식 사이트입니다(말에 따라 주소가 다릅니다). 입국 규정 · 버스 노선처럼 바뀌는 정보는 본문에 적지 않고 여기로 보냅니다.
 - `picks[].theme` 과 `quiz[].options[].theme` 은 우리말 테마 이름입니다. 화면은 가장 많이 고른 테마(같으면 먼저 고른 것)를 결과로 삼고, 그 테마의 `picks` 를 보여 줍니다. 보여 줄 이름은 `themes` 에서 찾습니다.
 
 ### GET /topics/local
@@ -375,7 +395,11 @@ GET /spots?size=20&cursor=60    → { "items": [61번 ~ 68번], "next_cursor": n
 ```json
 {
   "month": 11,
-  "notice": "수업용 샘플 자료입니다. ...",
+  "notice": "학습용 결과물입니다(공식 안내가 아닙니다). ...",
+  "company": { "name": "탐라아라길 양조장", "where": "제주시 구좌읍", "name_story": "...", "history": ["..."],
+               "lineup": [ { "group": "꽃술 3종", "items": ["동백꽃", "유채꽃", "메밀꽃"] } ],
+               "source": "탐라아라길 양조장의 과제 소개 영상 (2026년 11월)", "confirm": "도수 · 원료 · ... 회사에 확인한 정보만 쓰세요." },
+  "flowers": [ { "id": "camellia", "name": "동백", "months": [12, 1, 2, 3], "story": "...", "in_bloom": false } ],
   "drinks": [ { "id": "omegi", "name": "오메기술", "kind": "맑은 술(약주)", "strength": "13~16도 안팎 (만드는 곳마다 다름)",
                 "story": "...", "taste": "...", "pairing": ["옥돔구이", "빙떡"] } ],
   "products": [ { "id": "bangeo", "name": "방어", "kind": "수산물", "area": "모슬포", "months": [11, 12, 1, 2],
@@ -385,6 +409,7 @@ GET /spots?size=20&cursor=60    → { "items": [61번 ~ 68번], "next_cursor": n
 }
 ```
 
+- `company` 는 주제를 낸 양조장의 소개입니다. 과제 소개 영상에 나온 것만 담았고, 도수 · 원료 · 판매처는 넣지 않았습니다(`confirm` 이 그 안내).
+- `flowers` 는 꽃술의 꽃 세 가지입니다. `in_bloom` 은 `month` 에 피는지. 순서는 바뀌지 않습니다.
 - `products` 는 `month` 에 제철인 것(`in_season` = true)이 앞에 옵니다.
 - `breweries` 의 위치는 마을 수준의 대략 값입니다. 화면은 `notice` 를 반드시 함께 보여 줍니다.
-

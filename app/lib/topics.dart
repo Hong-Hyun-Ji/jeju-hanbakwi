@@ -30,3 +30,6 @@ String? quizResult(List<String> answers) {
   }
   return best;
 }
+
+/// 달 목록을 "12 · 1 · 2 · 3월" 처럼 한 줄로 만듭니다(꽃 · 제철 표시용).
+String monthsText(List<int> months) => months.isEmpty ? '' : '${months.join(' · ')}월';

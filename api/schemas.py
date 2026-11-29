@@ -260,6 +260,17 @@ class Status(BaseModel):
 
 
 # ---------- 기업 주제 (routers/topics.py) ----------
+class TopicBrief(BaseModel):
+    """기업이 과제 소개에서 내건 조건. 화면은 주제 화면 맨 위에 접어 두고 보여 줍니다."""
+    scope: str            # 범위
+    target: str           # 대상
+    format: str           # 형식
+    story: str            # 이 샘플이 담은 제주 이야기
+    rules: list[str]      # 만들 때 지킬 것
+    present: list[str]    # 발표에서 보여 줄 것(심사에서 보는 것)
+    notice: str           # "학습용 결과물" 표시
+
+
 class Topic(BaseModel):
     """기업이 낸 주제 하나와, 그것을 푼 샘플 기능의 이름."""
     id: Literal["coast", "global", "local"]
@@ -268,6 +279,7 @@ class Topic(BaseModel):
     question: str
     title: str
     summary: str
+    brief: TopicBrief
 
 
 class CoastSpot(Spot):
@@ -281,11 +293,38 @@ class CoastSection(BaseModel):
     count: int
 
 
+class CoastWord(BaseModel):
+    word: str
+    meaning: str
+
+
+class CoastStory(BaseModel):
+    """해안 화면이 담은 제주 이야기 — 해녀의 바다 낱말."""
+    title: str
+    intro: str
+    words: list[CoastWord]
+
+
+class OfficialLink(BaseModel):
+    label: str
+    what: str     # 그 사이트에서 확인할 것
+    url: str
+
+
+class CoastOfficial(BaseModel):
+    """운항 시간 · 요금 · 개방 여부는 적지 않고 공식 안내로 보냅니다."""
+    note: str
+    links: list[OfficialLink]
+
+
 class CoastTour(BaseModel):
     """해안 한 바퀴. items 는 북쪽에서 시작해 시계 방향 순서입니다."""
     sections: list[CoastSection]
     kinds: list[str]
     items: list[CoastSpot]
+    story: CoastStory
+    manners: list[str]        # 보기만 할 곳 안내
+    official: CoastOfficial
 
 
 class GuideText(BaseModel):
@@ -302,7 +341,24 @@ class GuidePick(BaseModel):
     theme: str
     name: str
     blurb: str
+    korean: str                # 우리말 이름 — 택시 · 식당에서 보여 줄 수 있게
+    seogwipo: bool             # 서귀포시에 있는 곳인지
+    maps_url: str | None = None   # 구글 지도에서 여는 주소. 위치를 모르면 None
     spot: Spot | None = None   # DB 에서 같은 이름을 못 찾았으면 None (글만 보여 줍니다)
+
+
+class MenuCard(BaseModel):
+    """번역 앱이 틀리는 제주 음식 한 가지."""
+    korean: str
+    roman: str
+    wrong: str | None = None   # 번역 앱이 내놓는 틀린 이름. 없으면 None
+    name: str                  # 그 말로 된 알맞은 이름
+    what: str                  # 무엇인지 한두 문장
+
+
+class GuideLink(BaseModel):
+    label: str
+    url: str
 
 
 class QuizOption(BaseModel):
@@ -326,6 +382,8 @@ class GlobalGuide(BaseModel):
     tips: list[GuideText]
     themes: dict[str, str]    # 우리말 테마 → 그 말로 된 이름
     picks: list[GuidePick]
+    menu: list[MenuCard]
+    links: list[GuideLink]    # 공식 사이트 — 바뀌는 정보는 여기서 확인
     quiz: list[QuizQuestion]
 
 
@@ -360,9 +418,35 @@ class Brewery(BaseModel):
     note: str
 
 
+class LocalLineup(BaseModel):
+    group: str
+    items: list[str]
+
+
+class LocalCompany(BaseModel):
+    """주제를 낸 양조장 소개. 과제 소개 영상에 나온 것만 담습니다."""
+    name: str
+    where: str
+    name_story: str
+    history: list[str]
+    lineup: list[LocalLineup]
+    source: str
+    confirm: str    # 여기 적지 않은 것(도수 · 원료 · 판매처)은 회사에 확인하라는 안내
+
+
+class LocalFlower(BaseModel):
+    id: str
+    name: str
+    months: list[int]
+    story: str
+    in_bloom: bool
+
+
 class LocalGuide(BaseModel):
     month: int
     notice: str
+    company: LocalCompany
+    flowers: list[LocalFlower]
     drinks: list[LocalDrink]
     products: list[LocalProduct]   # 제철인 것이 앞에 옵니다
     breweries: list[Brewery]

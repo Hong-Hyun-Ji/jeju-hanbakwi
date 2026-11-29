@@ -81,6 +81,35 @@ void main() {
     test('Topic', () {
       final t = Topic.fromJson(topicsJson().first);
       expect((t.id, t.company, t.field), ('coast', '트윈쉽스', '관광'));
+      expect(t.brief.rules.length, 2);
+      expect(t.brief.notice, contains('학습용'));
+    });
+
+    test('CoastTour: story · manners · official 을 읽는다', () {
+      expect(tour.story.words.first.word, '바당');
+      expect(tour.manners.single, contains('해녀'));
+      expect(tour.official.links.single.url, 'https://www.visitjeju.net');
+    });
+
+    test('GlobalGuide: wrong · maps_url 은 null 일 수 있다', () {
+      final g = GlobalGuide.fromJson(globalJson());
+      expect(g.picks[0].mapsUrl, isNotNull);
+      expect(g.picks[1].mapsUrl, isNull);
+      expect(g.picks[1].seogwipo, isTrue);
+      expect(g.menu[0].wrong, 'Body Soup');
+      expect(g.menu[1].wrong, isNull);
+      expect(g.links.single.label, contains('Visit Jeju'));
+    });
+
+    test('LocalGuide: company · flowers 를 읽는다', () {
+      final g = LocalGuide.fromJson(localJson());
+      expect(g.company.lineup.single.items, ['동백꽃', '유채꽃', '메밀꽃']);
+      expect(g.flowers.where((f) => f.inBloom).map((f) => f.id), ['buckwheat']);
+    });
+
+    test('monthsText', () {
+      expect(monthsText([12, 1, 2, 3]), '12 · 1 · 2 · 3월');
+      expect(monthsText([]), '');
     });
   });
 }

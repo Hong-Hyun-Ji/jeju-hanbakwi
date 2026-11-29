@@ -1,7 +1,9 @@
 "use client";
 
 // 탐라아라길(로컬상품) 샘플 — 제주 술 · 특산품 도감
-// 이번 달 제철 특산품(알기) → 전통주 이야기(찾기) → 양조장 위치(경험하기) 순서로 한 화면에 놓았습니다.
+// 기업의 세 낱말 "알기 · 찾기 · 경험하기" 순서로 놓았습니다:
+// 양조장 소개 → 알기(이 달의 꽃 · 제철 특산품) → 찾기(전통주 이야기) → 경험하기(양조장 위치).
+// 도수 · 원료 같은 제품 정보는 회사에 확인하라는 조건이 있어, 양조장 소개에는 영상에 나온 것만 적었습니다.
 import { useCallback, useMemo, useState } from "react";
 import { MapPin } from "lucide-react";
 import { SpotMapView } from "@/components/SpotMapView";
@@ -10,14 +12,14 @@ import { TopicHeader } from "@/components/TopicHeader";
 import { card, chip } from "@/components/ui";
 import { getLocalGuide } from "@/lib/api";
 import { osmLink, seasonText } from "@/lib/topics";
-import type { Brewery, LocalGuide } from "@/lib/types";
+import type { Brewery, LocalCompany, LocalFlower, LocalGuide } from "@/lib/types";
 import { useAsync } from "@/hooks/useAsync";
 import { useTopic } from "@/hooks/useTopic";
 
 const FALLBACK = {
   company: "탐라아라길",
   field: "로컬상품",
-  question: "양조장과 전통주, 제주 특산품을 사람들이 더 알고, 찾고, 경험하게 하려면?",
+  question: "양조장과 전통주를 사람들이 더 알고, 찾고, 경험하게 하려면?",
 };
 const MONTHS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
 
@@ -46,8 +48,10 @@ function Guide({ guide, onMonth }: { guide: LocalGuide; onMonth: (month: number)
         {guide.notice}
       </p>
 
+      <Company company={guide.company} />
+
       <section className="space-y-3">
-        <h2 className="text-lg font-bold">{guide.month}월의 제철 특산품</h2>
+        <h2 className="text-lg font-bold">알기 · {guide.month}월의 꽃과 제철 특산품</h2>
         <div className="flex flex-wrap gap-2" role="group" aria-label="달 고르기">
           {MONTHS.map((m) => (
             <button
@@ -61,6 +65,7 @@ function Guide({ guide, onMonth }: { guide: LocalGuide; onMonth: (month: number)
             </button>
           ))}
         </div>
+        <Flowers flowers={guide.flowers} />
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {guide.products.map((product) => (
             // 제철이 아닌 것은 지우지 않고 흐리게 둡니다 — "언제 다시 오면 되는지"가 보이도록
@@ -82,7 +87,7 @@ function Guide({ guide, onMonth }: { guide: LocalGuide; onMonth: (month: number)
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-lg font-bold">제주 술 도감</h2>
+        <h2 className="text-lg font-bold">찾기 · 제주 술 도감</h2>
         <ul className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
           {guide.drinks.map((drink) => (
             <li key={drink.id} className={`${card} space-y-2 p-4`}>
@@ -111,6 +116,61 @@ function Guide({ guide, onMonth }: { guide: LocalGuide; onMonth: (month: number)
   );
 }
 
+// 주제를 낸 양조장. 영상에서 회사가 직접 말한 것만 옮기고, 적지 않은 것은 회사에 확인하라고 알립니다.
+function Company({ company }: { company: LocalCompany }) {
+  return (
+    <section className="space-y-3 rounded-card bg-secondary p-5 text-white md:p-6">
+      <div className="space-y-1">
+        <p className="text-xs font-semibold text-white/80">{company.where}</p>
+        <h2 className="text-xl font-extrabold">{company.name}</h2>
+        <p className="text-sm text-white/90">{company.name_story}</p>
+      </div>
+      <ul className="list-disc space-y-1 pl-5 text-sm text-white/90">
+        {company.history.map((line) => (
+          <li key={line}>{line}</li>
+        ))}
+      </ul>
+      <dl className="grid gap-3 sm:grid-cols-2">
+        {company.lineup.map((group) => (
+          <div key={group.group} className="space-y-1.5 rounded-card bg-white/10 p-3">
+            <dt className="text-sm font-bold">{group.group}</dt>
+            <dd className="flex flex-wrap gap-1.5">
+              {group.items.map((name) => (
+                <span key={name} className="rounded-pill bg-white px-2.5 py-0.5 text-xs font-semibold text-secondary">
+                  {name}
+                </span>
+              ))}
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <p className="text-xs text-white/80">
+        {company.confirm} (출처: {company.source})
+      </p>
+    </section>
+  );
+}
+
+// 꽃술의 꽃 세 가지 — 이 화면이 담은 제주 이야기입니다. 고른 달에 피는 꽃만 또렷하게 보입니다.
+function Flowers({ flowers }: { flowers: LocalFlower[] }) {
+  return (
+    <ul className="grid gap-3 sm:grid-cols-3">
+      {flowers.map((flower) => (
+        <li key={flower.id} className={`${card} space-y-1.5 p-4 ${flower.in_bloom ? "" : "opacity-60"}`}>
+          <div className="flex flex-wrap items-center gap-2">
+            <h3 className="font-bold">{flower.name}</h3>
+            {flower.in_bloom && (
+              <span className="ml-auto rounded-pill bg-primary px-2.5 py-0.5 text-xs font-semibold text-white">지금 피는 꽃</span>
+            )}
+          </div>
+          <p className="text-xs font-semibold text-secondary">{seasonText(flower.months)}</p>
+          <p className="text-sm text-muted">{flower.story}</p>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function Breweries({ breweries }: { breweries: Brewery[] }) {
   // 지도 부품은 번호(id)가 숫자인 곳을 받습니다. 양조장의 id 는 글자라서 차례 번호를 붙여 넘깁니다.
   const pins = useMemo(
@@ -119,7 +179,7 @@ function Breweries({ breweries }: { breweries: Brewery[] }) {
   );
   return (
     <section className="space-y-3">
-      <h2 className="text-lg font-bold">양조장 찾아가기</h2>
+      <h2 className="text-lg font-bold">경험하기 · 양조장 찾아가기</h2>
       <SpotMapView spots={pins} detailLinks={false} className="h-72 w-full rounded-card" />
       <ul className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
         {breweries.map((brewery) => (

@@ -39,9 +39,9 @@ class _TopicsScreenState extends State<TopicsScreen> {
   /// 주제 id 마다 열 화면이 다릅니다. 모르는 id 는 열지 않습니다.
   void _open(Topic topic) {
     final Widget? page = switch (topic.id) {
-      'coast' => const CoastScreen(),
-      'global' => const GlobalScreen(),
-      'local' => const LocalScreen(),
+      'coast' => CoastScreen(topic: topic),
+      'global' => GlobalScreen(topic: topic),
+      'local' => LocalScreen(topic: topic),
       _ => null,
     };
     if (page == null) return;

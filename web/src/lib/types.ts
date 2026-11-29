@@ -196,8 +196,27 @@ export type SpotPatch = Partial<
 // ---------- 기업 주제 (docs/api.md "기업 주제") ----------
 export type TopicId = "coast" | "global" | "local";
 
+/** 기업이 과제 소개에서 내건 조건: 범위 · 대상 · 형식, 만들 때 지킬 것(rules), 발표에서 보여 줄 것(present). */
+export type TopicBrief = {
+  scope: string;
+  target: string;
+  format: string;
+  story: string; // 이 샘플이 담은 제주 이야기
+  rules: string[];
+  present: string[];
+  notice: string; // "학습용 결과물" 표시
+};
+
 /** 기업이 낸 주제 하나와, 그것을 푼 샘플 기능의 이름. */
-export type Topic = { id: TopicId; company: string; field: string; question: string; title: string; summary: string };
+export type Topic = {
+  id: TopicId;
+  company: string;
+  field: string;
+  question: string;
+  title: string;
+  summary: string;
+  brief: TopicBrief;
+};
 
 export type CoastSectionId = "north" | "east" | "south" | "west";
 export type CoastSpot = Spot & { kind: string; section: CoastSectionId };
@@ -206,11 +225,24 @@ export type CoastTour = {
   sections: { id: CoastSectionId; label: string; count: number }[];
   kinds: string[];
   items: CoastSpot[];
+  story: { title: string; intro: string; words: { word: string; meaning: string }[] }; // 해녀의 바다 낱말
+  manners: string[]; // 보기만 할 곳 안내
+  official: { note: string; links: { label: string; what: string; url: string }[] }; // 운항 · 요금은 공식 안내로
 };
 
 export type GuideText = { title: string; body: string };
-/** spot 은 DB 에서 같은 이름을 못 찾았으면 null (글만 보여 줍니다). */
-export type GuidePick = { theme: string; name: string; blurb: string; spot: Spot | null };
+/** spot 은 DB 에서 같은 이름을 못 찾았으면 null (글만 보여 줍니다). maps_url 도 위치를 모르면 null. */
+export type GuidePick = {
+  theme: string;
+  name: string;
+  blurb: string;
+  korean: string; // 우리말 이름 — 택시 · 식당에서 보여 주는 용도
+  seogwipo: boolean;
+  maps_url: string | null;
+  spot: Spot | null;
+};
+/** 번역 앱이 틀리는 제주 음식 한 가지. wrong 은 앱이 내놓는 틀린 이름(없으면 null). */
+export type MenuCard = { korean: string; roman: string; wrong: string | null; name: string; what: string };
 export type QuizQuestion = { id: string; text: string; options: { theme: string; label: string }[] };
 /** 외국인용 소개 한 벌. 모든 글이 lang 으로 되어 있습니다. */
 export type GlobalGuide = {
@@ -222,11 +254,32 @@ export type GlobalGuide = {
   tips: GuideText[];
   themes: Record<string, string>;
   picks: GuidePick[];
+  menu: MenuCard[];
+  links: { label: string; url: string }[];
   quiz: QuizQuestion[];
 };
 
 export type LocalDrink = { id: string; name: string; kind: string; strength: string; story: string; taste: string; pairing: string[] };
 export type LocalProduct = { id: string; name: string; kind: string; area: string; months: number[]; note: string; in_season: boolean };
 export type Brewery = { id: string; name: string; area: string; town: string; lat: number; lng: number; drinks: string[]; note: string };
+/** 주제를 낸 양조장 소개. 과제 소개 영상에 나온 것만 담습니다(도수 · 원료는 없음). */
+export type LocalCompany = {
+  name: string;
+  where: string;
+  name_story: string;
+  history: string[];
+  lineup: { group: string; items: string[] }[];
+  source: string;
+  confirm: string;
+};
+export type LocalFlower = { id: string; name: string; months: number[]; story: string; in_bloom: boolean };
 /** products 는 month 에 제철인 것이 앞에 옵니다. */
-export type LocalGuide = { month: number; notice: string; drinks: LocalDrink[]; products: LocalProduct[]; breweries: Brewery[] };
+export type LocalGuide = {
+  month: number;
+  notice: string;
+  company: LocalCompany;
+  flowers: LocalFlower[];
+  drinks: LocalDrink[];
+  products: LocalProduct[];
+  breweries: Brewery[];
+};
