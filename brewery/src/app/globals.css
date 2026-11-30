@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+/*
+  디자인 토큰 — 색과 글꼴은 여기 한 곳에서만 정합니다.
+  회사소개서의 느낌을 따랐습니다: 어두운 먹색 쪽과 미색 · 베이지 쪽이 번갈아 나오고,
+  작은 영문 머리글은 밝은 쪽에서 붉은색, 어두운 쪽에서 금색입니다.
+*/
+@theme {
+  --color-night: #1e2321; /* 어두운 구역 바탕(초록빛이 도는 먹색) */
+  --color-cream: #f3efe6; /* 밝은 구역 바탕 */
+  --color-beige: #e6ddcd; /* 한 단계 진한 밝은 바탕 */
+  --color-card: #fbf8f3; /* 카드 바탕 */
+  --color-ink: #23201c; /* 본문 글자 */
+  --color-muted: #6b655c; /* 보조 글자 */
+  --color-line: #d9d1c3; /* 가는 선 */
+  --color-red: #a3313a; /* 밝은 쪽 머리글 · 카드 윗선 */
+  --color-gold: #c9a14a; /* 어두운 쪽 머리글 */
+  --color-plan: #d4c3a6; /* 연혁에서 "계획" 칸의 윗선 */
+
+  /* 꽃술 3종 — 병과 상자 색에 맞춘 강조색 */
+  --color-pink: #d9798f;
+  --color-pink-soft: #f8e9ec;
+  --color-yellow: #cfa21f;
+  --color-yellow-soft: #f8f1dc;
+  --color-green: #5e9e6e;
+  --color-green-soft: #e6f1e8;
+
+  --font-sans: "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+  --font-serif: "Noto Serif KR", "Nanum Myeongjo", serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* 위에 고정된 메뉴(56px)에 구역 제목이 가리지 않게 합니다. */
+  scroll-padding-top: 56px;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  /* 한글이 낱말 중간에서 줄바꿈되지 않게 합니다("시/작을" 처럼 끊기는 것 방지). */
+  word-break: keep-all;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+/* 꽃술 사진이 바뀔 때 살짝 떠오르는 효과 (animate-[rise_...] 로 씀) */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* 메뉴 가로 스크롤 줄의 스크롤바를 숨깁니다. */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
