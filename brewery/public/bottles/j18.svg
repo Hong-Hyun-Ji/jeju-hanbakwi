@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500" role="img" aria-label="마셔블랑 병 그림">
+  <defs>
+    <clipPath id="b"><path d="M156 432 Q156 444 168 444 L232 444 Q244 444 244 432 L244 270 Q244 214 214 196 L212 112 L188 112 L186 196 Q156 214 156 270 Z"/></clipPath>
+    <linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.55"/><stop offset="0.35" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect width="400" height="500" fill="#f8f0e4"/>
+  <path d="M0 452 Q100 420 200 438 T400 444 L400 500 L0 500 Z" fill="#e0a24a" opacity="0.18"/>
+  <ellipse cx="200" cy="448" rx="76" ry="9" fill="#23201c" opacity="0.12"/>
+  <path d="M156 432 Q156 444 168 444 L232 444 Q244 444 244 432 L244 270 Q244 214 214 196 L212 112 L188 112 L186 196 Q156 214 156 270 Z" fill="#ffffff" fill-opacity="0.6" stroke="#23201c" stroke-opacity="0.35" stroke-width="2"/>
+  <g clip-path="url(#b)">
+    <rect x="130" y="268" width="140" height="200" fill="#e8a33d" opacity="0.7"/>
+    <rect x="130" y="90" width="140" height="360" fill="url(#g)"/>
+  </g>
+  <rect x="185" y="92" width="30" height="24" rx="4" fill="#1e2321"/>
+  <rect x="152" y="320" width="96" height="64" rx="6" fill="#fbf8f3" stroke="#a3313a" stroke-width="1.5"/>
+  <text x="200" y="346" text-anchor="middle" font-family="Noto Serif KR, serif" font-size="15" fill="#23201c">마셔블랑</text>
+  <text x="200" y="372" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="12" fill="#6b655c">12%</text>
+  <text x="20" y="485" font-family="Noto Sans KR, sans-serif" font-size="11" fill="#6b655c">그림 · 실제 병과 다릅니다</text>
+</svg>

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { TONE_CLASS } from "@/lib/carousel";
 import { CRAFT_IMAGES, FLOWER_ASSETS, LINEUP_ASSETS } from "@/lib/content";
 import { LANGS } from "@/lib/i18n";
-import { LIQUOR_TYPES } from "@/lib/samples";
+import { LIQUOR_TYPES } from "@/lib/liquor";
 import { getDict } from "./index";
 
 const ko = getDict("ko");

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500" role="img" aria-label="별그리안 초설감 병 그림">
+  <defs>
+    <clipPath id="b"><path d="M150 432 Q150 444 162 444 L238 444 Q250 444 250 432 L250 230 L226 206 L222 128 L178 128 L174 206 L150 230 Z"/></clipPath>
+    <linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.55"/><stop offset="0.35" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect width="400" height="500" fill="#eef1f1"/>
+  <path d="M0 452 Q100 420 200 438 T400 444 L400 500 L0 500 Z" fill="#8fa3a8" opacity="0.18"/>
+  <ellipse cx="200" cy="448" rx="76" ry="9" fill="#23201c" opacity="0.12"/>
+  <path d="M150 432 Q150 444 162 444 L238 444 Q250 444 250 432 L250 230 L226 206 L222 128 L178 128 L174 206 L150 230 Z" fill="#ffffff" fill-opacity="0.6" stroke="#23201c" stroke-opacity="0.35" stroke-width="2"/>
+  <g clip-path="url(#b)">
+    <rect x="130" y="250" width="140" height="200" fill="#dfe7ea" opacity="0.55"/>
+    <rect x="130" y="90" width="140" height="360" fill="url(#g)"/>
+  </g>
+  <rect x="174" y="104" width="52" height="26" rx="4" fill="#1e2321"/>
+  <rect x="152" y="300" width="96" height="84" rx="6" fill="#fbf8f3" stroke="#a3313a" stroke-width="1.5"/>
+  <text x="200" y="326" text-anchor="middle" font-family="Noto Serif KR, serif" font-size="15" fill="#23201c">별그리안</text><text x="200" y="346" text-anchor="middle" font-family="Noto Serif KR, serif" font-size="15" fill="#23201c">초설감</text>
+  <text x="200" y="372" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="12" fill="#6b655c">40%</text>
+  <text x="20" y="485" font-family="Noto Sans KR, sans-serif" font-size="11" fill="#6b655c">그림 · 실제 병과 다릅니다</text>
+</svg>

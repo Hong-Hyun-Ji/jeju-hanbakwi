@@ -3,13 +3,14 @@
 // 전통주 도감: 종류 탭 → 서버(/liquors)에서 받은 카드 목록.
 // 불러오는 중 · 결과 없음 · 오류(서버 꺼짐) 세 상태를 모두 그립니다.
 // 탭 · 안내 글은 언어를 따르지만, 술 이름 · 맛 설명은 서버 데이터가 한국어뿐이라 그대로 보여 줍니다.
+// 실제 제주 술의 사실 정보만 쓰고, 사진 대신 직접 그린 병 그림을 씁니다. 출처는 카드마다 링크로 밝힙니다.
 import { useState } from "react";
 import { Heading, Section } from "@/components/Section";
 import { useLiquors } from "@/hooks/useLiquors";
 import type { Liquor, LiquorFilter } from "@/lib/api";
 import { getDict, type Dict } from "@/lib/dict";
 import { formatPrice, type Lang } from "@/lib/i18n";
-import { LIQUOR_TYPES } from "@/lib/samples";
+import { LIQUOR_TYPES, sourceHost } from "@/lib/liquor";
 
 const FILTERS: LiquorFilter[] = ["전체", ...LIQUOR_TYPES];
 
@@ -23,7 +24,7 @@ export function LiquorCatalog({ lang }: { lang: Lang }) {
     <Section id="liquors" tone="paper">
       <Heading eyebrow={copy.eyebrow} title={copy.title} />
       <div className="mt-6 text-center">
-        <span className="inline-block border border-red px-3 py-1 text-xs font-bold text-red">{copy.sampleBadge}</span>
+        <span className="inline-block border border-red px-3 py-1 text-xs font-bold text-red">{copy.badge}</span>
         <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-muted">{copy.lead}</p>
         {copy.dataNote && <p className="mx-auto mt-2 max-w-2xl text-xs text-muted">{copy.dataNote}</p>}
       </div>
@@ -114,7 +115,20 @@ function LiquorCard({ liquor, lang, copy }: { liquor: Liquor; lang: Lang; copy: 
         <p className="mt-3 text-xs text-muted">
           {copy.pairing}: {liquor.pairing}
         </p>
-        <p className="mt-2 text-sm">{formatPrice(liquor.price, lang)}</p>
+        {/* 가격은 확인한 출처가 있을 때만 보여 줍니다(조사 때의 참고 가격). */}
+        {liquor.price !== null && (
+          <p className="mt-2 text-sm">
+            {formatPrice(liquor.price, lang)} <span className="text-xs text-muted">{copy.priceNote}</span>
+          </p>
+        )}
+        {liquor.source_url && (
+          <p className="mt-2 text-xs text-muted">
+            {copy.source}:{" "}
+            <a href={liquor.source_url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-red">
+              {liquor.source || sourceHost(liquor.source_url)}
+            </a>
+          </p>
+        )}
       </div>
     </article>
   );
