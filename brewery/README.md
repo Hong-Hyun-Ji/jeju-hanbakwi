@@ -34,6 +34,8 @@ npm --prefix brewery run dev
 - 다른 브랜치에 푸시하면 미리보기 주소만 생기고 운영 주소는 그대로입니다.
 - 환경변수를 바꾼 뒤에는 Vercel → Deployments → **Redeploy** 를 눌러야 반영됩니다.
 
+자동 검사(CI): 푸시할 때마다 GitHub Actions(`.github/workflows/ci.yml`)가 서버 `pytest` 와 양조장 `lint · tsc · test · build` 를 돌립니다. 결과는 GitHub 저장소의 **Actions** 탭과 커밋 옆 ✅ / ❌ 로 봅니다. ❌ 가 뜨면 그 단계의 기록을 열어 고친 뒤 다시 푸시하세요.
+
 ## 고치는 곳
 
 | 바꾸고 싶은 것 | 파일 |

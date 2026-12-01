@@ -227,6 +227,8 @@ VS Code 에서는 `Ctrl+Shift+P` → `Tasks: Run Task` 의 "검사: …" 작업�
 | 관광지 샘플(`spots`) 넣기 | ⏳ 양조장 화면이 쓰지 않아 넣지 않음 |
 | 서버 지역 | ⏳ `api/vercel.json` 을 Supabase 와 같은 시드니(`syd1`)로 바꿨으나, 배포 기록에는 `icn1` 로 찍힘. 무료 요금제의 지역 반영 여부 미확인 |
 | GitHub 연결 자동 배포 (운영 브랜치 `my-jeju`, Root Directory `api` · `brewery`) | ✅ 커밋 `220a2c6` 푸시 → 두 프로젝트 모두 Production 자동 배포 Ready, 배포 뒤 `/liquors` 200 · 화면 응답 확인 |
+| 자동 검사 CI (`.github/workflows/ci.yml`, GitHub Actions) | ✅ 커밋 `3383588` 푸시 → 서버 pytest, 양조장 lint · tsc · test · build 모두 success |
+| CI 가 실패하면 배포를 막기 | ⏳ 지금은 CI 와 Vercel 배포가 따로 돎. 테스트가 깨져도 빌드만 되면 배포됨 |
 
 ## 확인하다 찾아 고친 것
 
