@@ -2,20 +2,20 @@
 
 /*
   디자인 토큰 — 색과 글꼴은 여기 한 곳에서만 정합니다.
-  회사소개서의 느낌을 따랐습니다: 어두운 먹색 쪽과 미색 · 베이지 쪽이 번갈아 나오고,
-  작은 영문 머리글은 밝은 쪽에서 붉은색, 어두운 쪽에서 금색입니다.
+  흰 종이 같은 바탕에 먹색 글자, 넓은 여백, 붉은 낙관 한 점. 이야기가 무거운 구역만 검은 바탕을 씁니다.
+  (전통 증류주 브랜드 누리집들의 절제된 분위기를 참고했고, 색 · 그림 · 문구는 직접 만들었습니다)
 */
 @theme {
-  --color-night: #1e2321; /* 어두운 구역 바탕(초록빛이 도는 먹색) */
-  --color-cream: #f3efe6; /* 밝은 구역 바탕 */
-  --color-beige: #e6ddcd; /* 한 단계 진한 밝은 바탕 */
-  --color-card: #fbf8f3; /* 카드 바탕 */
-  --color-ink: #23201c; /* 본문 글자 */
-  --color-muted: #6b655c; /* 보조 글자 */
-  --color-line: #d9d1c3; /* 가는 선 */
-  --color-red: #a3313a; /* 밝은 쪽 머리글 · 카드 윗선 */
-  --color-gold: #c9a14a; /* 어두운 쪽 머리글 */
-  --color-plan: #d4c3a6; /* 연혁에서 "계획" 칸의 윗선 */
+  --color-dark: #101010; /* 검은 구역 바탕 (역사 · 이름 · 체험 · 문의) */
+  --color-paper: #ffffff; /* 기본 바탕 — 흰 종이 */
+  --color-mist: #f4f2ee; /* 한 단계 어두운 바탕 — 안개 낀 회색 */
+  --color-card: #faf9f6; /* 카드 바탕 */
+  --color-ink: #151515; /* 본문 글자 — 먹색 */
+  --color-muted: #6f6f6f; /* 보조 글자 */
+  --color-line: #e3e0da; /* 가는 선 */
+  --color-red: #b0242c; /* 낙관 붉은색 — 강조는 이 색 하나만 */
+  --color-gold: #b9a06c; /* 검은 바탕 위의 강조 */
+  --color-plan: #d8d2c6; /* 연혁에서 "계획" 칸의 윗선 */
 
   /* 꽃술 3종 — 병과 상자 색에 맞춘 강조색 */
   --color-pink: #d9798f;
@@ -27,16 +27,18 @@
 
   --font-sans: "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
   --font-serif: "Noto Serif KR", "Nanum Myeongjo", serif;
+  /* 자간을 넓게 벌린 영문 제목 (H I S T O R Y) */
+  --font-display: "Cormorant Garamond", "Noto Serif KR", serif;
 }
 
 html {
   scroll-behavior: smooth;
-  /* 위에 고정된 메뉴(56px)에 구역 제목이 가리지 않게 합니다. */
-  scroll-padding-top: 56px;
+  /* 위에 고정된 메뉴(64px)에 구역 제목이 가리지 않게 합니다. */
+  scroll-padding-top: 64px;
 }
 
 body {
-  background: var(--color-cream);
+  background: var(--color-paper);
   color: var(--color-ink);
   font-family: var(--font-sans);
   /* 한글이 낱말 중간에서 줄바꿈되지 않게 합니다("시/작을" 처럼 끊기는 것 방지). */
@@ -58,6 +60,11 @@ body {
     opacity: 1;
     transform: none;
   }
+}
+
+/* 첫 화면의 세로쓰기 제목 */
+.vertical {
+  writing-mode: vertical-rl;
 }
 
 /* 메뉴 가로 스크롤 줄의 스크롤바를 숨깁니다. */

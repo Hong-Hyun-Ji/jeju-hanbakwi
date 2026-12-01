@@ -20,18 +20,18 @@ export function FlowerShowcase() {
 
   return (
     <section id="flowers" className={`transition-colors duration-700 ${tone.soft}`}>
-      <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-20 md:grid-cols-2 md:gap-16 md:px-8 md:py-28">
+      <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-24 md:grid-cols-2 md:gap-16 md:px-8 md:py-36">
         <div className="order-2 flex justify-center md:order-1">
           <img
             key={flower.id}
             src={flower.image}
             alt={`${flower.name} 병과 상자`}
-            className="h-[60vh] max-h-[560px] w-auto animate-[rise_0.6s_ease-out] rounded-sm object-contain shadow-sm"
+            className="h-[60vh] max-h-[560px] w-auto animate-[rise_0.6s_ease-out] object-contain"
           />
         </div>
 
         <div className="order-1 md:order-2">
-          <Heading eyebrow="FLOWER SERIES" title="꽃술 3종, 한 잔에 세 번의 감동" />
+          <Heading eyebrow="Flowers" title="꽃술 3종, 한 잔에 세 번의 감동" align="left" />
 
           <div role="tablist" aria-label="꽃술 고르기" onKeyDown={onKeyDown} className="mt-8 flex flex-wrap gap-2">
             {FLOWERS.map((f, i) => {
@@ -45,7 +45,7 @@ export function FlowerShowcase() {
                   aria-controls="flower-panel"
                   tabIndex={on ? 0 : -1}
                   onClick={() => setIndex(i)}
-                  className={`rounded-full border px-4 py-2 text-sm transition-colors ${
+                  className={`border px-4 py-2 font-serif text-sm transition-colors ${
                     on ? `${t.border} ${t.text} bg-white font-bold` : "border-line bg-white/60 text-muted hover:text-ink"
                   }`}
                 >
@@ -57,7 +57,7 @@ export function FlowerShowcase() {
 
           <div id="flower-panel" role="tabpanel" className="mt-8">
             <p className={`text-sm font-bold tracking-widest ${tone.text}`}>{flower.season}</p>
-            <h3 className="mt-2 font-serif text-3xl font-bold">{flower.name}</h3>
+            <h3 className="mt-2 font-serif text-3xl font-semibold">{flower.name}</h3>
             <p className="mt-4 max-w-md leading-relaxed text-muted">{flower.story}</p>
           </div>
         </div>

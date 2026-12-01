@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="400" height="500" role="img" aria-label="숲길 하귤 와인 병 그림">
+  <defs>
+    <clipPath id="b"><path d="M142 428 Q142 440 154 440 L246 440 Q258 440 258 428
+    L258 270 Q258 210 217 206 L217 100
+    L183 100 L183 206 Q142 210 142 270 Z"/></clipPath>
+    <linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.5"/><stop offset="0.35" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect width="400" height="500" fill="#fbf4da"/>
+  <circle cx="136" cy="33" r="1.5" fill="#e9c24a" opacity="0.25"/><circle cx="233" cy="94" r="2.5" fill="#e9c24a" opacity="0.25"/><circle cx="330" cy="155" r="3.5" fill="#e9c24a" opacity="0.25"/><circle cx="27" cy="46" r="1.5" fill="#e9c24a" opacity="0.25"/><circle cx="124" cy="107" r="2.5" fill="#e9c24a" opacity="0.25"/><circle cx="221" cy="168" r="3.5" fill="#e9c24a" opacity="0.25"/><circle cx="318" cy="59" r="1.5" fill="#e9c24a" opacity="0.25"/><circle cx="15" cy="120" r="2.5" fill="#e9c24a" opacity="0.25"/><circle cx="112" cy="11" r="3.5" fill="#e9c24a" opacity="0.25"/><circle cx="209" cy="72" r="1.5" fill="#e9c24a" opacity="0.25"/><circle cx="306" cy="133" r="2.5" fill="#e9c24a" opacity="0.25"/><circle cx="3" cy="24" r="3.5" fill="#e9c24a" opacity="0.25"/><circle cx="100" cy="85" r="1.5" fill="#e9c24a" opacity="0.25"/><circle cx="197" cy="146" r="2.5" fill="#e9c24a" opacity="0.25"/>
+  <path d="M40 440 Q120 380 200 420 T360 430 L400 440 L400 500 L0 500 L0 450 Z" fill="#e9c24a" opacity="0.18"/>
+  <ellipse cx="200" cy="446" rx="78" ry="10" fill="#23201c" opacity="0.12"/>
+  <path d="M142 428 Q142 440 154 440 L246 440 Q258 440 258 428
+    L258 270 Q258 210 217 206 L217 100
+    L183 100 L183 206 Q142 210 142 270 Z" fill="#ffffff" fill-opacity="0.55" stroke="#23201c" stroke-opacity="0.35" stroke-width="2"/>
+  <g clip-path="url(#b)">
+    <rect x="137" y="290" width="126" height="155" fill="#e9c24a" opacity="0.75"/>
+    <rect x="142" y="100" width="116" height="340" fill="url(#g)"/>
+  </g>
+  <rect x="180" y="82" width="40" height="22" rx="4" fill="#1e2321"/>
+  <rect x="152" y="313.5" width="96" height="70" rx="6" fill="#fbf8f3" stroke="#a3313a" stroke-width="1.5"/>
+  <text x="200" y="343.5" text-anchor="middle" font-family="Noto Serif KR, serif" font-size="18" fill="#23201c">과실주</text>
+  <text x="200" y="367.5" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="13" fill="#6b655c">10%</text>
+  <text x="20" y="485" font-family="Noto Sans KR, sans-serif" font-size="11" fill="#6b655c">샘플 그림 · 가상 제품</text>
+</svg>

@@ -19,12 +19,29 @@ export const BRAND = {
 
 // 위 메뉴. id 는 각 구역의 id 와 같아야 눌렀을 때 그 구역으로 갑니다.
 export const NAV = [
+  { id: "history", label: "역사" },
   { id: "overview", label: "회사" },
   { id: "flowers", label: "꽃술" },
   { id: "business", label: "사업" },
   { id: "lineup", label: "제품" },
+  { id: "liquors", label: "도감" },
   { id: "craft", label: "기술" },
   { id: "experience", label: "체험" },
   { id: "milestones", label: "연혁" },
   { id: "partner", label: "문의" },
 ] as const;
+
+// 전통주 도감 구역의 문구. 데이터는 서버(/liquors)에서 받아 옵니다.
+export const LIQUOR_COPY = {
+  eyebrow: "Collection",
+  title: "제주 전통주 도감",
+  sampleBadge: "샘플(가상) 데이터",
+  lead: "공공데이터에 제주 양조장 목록이 없어 연습용으로 만든 가상의 술 40가지입니다. 양조장 이름 · 도수 · 가격은 실제와 관계없습니다.",
+  all: "전체",
+  loading: "전통주를 불러오는 중입니다…",
+  empty: "이 종류의 술이 아직 없습니다.",
+  errorTitle: "전통주를 불러오지 못했습니다.",
+  errorHelp: "서버(api)가 켜져 있는지 확인한 뒤 다시 시도해 주세요.",
+  retry: "다시 시도",
+  pairing: "어울리는 음식",
+};
