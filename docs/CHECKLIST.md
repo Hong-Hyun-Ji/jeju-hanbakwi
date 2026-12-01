@@ -226,7 +226,7 @@ VS Code 에서는 `Ctrl+Shift+P` → `Tasks: Run Task` 의 "검사: …" 작업�
 | 비밀 값이 배포 파일에 섞이지 않음 | ✅ `api/.vercelignore` · `brewery/.vercelignore` 로 `.env*` 제외. 키는 Vercel 환경변수에만 |
 | 관광지 샘플(`spots`) 넣기 | ⏳ 양조장 화면이 쓰지 않아 넣지 않음 |
 | 서버 지역 | ⏳ `api/vercel.json` 을 Supabase 와 같은 시드니(`syd1`)로 바꿨으나, 배포 기록에는 `icn1` 로 찍힘. 무료 요금제의 지역 반영 여부 미확인 |
-| GitHub 연결 자동 배포 (운영 브랜치 `my-jeju`, Root Directory `api` · `brewery`) | 설정 완료, 시험 푸시 결과는 아래 줄 |
+| GitHub 연결 자동 배포 (운영 브랜치 `my-jeju`, Root Directory `api` · `brewery`) | ✅ 커밋 `220a2c6` 푸시 → 두 프로젝트 모두 Production 자동 배포 Ready, 배포 뒤 `/liquors` 200 · 화면 응답 확인 |
 
 ## 확인하다 찾아 고친 것
 
