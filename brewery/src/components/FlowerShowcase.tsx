@@ -31,7 +31,8 @@ export function FlowerShowcase({ lang }: { lang: Lang }) {
             key={asset.id}
             src={asset.image}
             alt={`${flower.name} ${flowers.imageAlt}`}
-            className="h-[60vh] max-h-[560px] w-auto animate-[rise_0.6s_ease-out] object-contain"
+            // 사진의 흰 바탕이 꽃술 색 바탕에 녹아들도록 곱하기(multiply)로 겹칩니다.
+            className="aspect-square w-full max-w-[560px] animate-[rise_0.6s_ease-out] object-contain mix-blend-multiply"
           />
         </div>
 

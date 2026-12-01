@@ -62,7 +62,7 @@ npm --prefix brewery run dev
 | 색 · 글꼴 | `src/app/globals.css` |
 | 사진 파일 | `public/products/` |
 
-사진은 회사소개서 PDF 에서 잘라 낸 것이라 해상도가 낮습니다. 원본 사진을 받으면 같은 이름으로 바꿔 넣으세요.
+꽃술 3종 사진(`camellia.jpg` · `canola.jpg` · `buckwheat.jpg`)은 받은 제품 사진(600×600, 흰 바탕)으로 바꿨습니다. 흰 바탕은 화면에서 곱하기(multiply)로 겹쳐 꽃술 색 바탕에 녹아들게 합니다. 나머지 사진은 회사소개서 PDF 에서 잘라 낸 것이라 해상도가 낮습니다. 원본 사진을 받으면 같은 이름으로 바꿔 넣으세요.
 
 ## 지킬 것
 
