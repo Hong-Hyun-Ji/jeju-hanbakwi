@@ -27,13 +27,12 @@ npm --prefix brewery run dev
 | 화면 | https://tamra-aragil-brewery.vercel.app | `tamra-aragil-brewery` (환경변수 `NEXT_PUBLIC_API_URL`) |
 | 서버 | https://tamra-aragil-api.vercel.app | `tamra-aragil-api` (`SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `ALLOWED_ORIGINS`) |
 
-고친 뒤 다시 올리기 (각 폴더에서):
+두 프로젝트 모두 GitHub `Hong-Hyun-Ji/jeju-hanbakwi` 에 연결되어 있습니다.
 
-```powershell
-vercel deploy --prod
-```
-
-환경변수를 바꾼 뒤에도 다시 올려야 반영됩니다.
+- **`my-jeju` 브랜치에 푸시하면 자동으로 운영 주소에 다시 배포**됩니다.
+- 화면은 `brewery/`, 서버는 `api/` 폴더만 봅니다(Root Directory). 그 폴더가 바뀌지 않은 푸시는 배포를 건너뜁니다.
+- 다른 브랜치에 푸시하면 미리보기 주소만 생기고 운영 주소는 그대로입니다.
+- 환경변수를 바꾼 뒤에는 Vercel → Deployments → **Redeploy** 를 눌러야 반영됩니다.
 
 ## 고치는 곳
 
