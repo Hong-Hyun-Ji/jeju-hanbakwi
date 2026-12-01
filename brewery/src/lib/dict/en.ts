@@ -21,6 +21,17 @@ export const en: Dict = {
     drinkingWarning:
       "Excessive drinking can cause stroke, memory loss or dementia. Drinking during pregnancy increases the risk of birth defects. In Korea, alcohol may be purchased from age 19.",
   },
+  // 처음 들어올 때 나이 확인 창
+  ageGate: {
+    title: "Are you 19 or older?",
+    body: "This site introduces alcoholic drinks. Only people aged 19 and over may enter.",
+    yes: "Yes",
+    no: "No",
+    deniedTitle: "Sorry, you must be 19 or older",
+    deniedBody: "To protect young people, this site about alcoholic drinks is only for visitors aged 19 and over.",
+    back: "Choose again",
+    note: "If you choose 'Yes', we won't ask again on this device for 30 days. Excessive drinking harms your health.",
+  },
   ui: {
     navLabel: "Sections",
     langLabel: "Language",
