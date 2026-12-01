@@ -38,11 +38,11 @@ SPOTS = [
 ]
 
 
-def make_liquor(liquor_id: int, name: str, type: str, abv: float, price: int) -> dict:
+def make_liquor(liquor_id: int, name: str, type: str, abv: float, price: int | None) -> dict:
     """필드는 schemas.Liquor 와 같습니다."""
     return {
         "id": liquor_id,
-        "code": f"s{liquor_id:02d}",
+        "code": f"j{liquor_id:02d}",
         "name": name,
         "brewery": "테스트 양조장",
         "type": type,
@@ -53,8 +53,10 @@ def make_liquor(liquor_id: int, name: str, type: str, abv: float, price: int) ->
         "price": price,
         "tasting_note": f"{name} 맛 설명입니다.",
         "pairing": "빙떡",
-        "image": f"/samples/s{liquor_id:02d}.svg",
-        "is_sample": True,
+        "image": f"/bottles/j{liquor_id:02d}.svg",
+        "is_sample": False,
+        "source": "테스트 출처",
+        "source_url": "https://example.com/liquor",
     }
 
 
@@ -63,7 +65,7 @@ LIQUORS = [
     make_liquor(1, "테스트 오메기술", "약주", 13, 18000),
     make_liquor(2, "테스트 고소리", "증류주", 40, 35000),
     make_liquor(3, "테스트 막걸리", "탁주", 6, 5000),
-    make_liquor(4, "테스트 한라봉 와인", "과실주", 11, 32000),
+    make_liquor(4, "테스트 한라봉 와인", "과실주", 11, None),  # 가격을 확인하지 못한 술
     make_liquor(5, "테스트 메밀소주", "증류주", 25, 28000),
 ]
 

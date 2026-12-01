@@ -50,11 +50,13 @@ class Liquor(BaseModel):
     volume_ml: int
     ingredients: list[str] = []
     area: str = ""
-    price: int                 # 원
+    price: int | None = None   # 원. 확인한 출처가 없으면 None
     tasting_note: str = ""
     pairing: str = ""
     image: str | None = None   # brewery/public 안의 그림 경로
     is_sample: bool = True
+    source: str = ""           # 사실 정보를 확인한 출처 이름
+    source_url: str | None = None
 
 
 class LiquorList(BaseModel):

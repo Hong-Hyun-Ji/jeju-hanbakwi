@@ -39,27 +39,33 @@
 
 ```json
 {
-  "id": 1,
-  "code": "s01",
-  "name": "바람결 오메기술",
-  "brewery": "바람결 양조장",
-  "type": "약주",
-  "abv": 13,
+  "id": 8,
+  "code": "j08",
+  "name": "고소리술",
+  "brewery": "제주샘영농조합법인",
+  "type": "증류주",
+  "abv": 40,
   "volume_ml": 375,
-  "ingredients": ["차조", "쌀", "누룩"],
-  "area": "제주시 구좌읍",
-  "price": 18000,
-  "tasting_note": "차조의 고소함과 은은한 단맛이 부드럽게 이어집니다.",
-  "pairing": "빙떡",
-  "image": "/samples/s01.svg",
-  "is_sample": true
+  "ingredients": ["쌀", "차조", "누룩"],
+  "area": "제주시 애월읍",
+  "price": 35000,
+  "tasting_note": "오메기술을 소줏고리(고소리)로 내린 증류주입니다. …",
+  "pairing": "돔베고기",
+  "image": "/bottles/j08.svg",
+  "is_sample": false,
+  "source": "더술닷컴",
+  "source_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00000573"
 }
 ```
 
-- 공공데이터포털에 제주 양조장 · 전통주 목록이 없어 만든 **가상 샘플 40건**입니다. `is_sample` 이 `true` 면 화면에 "샘플(가상)" 표시를 합니다.
-- `type`: 탁주 · 약주 · 증류주 · 과실주
-- `abv` 는 도수(%), `price` 는 원입니다.
-- `image` 는 양조장 페이지(`brewery/`, 포트 3001)의 `public/` 안 경로입니다. 직접 그린 그림이라 출처 표시가 필요 없습니다.
+- 실제로 제주에서 빚는 술입니다. 이름 · 양조장 · 도수 · 용량 · 원료 같은 **사실 정보**만 공개 자료에서 옮기고, `tasting_note` · `pairing` 은 우리 말로 새로 썼습니다.
+- `source` · `source_url`: 사실 정보를 확인한 출처. 화면에 함께 보여 줍니다.
+- `price` 는 원이고, **확인한 출처가 없으면 `null`** 입니다. 값이 있어도 조사한 때의 참고 가격입니다.
+- `type`: 탁주 · 약주 · 증류주 · 과실주. 법적으로 기타주류 · 리큐르인 술은 가장 가까운 종류에 넣었습니다.
+- `abv` 는 도수(%)입니다.
+- `image` 는 양조장 페이지(`brewery/`, 포트 3001)의 `public/` 안 경로입니다. 제품 사진은 저작권이 있어 쓰지 않고, 종류별 병 모양에 이름 · 도수만 적은 **직접 그린 그림**을 씁니다.
+- `is_sample` 이 `true` 면 가상의 연습용 데이터입니다(예전 샘플 s01~s40 은 지웠습니다).
+- 데이터 원본은 `supabase/jeju_liquors.json` 하나입니다. `python supabase/build_liquors.py` 로 `seed_liquors.sql` 과 술병 그림을 함께 만듭니다.
 
 ### Itinerary (일정)
 
@@ -88,7 +94,7 @@
 | GET | `/meta` | - | 화면에서 쓰는 선택지 |
 | GET | `/spots` | - | 관광지 목록 |
 | GET | `/spots/{id}` | - | 관광지 한 곳 (없으면 404) |
-| GET | `/liquors` | - | 제주 전통주 목록 (샘플) |
+| GET | `/liquors` | - | 제주 전통주 목록 (실제 제주 술, 사실 정보 + 출처) |
 | GET | `/liquors/{id}` | - | 전통주 하나 (없으면 404) |
 | GET | `/weather` | - | 제주시·서귀포시 오늘부터 4일 날씨 |
 | POST | `/agent/plan` | - | AI 일정 짜기 |

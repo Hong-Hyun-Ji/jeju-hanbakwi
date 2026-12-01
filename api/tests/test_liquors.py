@@ -8,9 +8,10 @@ def test_liquors_default_page(client):
     first = body["items"][0]
     assert set(first) == {
         "id", "code", "name", "brewery", "type", "abv", "volume_ml", "ingredients",
-        "area", "price", "tasting_note", "pairing", "image", "is_sample",
+        "area", "price", "tasting_note", "pairing", "image", "is_sample", "source", "source_url",
     }
-    assert first["is_sample"] is True
+    assert first["is_sample"] is False
+    assert first["source"]
 
 
 def test_liquors_filter_by_type(client):
@@ -36,3 +37,8 @@ def test_liquor_detail_and_404(client):
     missing = client.get("/liquors/9999")
     assert missing.status_code == 404
     assert "detail" in missing.json()
+
+
+def test_liquor_price_can_be_unknown(client):
+    # 가격을 확인한 출처가 없는 술은 price 가 null 로 나갑니다 (지어낸 값을 넣지 않음).
+    assert client.get("/liquors/4").json()["price"] is None
