@@ -1,11 +1,13 @@
 "use client";
 
-// 전통주 도감: 종류 탭 → 서버(/liquors)에서 받은 카드 목록.
+// 제주 술 이야기(팸플릿) → 전통주 도감: 종류 탭 → 서버(/liquors)에서 받은 카드 목록.
+// 팸플릿의 "○○ 보러 가기" 를 누르면 도감의 종류 탭이 바뀌고 도감 머리로 내려갑니다.
 // 불러오는 중 · 결과 없음 · 오류(서버 꺼짐) 세 상태를 모두 그립니다.
 // 탭 · 안내 글은 언어를 따르지만, 술 이름 · 맛 설명은 서버 데이터가 한국어뿐이라 그대로 보여 줍니다.
 // 실제 제주 술의 사실 정보만 쓰고, 사진 대신 직접 그린 병 그림을 씁니다. 출처는 카드마다 링크로 밝힙니다.
 import { useState } from "react";
 import { Heading, Section } from "@/components/Section";
+import { SoolStory } from "@/components/SoolStory";
 import { useHorizontalScroll } from "@/hooks/useHorizontalScroll";
 import { useLiquors } from "@/hooks/useLiquors";
 import type { Liquor, LiquorFilter } from "@/lib/api";
@@ -23,9 +25,19 @@ export function LiquorCatalog({ lang }: { lang: Lang }) {
   // 카드가 많아 세로로 길어지지 않도록 한 줄로 두고 옆으로 넘겨 봅니다. 종류가 바뀌면 맨 앞으로.
   const { attach, atStart, atEnd, progress, scrollPage } = useHorizontalScroll<HTMLDivElement>(state.status === "ok" ? `${type}:${state.items.length}` : "");
 
+  function explore(next: LiquorFilter) {
+    setType(next);
+    document.getElementById("liquor-list")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
   return (
     <Section id="liquors" tone="paper">
-      <Heading eyebrow={copy.eyebrow} title={copy.title} />
+      <SoolStory lang={lang} onExplore={explore} />
+
+      {/* 팸플릿 아래, 도감 */}
+      <div id="liquor-list" className="mt-24 scroll-mt-20 border-t border-line pt-24 md:mt-32 md:pt-32">
+        <Heading eyebrow={copy.eyebrow} title={copy.title} />
+      </div>
       <div className="mt-6 text-center">
         <span className="inline-block border border-red px-3 py-1 text-xs font-bold text-red">{copy.badge}</span>
         <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-muted">{copy.lead}</p>

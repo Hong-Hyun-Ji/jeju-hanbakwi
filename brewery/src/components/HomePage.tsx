@@ -1,5 +1,5 @@
 // 한 페이지 회사 소개. 세 언어(/, /en, /zh)가 같은 순서로 이 화면을 씁니다.
-// 표지 → 제주 술의 역사 → 양조장 이야기 → 회사 개요 → 이름 → 사명 → 꽃술 → 사업 → 제품 → 전통주 도감
+// 표지 → 제주 술의 역사 → 양조장 이야기 → 회사 개요 → 이름 → 사명 → 꽃술(제품) → 사업 → 제주 술 이야기 · 전통주 도감
 // → 기술 → 술 빚는 법 → 찾아가는 양조장 → 체험 프로그램 → 연혁 → 문의
 import { MissionSection, NameSection, OverviewSection } from "@/components/CompanySections";
 import { FlowerShowcase } from "@/components/FlowerShowcase";
@@ -7,7 +7,7 @@ import { HeroSection } from "@/components/HeroSection";
 import { HistorySection } from "@/components/HistorySection";
 import { LiquorCatalog } from "@/components/LiquorCatalog";
 import { ProcessSection } from "@/components/ProcessSection";
-import { BusinessSection, CraftSection, LineupSection } from "@/components/ProductSections";
+import { BusinessSection, CraftSection } from "@/components/ProductSections";
 import { ProgramSection } from "@/components/ProgramSection";
 import { SiteHeader } from "@/components/SiteHeader";
 import { StorySection } from "@/components/StorySection";
@@ -27,7 +27,6 @@ export function HomePage({ lang }: { lang: Lang }) {
         <MissionSection lang={lang} />
         <FlowerShowcase lang={lang} />
         <BusinessSection lang={lang} />
-        <LineupSection lang={lang} />
         <LiquorCatalog lang={lang} />
         <CraftSection lang={lang} />
         <ProcessSection lang={lang} />

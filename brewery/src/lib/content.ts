@@ -10,14 +10,6 @@ export const FLOWER_ASSETS: { id: string; tone: FlowerTone; image: string }[] = 
   { id: "buckwheat", tone: "green", image: "/products/buckwheat.jpg" },
 ];
 
-// 제품 라인업 (dict.lineup.items 와 같은 순서). soon 이면 "출시 예정" 모양으로 그립니다.
-export const LINEUP_ASSETS = [
-  { soon: false, image: "/products/lineup-flower.jpg" },
-  { soon: false, image: "/products/lineup-pairing.jpg" },
-  { soon: true, image: "/products/lineup-starnight.jpg" },
-  { soon: true, image: "/products/lineup-yeongju.jpg" },
-];
-
 // 양조 기술 (dict.craft.items 와 같은 순서)
 export const CRAFT_IMAGES = ["/products/craft-nuruk.jpg", "/products/craft-barley.jpg", "/products/craft-onggi.jpg"];
 

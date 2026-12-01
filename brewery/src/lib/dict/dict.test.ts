@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { TONE_CLASS } from "@/lib/carousel";
-import { CRAFT_IMAGES, FLOWER_ASSETS, LINEUP_ASSETS } from "@/lib/content";
+import { CRAFT_IMAGES, FLOWER_ASSETS } from "@/lib/content";
 import { LANGS } from "@/lib/i18n";
 import { LIQUOR_TYPES } from "@/lib/liquor";
 import { getDict } from "./index";
@@ -20,7 +20,6 @@ describe.each(LANGS)("글 사전 (%s)", (lang) => {
     expect(t.story.chapters).toHaveLength(ko.story.chapters.length);
     expect(t.overview.rows).toHaveLength(ko.overview.rows.length);
     expect(t.flowers.items.map((f) => f.id)).toEqual(ko.flowers.items.map((f) => f.id));
-    expect(t.lineup.items).toHaveLength(LINEUP_ASSETS.length);
     expect(t.craft.items).toHaveLength(CRAFT_IMAGES.length);
     expect(t.process.steps).toHaveLength(ko.process.steps.length);
     expect(t.program.items).toHaveLength(ko.program.items.length);
@@ -61,7 +60,7 @@ describe("언어와 상관없는 자료", () => {
     for (const f of FLOWER_ASSETS) expect(TONE_CLASS[f.tone]).toBeDefined();
   });
   it("사진 경로는 모두 /products/ 아래를 가리킵니다", () => {
-    for (const image of [...FLOWER_ASSETS.map((f) => f.image), ...LINEUP_ASSETS.map((l) => l.image), ...CRAFT_IMAGES]) {
+    for (const image of [...FLOWER_ASSETS.map((f) => f.image), ...CRAFT_IMAGES]) {
       expect(image).toMatch(/^\/products\/.+\.jpg$/);
     }
   });
@@ -87,6 +86,23 @@ describe("찾아가는 양조장 → 체험 프로그램 연결", () => {
     expect(EXPERIENCE_TO_PROGRAM).toHaveLength(ko.experience.rows.length);
     for (const target of EXPERIENCE_TO_PROGRAM) {
       if (target !== null) expect(target).toBeLessThan(ko.program.items.length);
+    }
+  });
+});
+
+describe.each(LANGS)("제주 술 이야기 (%s)", (lang) => {
+  const s = getDict(lang).liquorStory;
+  it("장 수 · 퀴즈 수 · 종류 연결이 한국어와 같습니다", () => {
+    expect(s.chapters.map((c) => c.type)).toEqual(ko.liquorStory.chapters.map((c) => c.type));
+    expect(s.quiz).toHaveLength(ko.liquorStory.quiz.length);
+  });
+  it("장마다 본문 · 알고 계셨나요 · 출처가 있고, 종류는 도감 탭에 있는 값입니다", () => {
+    for (const c of s.chapters) {
+      expect(c.body.length).toBeGreaterThan(0);
+      expect(c.fact.length).toBeGreaterThan(10);
+      expect(c.sources.length).toBeGreaterThan(0);
+      for (const src of c.sources) expect(src.url).toMatch(/^https?:\/\//);
+      expect(Object.keys(ko.liquor.types)).toContain(c.type);
     }
   });
 });
