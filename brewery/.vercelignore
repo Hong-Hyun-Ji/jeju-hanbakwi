@@ -1,0 +1,5 @@
+# Vercel CLI 로 올릴 때 빼는 것. 비밀 값과 빌드 결과물은 Vercel 이 새로 만듭니다.
+.env*
+node_modules
+.next
+tsconfig.tsbuildinfo

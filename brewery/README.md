@@ -20,6 +20,21 @@ npm --prefix brewery run dev
 
 검사: `npm run lint`, `npx tsc --noEmit`, `npm test`, `npm run build`
 
+## 배포
+
+| 무엇 | 주소 | Vercel 프로젝트 |
+|---|---|---|
+| 화면 | https://tamra-aragil-brewery.vercel.app | `tamra-aragil-brewery` (환경변수 `NEXT_PUBLIC_API_URL`) |
+| 서버 | https://tamra-aragil-api.vercel.app | `tamra-aragil-api` (`SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `ALLOWED_ORIGINS`) |
+
+고친 뒤 다시 올리기 (각 폴더에서):
+
+```powershell
+vercel deploy --prod
+```
+
+환경변수를 바꾼 뒤에도 다시 올려야 반영됩니다.
+
 ## 고치는 곳
 
 | 바꾸고 싶은 것 | 파일 |

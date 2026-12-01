@@ -214,6 +214,20 @@ VS Code 에서는 `Ctrl+Shift+P` → `Tasks: Run Task` 의 "검사: …" 작업�
 | 검사: 양조장 테스트 22건 · 타입 · 린트 · 빌드, 서버 pytest 10건 | ✅ 린트 경고 1건(예전부터 있던 구글 글꼴) |
 | 역사 내용의 사실 확인 (13세기 증류 전래, 1960년대 제한, 1990년대 무형문화재 지정) | ⏳ 널리 알려진 내용으로 썼지만 문헌으로 연도 · 지정 내용을 아직 확인하지 않음. 밖에 공개하기 전 확인 |
 
+### 양조장 배포 (12-01, Vercel + Supabase)
+
+| 항목 | 확인 |
+|---|---|
+| Supabase 프로젝트(시드니)에 테이블 4개(spots · favorites · trips · liquors) 만들기 | ✅ SQL Editor "Success" |
+| 전통주 샘플 40건 넣기 | ✅ 탁주 12 · 약주 11 · 증류주 11 · 과실주 6 |
+| 서버 배포 `https://tamra-aragil-api.vercel.app` | ✅ `/health` ok, `/liquors` total 40, `type=증류주` 11건, `/liquors/1` 200 |
+| 서버 CORS 가 양조장 주소만 허락 | ✅ 응답 머리에 `Access-Control-Allow-Origin: https://tamra-aragil-brewery.vercel.app` |
+| 화면 배포 `https://tamra-aragil-brewery.vercel.app` | ✅ 도감 카드 40장 · 그림 40장, 증류주 탭 11건, 콘솔 오류 없음 |
+| 비밀 값이 배포 파일에 섞이지 않음 | ✅ `api/.vercelignore` · `brewery/.vercelignore` 로 `.env*` 제외. 키는 Vercel 환경변수에만 |
+| 관광지 샘플(`spots`) 넣기 | ⏳ 양조장 화면이 쓰지 않아 넣지 않음 |
+| 서버 지역 | ⏳ `api/vercel.json` 을 Supabase 와 같은 시드니(`syd1`)로 바꿨으나, 배포 기록에는 `icn1` 로 찍힘. 무료 요금제의 지역 반영 여부 미확인 |
+| GitHub 연결 자동 배포 | ⏳ CLI 로 올림. 푸시해도 자동으로 다시 배포되지 않음 |
+
 ## 확인하다 찾아 고친 것
 
 | 날짜 | 문제 | 원인과 수정 |
