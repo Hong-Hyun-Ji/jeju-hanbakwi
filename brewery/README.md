@@ -36,6 +36,18 @@ npm --prefix brewery run dev
 
 자동 검사(CI): 푸시할 때마다 GitHub Actions(`.github/workflows/ci.yml`)가 서버 `pytest` 와 양조장 `lint · tsc · test · build` 를 돌립니다. 결과는 GitHub 저장소의 **Actions** 탭과 커밋 옆 ✅ / ❌ 로 봅니다. ❌ 가 뜨면 그 단계의 기록을 열어 고친 뒤 다시 푸시하세요.
 
+**검사를 통과해야만 배포됩니다.** Vercel 의 Deployment Checks 에 위 검사를 연결해 두어서, Vercel 은 빌드를 마친 뒤 GitHub 검사 결과를 기다립니다.
+
+- ✅ 통과 → 운영 주소가 새 버전으로 바뀝니다.
+- ❌ 실패 → 새 버전은 만들어지지만 운영 주소는 **이전 버전 그대로** 남습니다. 고쳐서 다시 푸시하면 됩니다.
+
+| Vercel 프로젝트 | 기다리는 검사 |
+|---|---|
+| `tamra-aragil-brewery` | 양조장 화면 검사 (brewery) |
+| `tamra-aragil-api` | 서버 테스트 (api) |
+
+`.github/workflows/ci.yml` 의 job 이름(`name:`)을 바꾸면 Vercel 이 검사를 못 찾으니, 바꿨다면 Vercel → Settings → Build and Deployment → Deployment Checks 에서 다시 연결하세요.
+
 ## 고치는 곳
 
 | 바꾸고 싶은 것 | 파일 |
