@@ -1,0 +1,10 @@
+import type { Metadata } from "next";
+import { BrewPage } from "@/components/brew/BrewPage";
+import { getDict } from "@/lib/dict";
+
+// 술 빚기 체험 (en). 메인 페이지와 따로 둔 화면입니다.
+export const metadata: Metadata = { title: getDict("en").brew.metaTitle };
+
+export default function Page() {
+  return <BrewPage lang="en" />;
+}

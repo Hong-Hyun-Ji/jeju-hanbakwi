@@ -28,6 +28,11 @@ export function langPath(lang: Lang, hash?: string): string {
   return hash ? `${base}#${hash}` : base;
 }
 
+// 술 빚기 체험 페이지: "/brew", "/en/brew", "/zh/brew"
+export function brewPath(lang: Lang): string {
+  return lang === "ko" ? "/brew" : `/${lang}/brew`;
+}
+
 // 18000 → "18,000원" / "₩18,000" / "18,000韩元"
 export function formatPrice(won: number, lang: Lang = "ko"): string {
   const n = won.toLocaleString("ko-KR");

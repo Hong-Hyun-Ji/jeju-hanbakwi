@@ -106,3 +106,16 @@ describe.each(LANGS)("제주 술 이야기 (%s)", (lang) => {
     }
   });
 });
+
+describe.each(LANGS)("술 빚기 체험 (%s)", (lang) => {
+  const b = getDict(lang).brew;
+  it("단계 이름이 일곱 개입니다 (곡식 → 완성)", () => {
+    expect(b.stepNames).toHaveLength(7);
+  });
+  it("곡식 · 온도 · 길 · 숙성 고르기의 이름이 모두 있습니다", () => {
+    for (const g of ["rice", "millet", "barley"] as const) expect(b.grain.items[g].name.length).toBeGreaterThan(0);
+    for (const x of ["cool", "mild", "hot"] as const) expect(b.ferment.temps[x].length).toBeGreaterThan(0);
+    for (const p of ["takju", "yakju", "distill"] as const) expect(b.path.items[p].name.length).toBeGreaterThan(0);
+    for (const v of ["onggi", "oak", "none"] as const) expect(b.age.items[v].name.length).toBeGreaterThan(0);
+  });
+});

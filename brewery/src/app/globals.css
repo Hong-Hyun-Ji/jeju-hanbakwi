@@ -96,3 +96,51 @@ body {
     animation: none !important;
   }
 }
+
+/* ---------- 술 빚기 체험(/brew) 움직임 ---------- */
+/* 거품: 술독 바닥에서 수면(--rise 만큼 위)까지 올라가며 사라짐 */
+@keyframes brew-bubble {
+  from { transform: translateY(0); opacity: 0.6; }
+  to { transform: translateY(var(--rise, -120px)); opacity: 0; }
+}
+.brew-bubble { animation: brew-bubble 2.4s ease-in infinite; }
+
+/* 김: 위로 피어오르며 흐려짐 */
+@keyframes brew-steam {
+  from { transform: translateY(0); opacity: 0.7; }
+  to { transform: translateY(-30px); opacity: 0; }
+}
+.brew-steam { animation: brew-steam 1.8s ease-out infinite; }
+
+/* 곡식: 위에서 술독으로 떨어짐 */
+@keyframes brew-fall {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(220px); opacity: 0; }
+}
+.brew-fall { animation: brew-fall 0.9s ease-in 2 both; }
+
+/* 불: 흔들림 */
+@keyframes brew-flame {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.8); }
+}
+.brew-flame { animation: brew-flame 0.4s ease-in-out infinite; transform-box: fill-box; transform-origin: bottom; }
+
+/* 고소리 방울: 대롱 끝에서 잔으로 떨어짐 */
+@keyframes brew-drop {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(70px); opacity: 0.2; }
+}
+.brew-drop { animation: brew-drop 1s ease-in infinite; }
+
+/* 완성 병: 술이 아래에서 차오름 */
+@keyframes brew-pour {
+  from { transform: translateY(200px); }
+  to { transform: translateY(0); }
+}
+.brew-pour { animation: brew-pour 1.2s ease-out both; }
+
+/* 움직임을 줄이고 싶은 사람(운영체제 설정)에게는 멈춰 둡니다. */
+@media (prefers-reduced-motion: reduce) {
+  .brew-bubble, .brew-steam, .brew-fall, .brew-flame, .brew-drop, .brew-pour { animation: none; }
+}

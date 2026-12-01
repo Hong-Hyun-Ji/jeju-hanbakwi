@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatPrice, isLang, langPath } from "./i18n";
+import { brewPath, formatPrice, isLang, langPath } from "./i18n";
 
 describe("langPath", () => {
   it("한국어는 첫 주소(/)를 그대로 씁니다", () => {
@@ -31,5 +31,13 @@ describe("formatPrice", () => {
   });
   it("중국어는 '韩元'", () => {
     expect(formatPrice(18000, "zh")).toBe("18,000韩元");
+  });
+});
+
+describe("brewPath", () => {
+  it("체험 페이지 주소도 언어를 따릅니다", () => {
+    expect(brewPath("ko")).toBe("/brew");
+    expect(brewPath("en")).toBe("/en/brew");
+    expect(brewPath("zh")).toBe("/zh/brew");
   });
 });

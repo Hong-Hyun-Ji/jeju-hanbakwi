@@ -4,10 +4,10 @@
 import { Heading, Section } from "@/components/Section";
 import { twoDigits } from "@/lib/carousel";
 import { getDict } from "@/lib/dict";
-import type { Lang } from "@/lib/i18n";
+import { brewPath, type Lang } from "@/lib/i18n";
 
 export function ProcessSection({ lang }: { lang: Lang }) {
-  const { process } = getDict(lang);
+  const { process, brew } = getDict(lang);
   return (
     <Section id="process" tone="paper">
       <Heading eyebrow="How It's Made" title={process.title} />
@@ -47,6 +47,15 @@ export function ProcessSection({ lang }: { lang: Lang }) {
         })}
       </ol>
       <p className="mx-auto max-w-3xl text-center text-xs text-muted">{process.note}</p>
+
+      {/* 체험해 보기: 따로 만든 술 빚기 페이지(/brew)로 갑니다. */}
+      <div className="mx-auto mt-14 max-w-3xl border border-ink/80 bg-mist px-6 py-8 text-center md:px-10">
+        <p className="font-serif text-xl font-semibold md:text-2xl">{brew.cta}</p>
+        <p className="mt-2 text-sm text-muted">{brew.ctaLead}</p>
+        <a href={brewPath(lang)} className="mt-6 inline-block bg-red px-8 py-4 font-serif text-white transition-colors hover:bg-dark">
+          {brew.cta} →
+        </a>
+      </div>
     </Section>
   );
 }
