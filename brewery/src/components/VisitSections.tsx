@@ -2,6 +2,7 @@
 // 체험 프로그램의 자세한 진행안은 ProgramSection 에 있습니다.
 import { Heading, Section } from "@/components/Section";
 import { BRAND } from "@/lib/brand";
+import { EXPERIENCE_TO_PROGRAM } from "@/lib/content";
 import { getDict } from "@/lib/dict";
 import type { Lang } from "@/lib/i18n";
 
@@ -15,12 +16,23 @@ export function ExperienceSection({ lang }: { lang: Lang }) {
           <Heading eyebrow="Visit" title={experience.title} onDark align="left" />
           <p className="mt-5 leading-relaxed text-white/80">{experience.lead}</p>
           <dl className="mt-8 border-t border-white/15 text-sm">
-            {experience.rows.map(([k, v]) => (
-              <div key={k} className="grid grid-cols-[6rem_1fr] gap-3 border-b border-white/15 py-3">
-                <dt className="font-bold">{k}</dt>
-                <dd className="text-white/75">{v}</dd>
-              </div>
-            ))}
+            {experience.rows.map(([k, v], i) => {
+              const target = EXPERIENCE_TO_PROGRAM[i];
+              return (
+                <div key={k} className="grid grid-cols-[6rem_1fr] gap-3 border-b border-white/15 py-3">
+                  <dt className="font-bold">{k}</dt>
+                  <dd className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-white/75">
+                    <span>{v}</span>
+                    {/* 아래 체험 프로그램의 그 클래스 버튼으로 바로 갑니다. */}
+                    {target !== null && (
+                      <a href={`#program-${target}`} className="shrink-0 text-xs text-gold hover:text-white">
+                        {experience.more} →
+                      </a>
+                    )}
+                  </dd>
+                </div>
+              );
+            })}
           </dl>
         </div>
       </div>

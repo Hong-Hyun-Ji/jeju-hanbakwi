@@ -180,6 +180,7 @@ export const en: Dict = {
 
   experience: {
     title: "Visitor Brewery",
+    more: "See the class",
     imageAlt: "An ageing cellar lined with oak casks on both sides",
     lead: "A Jeju brewery where you drink, make and keep your own spirits. We are preparing to be designated a 'Visitor Brewery' by Korea's Ministry of Agriculture, Food and Rural Affairs.",
     rows: [
@@ -192,6 +193,7 @@ export const en: Dict = {
   },
   program: {
     eyebrow: "Programs",
+    tabLabel: "Choose a program",
     title: "How our experience programs work",
     lead: "A draft plan based on the experiences in our company brochure. Times, group sizes and prices will be updated once confirmed.",
     labels: { duration: "Duration", people: "Group", age: "Who", takeHome: "Take home", flow: "Schedule" },
@@ -278,6 +280,8 @@ export const en: Dict = {
     errorTitle: "Could not load the spirits.",
     errorHelp: "Please check that the server (api) is running and try again.",
     retry: "Try again",
+    prev: "Previous spirits",
+    next: "Next spirits",
     pairing: "Pairs with",
     source: "Source",
     priceNote: "(reference price when researched)",

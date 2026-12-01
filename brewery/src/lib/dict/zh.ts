@@ -179,6 +179,7 @@ export const zh: Dict = {
 
   experience: {
     title: "可参观的酒坊",
+    more: "查看课程",
     imageAlt: "两侧排满橡木桶的熟成酒窖",
     lead: "可以品酒、酿酒、寄存酒的济州酒坊。我们正以入选韩国农林畜产食品部“可参观酒坊”为目标进行准备。",
     rows: [
@@ -191,6 +192,7 @@ export const zh: Dict = {
   },
   program: {
     eyebrow: "Programs",
+    tabLabel: "选择体验项目",
     title: "体验项目这样进行",
     lead: "以下是根据公司介绍资料中的体验计划制定的方案。时间、人数和价格确定后会更新。",
     labels: { duration: "时长", people: "人数", age: "参加对象", takeHome: "带走的东西", flow: "流程" },
@@ -273,6 +275,8 @@ export const zh: Dict = {
     errorTitle: "无法加载传统酒。",
     errorHelp: "请确认服务器（api）已开启后再试。",
     retry: "重试",
+    prev: "上一组",
+    next: "下一组",
     pairing: "推荐搭配",
     source: "出处",
     priceNote: "（调查时的参考价）",

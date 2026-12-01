@@ -20,3 +20,7 @@ export const LINEUP_ASSETS = [
 
 // 양조 기술 (dict.craft.items 와 같은 순서)
 export const CRAFT_IMAGES = ["/products/craft-nuruk.jpg", "/products/craft-barley.jpg", "/products/craft-onggi.jpg"];
+
+// "찾아가는 양조장" 표의 줄(dict.experience.rows 와 같은 순서) → 체험 프로그램 탭 번호. null 이면 연결할 클래스가 없음.
+// 클래스 → 1일 양조 클래스, 스토리지 → 오크통 스토리지, 딜리버리 → 술 도슨트 딜리버리
+export const EXPERIENCE_TO_PROGRAM: (number | null)[] = [0, 2, 3, null, null];

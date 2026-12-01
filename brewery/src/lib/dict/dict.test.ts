@@ -80,3 +80,13 @@ describe("언어와 상관없는 자료", () => {
     }
   });
 });
+
+describe("찾아가는 양조장 → 체험 프로그램 연결", () => {
+  it("표의 줄 수만큼 연결이 있고, 가리키는 클래스가 실제로 있습니다", async () => {
+    const { EXPERIENCE_TO_PROGRAM } = await import("@/lib/content");
+    expect(EXPERIENCE_TO_PROGRAM).toHaveLength(ko.experience.rows.length);
+    for (const target of EXPERIENCE_TO_PROGRAM) {
+      if (target !== null) expect(target).toBeLessThan(ko.program.items.length);
+    }
+  });
+});

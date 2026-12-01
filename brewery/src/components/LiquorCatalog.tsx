@@ -6,6 +6,7 @@
 // 실제 제주 술의 사실 정보만 쓰고, 사진 대신 직접 그린 병 그림을 씁니다. 출처는 카드마다 링크로 밝힙니다.
 import { useState } from "react";
 import { Heading, Section } from "@/components/Section";
+import { useHorizontalScroll } from "@/hooks/useHorizontalScroll";
 import { useLiquors } from "@/hooks/useLiquors";
 import type { Liquor, LiquorFilter } from "@/lib/api";
 import { getDict, type Dict } from "@/lib/dict";
@@ -19,6 +20,8 @@ export function LiquorCatalog({ lang }: { lang: Lang }) {
   const copy = t.liquor;
   const [type, setType] = useState<LiquorFilter>("전체");
   const { state, retry } = useLiquors(type);
+  // 카드가 많아 세로로 길어지지 않도록 한 줄로 두고 옆으로 넘겨 봅니다. 종류가 바뀌면 맨 앞으로.
+  const { attach, atStart, atEnd, progress, scrollPage } = useHorizontalScroll<HTMLDivElement>(state.status === "ok" ? `${type}:${state.items.length}` : "");
 
   return (
     <Section id="liquors" tone="paper">
@@ -73,11 +76,35 @@ export function LiquorCatalog({ lang }: { lang: Lang }) {
 
         {state.status === "ok" && state.items.length > 0 && (
           <>
-            <p className="text-right font-serif text-sm text-muted">{copy.count(state.total)}</p>
-            <div className="mt-6 grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="flex items-center justify-between gap-4">
+              <p className="font-serif text-sm text-muted">{copy.count(state.total)}</p>
+              {/* 앞 · 뒤 버튼. 손가락이나 트랙패드로 밀어도 넘어갑니다. */}
+              <div className="flex gap-2">
+                <RailButton label={copy.prev} disabled={atStart} onClick={() => scrollPage(-1)}>
+                  ←
+                </RailButton>
+                <RailButton label={copy.next} disabled={atEnd} onClick={() => scrollPage(1)}>
+                  →
+                </RailButton>
+              </div>
+            </div>
+            <div
+              ref={attach}
+              role="region"
+              aria-label={copy.title}
+              tabIndex={0}
+              className="no-scrollbar mt-6 -mx-5 flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-px-5 px-5 pb-2 md:mx-0 md:scroll-px-0 md:px-0"
+            >
               {state.items.map((liquor) => (
-                <LiquorCard key={liquor.id} liquor={liquor} lang={lang} copy={copy} />
+                // 휴대폰 1.3장 · 태블릿 2.3장 · 넓은 화면 4장이 보이게 해서 "옆에 더 있다" 는 걸 알 수 있게 합니다.
+                <div key={liquor.id} className="w-[75%] shrink-0 snap-start sm:w-[42%] lg:w-[calc((100%-4.5rem)/4)]">
+                  <LiquorCard liquor={liquor} lang={lang} copy={copy} />
+                </div>
               ))}
+            </div>
+            {/* 얼마나 넘겼는지 보여 주는 가는 막대 */}
+            <div className="mt-6 h-px w-full bg-line" aria-hidden>
+              <div className="h-px bg-red transition-[width] duration-300" style={{ width: `${Math.max(8, progress * 100)}%` }} />
             </div>
           </>
         )}
@@ -134,13 +161,38 @@ function LiquorCard({ liquor, lang, copy }: { liquor: Liquor; lang: Lang; copy: 
   );
 }
 
+function RailButton({
+  label,
+  disabled,
+  onClick,
+  children,
+}: {
+  label: string;
+  disabled: boolean;
+  onClick: () => void;
+  children: React.ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      disabled={disabled}
+      onClick={onClick}
+      className="grid h-10 w-10 place-items-center border border-ink/70 font-serif text-lg transition-colors hover:bg-dark hover:text-white disabled:cursor-default disabled:border-line disabled:text-line disabled:hover:bg-transparent"
+    >
+      {children}
+    </button>
+  );
+}
+
 function LoadingGrid({ text }: { text: string }) {
   return (
     <div>
       <p className="text-sm text-muted">{text}</p>
-      <div className="mt-4 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {/* 실제 카드처럼 한 줄로 */}
+      <div className="mt-4 flex gap-6 overflow-hidden">
         {Array.from({ length: 4 }, (_, i) => (
-          <div key={i} className="aspect-[4/5] animate-pulse rounded-sm bg-mist" />
+          <div key={i} className="aspect-[4/5] w-[75%] shrink-0 animate-pulse rounded-sm bg-mist sm:w-[42%] lg:w-[calc((100%-4.5rem)/4)]" />
         ))}
       </div>
     </div>

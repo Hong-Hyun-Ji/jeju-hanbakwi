@@ -192,6 +192,7 @@ export const ko = {
   // ---------- 찾아가는 양조장 · 체험 프로그램 ----------
   experience: {
     title: "찾아가는 양조장",
+    more: "클래스 보기",
     imageAlt: "오크통이 양쪽으로 늘어선 숙성 저장고",
     lead: "마시고, 만들고, 맡기는 제주의 양조장. 농림축산식품부 '찾아가는 양조장' 지정을 목표로 준비합니다.",
     rows: [
@@ -204,6 +205,7 @@ export const ko = {
   },
   program: {
     eyebrow: "Programs",
+    tabLabel: "체험 프로그램 고르기",
     title: "체험 프로그램은 이렇게 진행합니다",
     lead: "회사소개서의 체험 계획을 바탕으로 만든 진행안입니다. 시간 · 인원 · 가격은 확정되면 바꿔 적습니다.",
     labels: { duration: "소요 시간", people: "인원", age: "참여", takeHome: "가져가는 것", flow: "진행 순서" },
@@ -291,6 +293,8 @@ export const ko = {
     errorTitle: "전통주를 불러오지 못했습니다.",
     errorHelp: "서버(api)가 켜져 있는지 확인한 뒤 다시 시도해 주세요.",
     retry: "다시 시도",
+    prev: "이전 술 보기",
+    next: "다음 술 보기",
     pairing: "어울리는 음식",
     source: "출처",
     priceNote: "(조사 때 참고가)",
