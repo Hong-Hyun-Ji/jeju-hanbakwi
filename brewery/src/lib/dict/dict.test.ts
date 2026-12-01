@@ -1,0 +1,82 @@
+import { describe, expect, it } from "vitest";
+import { TONE_CLASS } from "@/lib/carousel";
+import { CRAFT_IMAGES, FLOWER_ASSETS, LINEUP_ASSETS } from "@/lib/content";
+import { LANGS } from "@/lib/i18n";
+import { LIQUOR_TYPES } from "@/lib/samples";
+import { getDict } from "./index";
+
+const ko = getDict("ko");
+
+// 세 언어의 글 사전이 같은 모양인지 봅니다. 한 언어에만 항목을 더하면 화면이 어긋나므로 여기서 막습니다.
+describe.each(LANGS)("글 사전 (%s)", (lang) => {
+  const t = getDict(lang);
+
+  it("메뉴 id 와 순서가 한국어와 같습니다", () => {
+    expect(t.nav.map((n) => n.id)).toEqual(ko.nav.map((n) => n.id));
+  });
+
+  it("목록 길이가 한국어와 같습니다", () => {
+    expect(t.history.items).toHaveLength(ko.history.items.length);
+    expect(t.story.chapters).toHaveLength(ko.story.chapters.length);
+    expect(t.overview.rows).toHaveLength(ko.overview.rows.length);
+    expect(t.flowers.items.map((f) => f.id)).toEqual(ko.flowers.items.map((f) => f.id));
+    expect(t.lineup.items).toHaveLength(LINEUP_ASSETS.length);
+    expect(t.craft.items).toHaveLength(CRAFT_IMAGES.length);
+    expect(t.process.steps).toHaveLength(ko.process.steps.length);
+    expect(t.program.items).toHaveLength(ko.program.items.length);
+    expect(t.program.day).toHaveLength(ko.program.day.length);
+    expect(t.milestones.items).toHaveLength(ko.milestones.items.length);
+  });
+
+  it("예시(확정 전) 표시가 한국어와 같은 자리에 붙습니다", () => {
+    expect(t.story.chapters.map((c) => c.draft)).toEqual(ko.story.chapters.map((c) => c.draft));
+  });
+
+  it("술이 갈라지는 단계가 실제 단계 안을 가리킵니다", () => {
+    for (const o of t.process.outcomes) {
+      expect(o.afterStep).toBeGreaterThanOrEqual(0);
+      expect(o.afterStep).toBeLessThan(t.process.steps.length);
+    }
+  });
+
+  it("도감의 전체 · 네 종류 탭에 이름과 이야기가 모두 있습니다", () => {
+    for (const key of ["전체", ...LIQUOR_TYPES] as const) {
+      expect(t.liquor.types[key].length).toBeGreaterThan(0);
+      expect(t.liquor.stories[key].body.length).toBeGreaterThan(20);
+    }
+  });
+
+  it("체험 프로그램마다 진행 순서가 있습니다", () => {
+    for (const p of t.program.items) expect(p.flow.length).toBeGreaterThanOrEqual(3);
+  });
+
+  it("술 개수 문구에 숫자가 들어갑니다", () => {
+    expect(t.liquor.count(40)).toContain("40");
+  });
+});
+
+describe("언어와 상관없는 자료", () => {
+  it("꽃술 그림의 id 가 글 사전과 같은 순서입니다", () => {
+    expect(FLOWER_ASSETS.map((f) => f.id)).toEqual(ko.flowers.items.map((f) => f.id));
+    for (const f of FLOWER_ASSETS) expect(TONE_CLASS[f.tone]).toBeDefined();
+  });
+  it("사진 경로는 모두 /products/ 아래를 가리킵니다", () => {
+    for (const image of [...FLOWER_ASSETS.map((f) => f.image), ...LINEUP_ASSETS.map((l) => l.image), ...CRAFT_IMAGES]) {
+      expect(image).toMatch(/^\/products\/.+\.jpg$/);
+    }
+  });
+  it("메뉴 id 는 겹치지 않습니다", () => {
+    expect(new Set(ko.nav.map((n) => n.id)).size).toBe(ko.nav.length);
+  });
+  it("연혁은 완료가 계획보다 먼저 나옵니다", () => {
+    const items = ko.milestones.items;
+    const firstPlan = items.findIndex((m) => !m.done);
+    expect(items.slice(firstPlan).every((m) => !m.done)).toBe(true);
+  });
+  it("역사의 시대 이름이 겹치지 않습니다 (목록의 key 로 씀)", () => {
+    for (const lang of LANGS) {
+      const items = getDict(lang).history.items;
+      expect(new Set(items.map((h) => h.era)).size).toBe(items.length);
+    }
+  });
+});

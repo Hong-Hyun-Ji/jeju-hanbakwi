@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { LIQUOR_TYPES, SAMPLE_LIQUORS, filterByType, formatPrice } from "./samples";
+import { LIQUOR_TYPES, SAMPLE_LIQUORS, filterByType } from "./samples";
 
 describe("샘플 전통주 데이터", () => {
   it("40개가 있습니다", () => {
@@ -35,11 +35,5 @@ describe("filterByType", () => {
     const result = filterByType(SAMPLE_LIQUORS, "증류주");
     expect(result.length).toBeGreaterThan(0);
     expect(result.every((item) => item.type === "증류주")).toBe(true);
-  });
-});
-
-describe("formatPrice", () => {
-  it("세 자리마다 쉼표를 찍습니다", () => {
-    expect(formatPrice(18000)).toBe("18,000원");
   });
 });

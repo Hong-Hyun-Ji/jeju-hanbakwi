@@ -28,8 +28,3 @@ export const LIQUOR_TYPES: LiquorType[] = ["탁주", "약주", "증류주", "과
 export function filterByType(items: SampleLiquor[], type: LiquorType | "전체"): SampleLiquor[] {
   return type === "전체" ? items : items.filter((item) => item.type === type);
 }
-
-// 18000 → "18,000원"
-export function formatPrice(won: number): string {
-  return `${won.toLocaleString("ko-KR")}원`;
-}

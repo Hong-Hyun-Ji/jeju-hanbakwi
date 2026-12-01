@@ -5,17 +5,22 @@
 import { useState } from "react";
 import { Heading } from "@/components/Section";
 import { TONE_CLASS, wrapIndex } from "@/lib/carousel";
-import { FLOWERS } from "@/lib/content";
+import { FLOWER_ASSETS } from "@/lib/content";
+import { getDict } from "@/lib/dict";
+import type { Lang } from "@/lib/i18n";
 
-export function FlowerShowcase() {
+export function FlowerShowcase({ lang }: { lang: Lang }) {
+  const { flowers } = getDict(lang);
   const [index, setIndex] = useState(0);
-  const flower = FLOWERS[index];
-  const tone = TONE_CLASS[flower.tone];
+  const flower = flowers.items[index];
+  const asset = FLOWER_ASSETS[index];
+  const tone = TONE_CLASS[asset.tone];
+  const count = FLOWER_ASSETS.length;
 
   // 탭 목록에서 왼쪽 · 오른쪽 화살표로도 고를 수 있게 합니다(접근성).
   function onKeyDown(e: React.KeyboardEvent) {
-    if (e.key === "ArrowRight") setIndex((i) => wrapIndex(i, 1, FLOWERS.length));
-    if (e.key === "ArrowLeft") setIndex((i) => wrapIndex(i, -1, FLOWERS.length));
+    if (e.key === "ArrowRight") setIndex((i) => wrapIndex(i, 1, count));
+    if (e.key === "ArrowLeft") setIndex((i) => wrapIndex(i, -1, count));
   }
 
   return (
@@ -23,20 +28,20 @@ export function FlowerShowcase() {
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-24 md:grid-cols-2 md:gap-16 md:px-8 md:py-36">
         <div className="order-2 flex justify-center md:order-1">
           <img
-            key={flower.id}
-            src={flower.image}
-            alt={`${flower.name} 병과 상자`}
+            key={asset.id}
+            src={asset.image}
+            alt={`${flower.name} ${flowers.imageAlt}`}
             className="h-[60vh] max-h-[560px] w-auto animate-[rise_0.6s_ease-out] object-contain"
           />
         </div>
 
         <div className="order-1 md:order-2">
-          <Heading eyebrow="Flowers" title="꽃술 3종, 한 잔에 세 번의 감동" align="left" />
+          <Heading eyebrow="Flowers" title={flowers.title} align="left" />
 
-          <div role="tablist" aria-label="꽃술 고르기" onKeyDown={onKeyDown} className="mt-8 flex flex-wrap gap-2">
-            {FLOWERS.map((f, i) => {
+          <div role="tablist" aria-label={flowers.tabLabel} onKeyDown={onKeyDown} className="mt-8 flex flex-wrap gap-2">
+            {flowers.items.map((f, i) => {
               const on = i === index;
-              const t = TONE_CLASS[f.tone];
+              const t = TONE_CLASS[FLOWER_ASSETS[i].tone];
               return (
                 <button
                   key={f.id}

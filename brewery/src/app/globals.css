@@ -31,6 +31,18 @@
   --font-display: "Cormorant Garamond", "Noto Serif KR", serif;
 }
 
+/* 중국어 화면: 간체 글꼴을 먼저 쓰고, 띄어쓰기가 없는 글이라 글자 사이에서 줄바꿈되게 합니다. */
+html:lang(zh-Hans) {
+  --font-sans: "Noto Sans SC", "Noto Sans KR", "Microsoft YaHei", system-ui, sans-serif;
+  --font-serif: "Noto Serif SC", "Noto Serif KR", "SimSun", serif;
+  --font-display: "Cormorant Garamond", "Noto Serif SC", serif;
+}
+
+html:lang(zh-Hans) body {
+  word-break: normal;
+  line-break: strict;
+}
+
 html {
   scroll-behavior: smooth;
   /* 위에 고정된 메뉴(64px)에 구역 제목이 가리지 않게 합니다. */

@@ -62,6 +62,19 @@ export function Heading({
   );
 }
 
+/** 회사소개서에 없어 우리가 지어 쓴 내용에 붙이는 "예시 · 확정 전" 표시. 확정되면 dict 의 draft 를 false 로 바꿉니다. */
+export function DraftBadge({ label, onDark = false }: { label: string; onDark?: boolean }) {
+  return (
+    <span
+      className={`inline-block border border-dashed px-2 py-0.5 text-[11px] tracking-wide ${
+        onDark ? "border-white/40 text-white/60" : "border-muted/60 text-muted"
+      }`}
+    >
+      {label}
+    </span>
+  );
+}
+
 /** 위에 가는 선이 있는 글 묶음 (사명 · 사업 영역에서 씀) */
 export function RedCard({ label, title, body }: { label: string; title: string; body: string }) {
   return (

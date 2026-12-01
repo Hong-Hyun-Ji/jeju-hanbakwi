@@ -1,162 +1,22 @@
-// 각 구역에 들어가는 글과 사진. 화면 코드와 나눠 두어 글만 고칠 때 이 파일만 보면 됩니다.
+// 언어와 상관없는 그림 경로와 색. 글은 lib/dict/ 에 있고, 같은 순서(번째)끼리 짝을 짓습니다.
 // 사진은 public/products/ 에 있고, 회사소개서에서 잘라 낸 것입니다.
-
-export const OVERVIEW: [string, string][] = [
-  ["회사명", "탐라아라길 농업회사법인(주)"],
-  ["브랜드", "탐라아라길 양조장"],
-  ["설립", "2026년 4월 28일"],
-  ["대표", "장미현"],
-  ["소재지", "제주특별자치도 제주시 구좌읍 김녕로8길 16"],
-  ["사업 분야", "전통주 제조 · 판매, 양조 체험 · 교육, 협업 · OEM"],
-  ["인허가", "주류 제조면허 취득 진행 중"],
-  ["주요 제품", "꽃술 3종, 푸드페어링 4종 (제주본초에서 계승)"],
-  ["사업자번호", "844-86-03565"],
-  ["문의", "1588-9910 · j92cap@naver.com"],
-];
-
-export const NAME_PARTS = [
-  { word: "탐라", body: "제주의 옛 이름. 섬의 역사와 자연, 문화를 이름에 담았습니다." },
-  { word: "아락", body: "전통 증류소주. 고려시대 몽골이 알람빅 증류기를 개성 · 안동 · 제주에 전하며 시작됐습니다." },
-  { word: "길", body: "증류주가 처음 뿌리내린 땅 제주에서, 제주 술의 부활로 가는 길을 엽니다." },
-];
-
-export const MISSION = {
-  title: "증류소주의 원조, 제주 술의 부활을 선도합니다",
-  lead: "제주본초에서 쌓은 술과 경험을 이어받아, 역사 · 문화 · 자연이 어우러진 제주의 랜드마크 양조장을 만듭니다.",
-  cards: [
-    { label: "EYES", title: "눈이 즐거운 술", body: "화사한 색과 제주를 닮은 병 디자인으로 한눈에 반하게 합니다." },
-    { label: "NOSE", title: "코가 즐거운 술", body: "제주의 꽃과 약초, 누룩이 만드는 향을 담습니다." },
-    { label: "PALATE", title: "입이 즐거운 술", body: "좋은 물과 좋은 재료로 부드러운 목넘김을 만듭니다." },
-  ],
-};
 
 export type FlowerTone = "pink" | "yellow" | "green";
 
-export const FLOWERS: { id: string; name: string; tone: FlowerTone; image: string; season: string; story: string }[] = [
-  {
-    id: "camellia",
-    name: "동백꽃, 제주",
-    tone: "pink",
-    image: "/products/camellia.jpg",
-    season: "겨울에 피는 꽃",
-    story: "찬 바람 속에 피어 꽃송이째 떨어지는 동백. 마을 돌담과 숲길의 분홍빛을 병에 담았습니다.",
-  },
-  {
-    id: "canola",
-    name: "유채꽃, 제주",
-    tone: "yellow",
-    image: "/products/canola.jpg",
-    season: "봄에 피는 꽃",
-    story: "봄이면 오름 아래 밭과 해안 길을 노랗게 덮는 유채. 밝고 화사한 제주의 봄을 담았습니다.",
-  },
-  {
-    id: "buckwheat",
-    name: "메밀꽃, 제주",
-    tone: "green",
-    image: "/products/buckwheat.jpg",
-    season: "한 해 두 번 피는 꽃",
-    story: "제주는 메밀을 한 해에 두 번 가꿉니다. 초록 잎 사이 하얀 메밀꽃처럼 맑고 깨끗한 술입니다.",
-  },
+// 꽃술 3종 (dict.flowers.items 와 같은 순서 · 같은 id)
+export const FLOWER_ASSETS: { id: string; tone: FlowerTone; image: string }[] = [
+  { id: "camellia", tone: "pink", image: "/products/camellia.jpg" },
+  { id: "canola", tone: "yellow", image: "/products/canola.jpg" },
+  { id: "buckwheat", tone: "green", image: "/products/buckwheat.jpg" },
 ];
 
-export const BUSINESS = [
-  { title: "전통주 브랜드", body: "꽃술 · 푸드페어링 발효주에서 보리 증류주, 미니어처까지 제주를 담은 술을 만듭니다." },
-  { title: "체험 · 교육", body: "찾아가는 양조장, 1일 양조 클래스, 오크통 보관, 양조 아카데미를 운영합니다." },
-  { title: "협업 · OEM", body: "콘텐츠 · 예술 콜라보와 전국 관광지 기념주를 기획하고 생산합니다." },
-  { title: "특판 · 선물", body: "기관 · 기업 선물세트, 국가 행사 만찬주 등 의미 있는 선물을 제안합니다." },
+// 제품 라인업 (dict.lineup.items 와 같은 순서). soon 이면 "출시 예정" 모양으로 그립니다.
+export const LINEUP_ASSETS = [
+  { soon: false, image: "/products/lineup-flower.jpg" },
+  { soon: false, image: "/products/lineup-pairing.jpg" },
+  { soon: true, image: "/products/lineup-starnight.jpg" },
+  { soon: true, image: "/products/lineup-yeongju.jpg" },
 ];
 
-export const LINEUP = [
-  { badge: "제주본초 계승", soon: false, title: "꽃술 3종", body: "동백꽃 · 유채꽃 · 메밀꽃 제주. 한 잔에 세 번의 감동.", image: "/products/lineup-flower.jpg" },
-  { badge: "제주본초 계승", soon: false, title: "푸드페어링 4종", body: "흑돈주 · 어우야 · 주작 · 바다유. 제주 음식과 짝을 이룹니다.", image: "/products/lineup-pairing.jpg" },
-  { badge: "출시 예정", soon: true, title: "제주별밤", body: "35도 보리 증류소주. 병 속에 제주의 별밤을 담았습니다.", image: "/products/lineup-starnight.jpg" },
-  { badge: "출시 예정", soon: true, title: "영주10경", body: "제주 절경 10곳과 10대 약초를 담은 미니어처.", image: "/products/lineup-yeongju.jpg" },
-];
-
-export const CRAFT = [
-  { step: "발효", title: "붉은누룩 발효", body: "누룩과 포도당으로 발효해 독특한 맛과 향을 내고 공정을 줄입니다.", image: "/products/craft-nuruk.jpg" },
-  { step: "증류", title: "제주 5색 보리 증류", body: "청 · 황 · 적 · 흑 · 백 다섯 보리를 상압 · 감압으로 증류해 블렌딩합니다.", image: "/products/craft-barley.jpg" },
-  { step: "숙성", title: "옹기 × 오크스틱 숙성", body: "전통 옹기에 국내산 오크스틱을 더해 한국형 위스키를 숙성합니다.", image: "/products/craft-onggi.jpg" },
-];
-
-export const EXPERIENCE: [string, string][] = [
-  ["클래스", "진 · 소주 · 숙성위스키 1일 양조 체험"],
-  ["스토리지", "나만의 술을 오크통에 숙성 · 보관"],
-  ["딜리버리", "원하는 날짜 · 장소로, 술 도슨트 동행"],
-  ["아카데미", "전통주 양조 인력 양성 과정"],
-  ["공간", "바틀샵 · 기념품샵 · 캐주얼바"],
-];
-
-export const MILESTONES = [
-  { year: "2017", done: true, title: "제주본초 첫 출시", body: "이전 사업자 제주본초에서 푸드페어링 전통주 판매 시작" },
-  { year: "2019", done: true, title: "꽃술 출시", body: "제주본초에서 동백꽃 · 유채꽃 · 메밀꽃 제주 출시" },
-  { year: "2026", done: true, title: "탐라아라길 출범", body: "4월, 제주본초의 유산을 이어 법인 설립. 주류 제조면허 진행 중" },
-  { year: "NEXT", done: false, title: "증류주 라인", body: "제주별밤 · 위국헌신, 신규 양조장" },
-  { year: "NEXT", done: false, title: "찾아가는 양조장", body: "체험 · 아카데미, 지역 랜드마크" },
-];
-
-export const PARTNER_FIELDS = ["유통", "콜라보", "OEM", "기관 선물", "체험 관광"];
-
-// ---------- 제주 술의 역사 (제품 소개에 앞서 "왜 이 술인가" 를 들려주는 이야기) ----------
-// 널리 알려진 내용만 적었습니다. 연도 · 지정 번호는 밖에 공개하기 전 문헌으로 한 번 더 확인합니다.
-export const HISTORY_INTRO = {
-  title: "논이 귀한 섬에서, 좁쌀로 빚은 술",
-  lead: "화산섬 제주는 물이 땅속으로 스며 논이 드물었습니다. 그래서 사람들은 쌀 대신 밭에서 거둔 조 · 보리로 떡을 찌고 술을 빚었습니다. 제주의 술 이야기는 이 척박함에서 시작합니다.",
-};
-
-export const HISTORY = [
-  {
-    era: "탐라",
-    title: "밭곡식으로 빚은 섬의 술",
-    body: "쌀이 귀했던 섬에서는 차조와 보리가 술의 바탕이었습니다. 제사와 잔치에 올릴 술을 집집마다 손수 빚었습니다.",
-  },
-  {
-    era: "13세기",
-    title: "몽골이 전한 증류, '아락'",
-    body: "고려 말 원나라가 탐라에 목장을 두고 머물던 무렵, 발효주를 끓여 이슬을 받아 내는 증류 기술이 전해졌다고 알려져 있습니다. 증류주를 이르던 '아락'이라는 말이 이때 함께 들어왔습니다.",
-  },
-  {
-    era: "조선",
-    title: "오메기술과 고소리술",
-    body: "차조 가루로 빚은 오메기떡에 누룩을 섞어 익힌 술이 오메기술, 이것을 '고소리'(소줏고리를 이르는 제주말)로 내려 받은 증류주가 고소리술입니다. 한 술독에서 맑은 술과 독한 술이 함께 나왔습니다.",
-  },
-  {
-    era: "1960년대",
-    title: "사라질 뻔한 집안의 술",
-    body: "쌀이 모자라던 시절 곡식으로 술 빚기가 엄격히 제한되면서, 집에서 빚던 술은 빠르게 자취를 감췄습니다. 몇몇 집안이 몰래 이어 온 손맛만 남았습니다.",
-  },
-  {
-    era: "1990년대",
-    title: "무형문화재로 되살아난 맥",
-    body: "오메기술과 고소리술이 제주의 무형문화재로 지정되며, 끊길 뻔한 빚는 법이 기록되고 전수되기 시작했습니다.",
-  },
-  {
-    era: "오늘",
-    title: "작은 양조장들의 부활",
-    body: "감귤 · 녹차 · 메밀처럼 제주에서 나는 재료로 옛 방식을 새롭게 잇는 작은 양조장들이 늘고 있습니다. 탐라아라길도 그 길 위에 있습니다.",
-  },
-];
-
-// 전통주 도감에서 종류를 고르면 함께 보여 주는 "이 술은 어디서 왔나" 이야기.
-export const TYPE_STORIES = {
-  전체: {
-    title: "네 갈래의 제주 술",
-    body: "같은 술독에서도 거르는 방법에 따라 탁주 · 약주가, 끓여 내리면 증류주가 됩니다. 여기에 감귤의 섬답게 과실주가 더해집니다.",
-  },
-  탁주: {
-    title: "탁주 — 거르지 않은 술",
-    body: "술독의 술을 체에 대강 걸러 뿌옇게 마시는 술입니다. 밭일하던 이들의 새참이었고, 제주에서는 좁쌀과 보리 막걸리가 흔했습니다. 보리밥을 삭힌 여름 음료 쉰다리도 같은 뿌리입니다.",
-  },
-  약주: {
-    title: "약주 — 위에 고인 맑은 술",
-    body: "술이 익으면 위로 맑게 고이는 술만 떠낸 것입니다. 귀하게 여겨 '약이 되는 술'이라 불렀고, 제주의 오메기술이 바로 이 맑은 술입니다.",
-  },
-  증류주: {
-    title: "증류주 — 이슬처럼 내려 받은 술",
-    body: "익은 술을 고소리에 넣고 끓여 맺힌 이슬을 받아 냅니다. 몽골에서 '아락'이라 부르던 이 방식이 제주에 뿌리내려 고소리술이 되었습니다.",
-  },
-  과실주: {
-    title: "과실주 — 감귤의 섬이 빚는 술",
-    body: "조선 시대 제주의 귤은 임금께 올리는 귀한 진상품이었습니다. 오늘날에는 한라봉 · 풋귤 · 하귤처럼 제주 과일로 빚은 술이 새로운 제주의 맛이 되고 있습니다.",
-  },
-} as const;
+// 양조 기술 (dict.craft.items 와 같은 순서)
+export const CRAFT_IMAGES = ["/products/craft-nuruk.jpg", "/products/craft-barley.jpg", "/products/craft-onggi.jpg"];
