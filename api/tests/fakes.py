@@ -38,9 +38,48 @@ SPOTS = [
 ]
 
 
+def make_liquor(liquor_id: int, name: str, type: str, abv: float, price: int) -> dict:
+    """필드는 schemas.Liquor 와 같습니다."""
+    return {
+        "id": liquor_id,
+        "code": f"s{liquor_id:02d}",
+        "name": name,
+        "brewery": "테스트 양조장",
+        "type": type,
+        "abv": abv,
+        "volume_ml": 375,
+        "ingredients": ["쌀", "누룩"],
+        "area": "제주시 구좌읍",
+        "price": price,
+        "tasting_note": f"{name} 맛 설명입니다.",
+        "pairing": "빙떡",
+        "image": f"/samples/s{liquor_id:02d}.svg",
+        "is_sample": True,
+    }
+
+
+# 테스트 안에 직접 적은 전통주 5건
+LIQUORS = [
+    make_liquor(1, "테스트 오메기술", "약주", 13, 18000),
+    make_liquor(2, "테스트 고소리", "증류주", 40, 35000),
+    make_liquor(3, "테스트 막걸리", "탁주", 6, 5000),
+    make_liquor(4, "테스트 한라봉 와인", "과실주", 11, 32000),
+    make_liquor(5, "테스트 메밀소주", "증류주", 25, 28000),
+]
+
+
 class FakeRepo:
     def __init__(self):
         self.spots = [dict(spot) for spot in SPOTS]
+        self.liquors = [dict(liquor) for liquor in LIQUORS]
+
+    def list_liquors(self, type=None, page=1, size=20):
+        found = [x for x in self.liquors if type is None or x["type"] == type]
+        start = (page - 1) * size
+        return found[start : start + size], len(found)
+
+    def get_liquor(self, liquor_id):
+        return next((x for x in self.liquors if x["id"] == liquor_id), None)
 
     def list_spots(self, page=1, size=20):
         start = (page - 1) * size

@@ -1,5 +1,7 @@
 """주고받는 자료의 모양. docs/api.md 와 같아야 합니다."""
 
+from typing import Literal
+
 from pydantic import BaseModel, Field
 
 
@@ -31,3 +33,32 @@ class Meta(BaseModel):
     themes: list[str]
     areas: list[str]
     categories: list[str]
+
+
+# ---------- 제주 전통주 (my-jeju 주제) ----------
+# 정해진 네 가지 말고는 받지 않으려고 Literal 을 씁니다. (다른 값이면 FastAPI 가 422 로 돌려보냄)
+LiquorType = Literal["탁주", "약주", "증류주", "과실주"]
+
+
+class Liquor(BaseModel):
+    id: int
+    code: str
+    name: str
+    brewery: str
+    type: LiquorType
+    abv: float                 # 도수(%)
+    volume_ml: int
+    ingredients: list[str] = []
+    area: str = ""
+    price: int                 # 원
+    tasting_note: str = ""
+    pairing: str = ""
+    image: str | None = None   # brewery/public 안의 그림 경로
+    is_sample: bool = True
+
+
+class LiquorList(BaseModel):
+    items: list[Liquor]
+    total: int
+    page: int
+    size: int

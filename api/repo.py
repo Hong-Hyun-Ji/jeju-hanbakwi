@@ -6,6 +6,8 @@
 다른 파일이 기대하는 함수는 아래가 전부입니다. 가짜 DB 도 이 이름과 모양만 맞추면 됩니다.
   list_spots(page, size) → (목록, 전체 개수)
   get_spot(spot_id) → 한 곳 또는 None
+  list_liquors(type, page, size) → (목록, 전체 개수)
+  get_liquor(liquor_id) → 하나 또는 None
 """
 
 from functools import lru_cache
@@ -37,6 +39,20 @@ class SupabaseRepo:
 
     def get_spot(self, spot_id: int):
         result = self.db.table("spots").select("*").eq("id", spot_id).limit(1).execute()
+        return result.data[0] if result.data else None
+
+    # ---------- 제주 전통주 (my-jeju 주제) ----------
+    def list_liquors(self, type=None, page=1, size=20):
+        """전통주를 id 순서로 쪽을 나눠 돌려줍니다. type 이 있으면 그 종류만. → (목록, 전체 개수)"""
+        query = self.db.table("liquors").select("*", count="exact")
+        if type:
+            query = query.eq("type", type)
+        start = (page - 1) * size
+        result = query.order("id").range(start, start + size - 1).execute()
+        return result.data, result.count or 0
+
+    def get_liquor(self, liquor_id: int):
+        result = self.db.table("liquors").select("*").eq("id", liquor_id).limit(1).execute()
         return result.data[0] if result.data else None
 
 
