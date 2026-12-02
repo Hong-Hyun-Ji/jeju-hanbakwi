@@ -308,10 +308,6 @@
         "16, Gimnyeong-ro 8-gil, Gujwa-eup, Jeju-si"
       ],
       [
-        "Business",
-        "Traditional spirits (making & sales), brewing experiences & education, collaboration & OEM"
-      ],
-      [
         "License",
         "Liquor manufacturing license in progress"
       ],
@@ -322,10 +318,6 @@
       [
         "Business No.",
         "844-86-03565"
-      ],
-      [
-        "Contact",
-        "+82 1588-9910 · j92cap@naver.com"
       ]
     ]
   },
@@ -648,15 +640,15 @@
   },
   "partner": {
     "title": [
-      "Looking for partners",
-      "to brew Jeju's spirits with us"
+      "Curious about Jeju spirits?",
+      "Get in touch anytime"
     ],
     "fields": [
-      "Distribution",
-      "Collaboration",
-      "OEM",
+      "Experience bookings",
+      "Group programmes",
       "Corporate gifts",
-      "Experience tourism"
+      "Distribution",
+      "OEM"
     ]
   },
   "liquorStory": {

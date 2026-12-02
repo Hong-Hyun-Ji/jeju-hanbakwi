@@ -33,6 +33,7 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   final _scroll = ScrollController();
+  final _bodyKey = GlobalKey(debugLabel: 'body');
 
   // 구역 id → 그 구역 위젯의 열쇠. 메뉴를 누르면 이 열쇠의 자리로 스크롤합니다.
   // id 는 글 사전의 nav 와 같습니다(웹의 #history 같은 주소 대신 씀).
@@ -79,17 +80,21 @@ class _HomeScreenState extends State<HomeScreen> {
     super.dispose();
   }
 
-  /// 화면 위쪽에 걸린 마지막 구역을 "지금 보는 구역" 으로 삼습니다.
+  /// 본문(위 막대 아래) 맨 위에 걸린 마지막 구역을 "지금 보는 구역" 으로 삼습니다.
+  /// 기준을 화면 맨 위가 아니라 본문 맨 위로 잡아야, 메뉴를 눌러 내려간 구역(본문 맨 위에 딱 붙음)에 바로 점이 붙습니다.
   void _updateActive() {
-    final viewport = context.findRenderObject() as RenderBox?;
-    if (viewport == null) return;
-    final topY = viewport.localToGlobal(Offset.zero).dy + 120;
+    final body = _bodyKey.currentContext?.findRenderObject() as RenderBox?;
+    if (body == null) return;
+    final topY = body.localToGlobal(Offset.zero).dy + 8;
     var current = 'top';
     for (final entry in _keys.entries) {
       final box = entry.value.currentContext?.findRenderObject() as RenderBox?;
       if (box == null || !box.attached) continue;
       if (box.localToGlobal(Offset.zero).dy <= topY) current = entry.key;
     }
+    // 맨 끝 구역(문의)은 짧아서 본문 맨 위까지 올라오지 못합니다. 끝까지 내렸으면 마지막 구역으로 칩니다.
+    final pos = _scroll.position;
+    if (pos.hasContentDimensions && pos.pixels >= pos.maxScrollExtent - 1) current = _keys.keys.last;
     _active.value = current;
   }
 
@@ -149,6 +154,7 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
       ),
       body: SingleChildScrollView(
+        key: _bodyKey,
         controller: _scroll,
         child: Column(
           children: [

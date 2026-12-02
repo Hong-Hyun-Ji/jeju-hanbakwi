@@ -93,6 +93,33 @@ void main() {
     expect(find.text('고소리술'), findsWidgets);
   });
 
+  testWidgets('위 메뉴 "회사" 를 누르면 내려간 뒤 바로 "회사" 가 지금 보는 구역으로 표시됩니다', (tester) async {
+    await pumpApp(tester);
+    // 실제 휴대폰처럼 위에 상태 표시줄(30)을 둡니다. 이것이 있어야 위 막대 아래가 화면 맨 위에서 120 보다 아래로 내려가,
+    // "화면 맨 위 + 120" 을 기준으로 삼던 옛 코드에서 점이 늦게 붙던 문제가 드러납니다.
+    tester.view.padding = const FakeViewPadding(top: 90);
+    await tester.pumpAndSettle();
+    final label = ko.items('nav').firstWhere((n) => n['id'] == 'company')['label'] as String;
+    final item = find.descendant(of: find.byType(AppBar), matching: find.text(label));
+    Color? colorOf() => tester.widget<Text>(item).style?.color;
+    expect(colorOf(), AppColors.muted);
+    // 360 폭에서는 메뉴 8개가 다 안 들어가 '회사' 가 오른쪽 밖에 있으므로 먼저 메뉴를 밀어 둡니다.
+    await tester.ensureVisible(item);
+    await tester.pumpAndSettle();
+    await tester.tap(item);
+    await tester.pumpAndSettle();
+    expect(colorOf(), AppColors.ink);
+
+    // 맨 끝 '문의' 는 화면 맨 위까지 못 올라오지만, 끝까지 내려가면 '문의' 에 표시됩니다.
+    final contactLabel = ko.items('nav').last['label'] as String;
+    final contact = find.descendant(of: find.byType(AppBar), matching: find.text(contactLabel));
+    await tester.ensureVisible(contact);
+    await tester.pumpAndSettle();
+    await tester.tap(contact);
+    await tester.pumpAndSettle();
+    expect(tester.widget<Text>(contact).style?.color, AppColors.ink);
+  });
+
   testWidgets('제주 술 이야기의 "○○ 보러 가기" 는 도감 종류를 바꿉니다', (tester) async {
     final api = FakeApi(
       items: [

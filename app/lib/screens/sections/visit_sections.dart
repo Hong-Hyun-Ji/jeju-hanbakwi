@@ -1,4 +1,4 @@
-// 찾아가는 양조장(어두운 바탕) → 연혁 → 함께할 파트너(문의 · 바닥글). (웹 VisitSections.tsx)
+// 찾아가는 양조장(어두운 바탕), 맨 끝의 문의(체험 예약 · 단체 · 거래처 모두 · 바닥글). (웹 VisitSections.tsx)
 // 체험 프로그램의 자세한 진행안은 program_section.dart 에 있습니다.
 import 'package:flutter/material.dart';
 
@@ -73,7 +73,7 @@ class PartnerSection extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('PARTNER', style: AppText.eyebrow.copyWith(color: Colors.white)),
+                Text('CONTACT', style: AppText.eyebrow.copyWith(color: Colors.white)),
                 const SizedBox(height: 16),
                 Container(width: 40, height: 1, color: AppColors.gold),
                 const SizedBox(height: 20),
