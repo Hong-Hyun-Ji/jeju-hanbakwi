@@ -103,7 +103,7 @@ class _SoolStoryState extends State<SoolStory> {
                         children: [
                           Text(
                             '${t.text('liquorStory.chapterLabel').toUpperCase()} ${twoDigits(_page + 1)} / ${twoDigits(count)}',
-                            style: const TextStyle(fontSize: 12, letterSpacing: 3, color: AppColors.red),
+                            style: const TextStyle(fontSize: AppText.xsSize, letterSpacing: 3, color: AppColors.red),
                           ),
                           const SizedBox(height: 12),
                           Text(chapter.s('title'), style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700, height: 1.4)),
@@ -127,7 +127,7 @@ class _SoolStoryState extends State<SoolStory> {
                               children: [
                                 Text(
                                   noJoin(t.text('liquorStory.factLabel')),
-                                  style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, letterSpacing: 2, color: AppColors.red),
+                                  style: const TextStyle(fontSize: AppText.xsSize, fontWeight: FontWeight.w700, letterSpacing: 2, color: AppColors.red),
                                 ),
                                 const SizedBox(height: 8),
                                 Text(chapter.s('fact'), style: AppText.small.copyWith(color: AppColors.ink.withValues(alpha: 0.8))),
@@ -139,7 +139,7 @@ class _SoolStoryState extends State<SoolStory> {
                             crossAxisAlignment: WrapCrossAlignment.center,
                             spacing: 8,
                             children: [
-                              Text('${t.text('liquorStory.sourceLabel')}:', style: const TextStyle(fontSize: 12, color: AppColors.muted)),
+                              Text('${t.text('liquorStory.sourceLabel')}:', style: const TextStyle(fontSize: AppText.xsSize, color: AppColors.muted)),
                               for (final src in chapter.lm('sources')) LinkText(src.s('name'), url: src.s('url')),
                             ],
                           ),
@@ -313,7 +313,7 @@ class _QuizCardState extends State<QuizCard> {
       children: [
         Text('Q${widget.index + 1}', style: AppText.display.copyWith(color: AppColors.red)),
         Text(widget.question, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700, height: 1.4)),
-        Text('${widget.hint} ↻', style: const TextStyle(fontSize: 12, color: AppColors.muted)),
+        Text('${widget.hint} ↻', style: const TextStyle(fontSize: AppText.xsSize, color: AppColors.muted)),
       ],
     ),
   );
@@ -327,7 +327,7 @@ class _QuizCardState extends State<QuizCard> {
       children: [
         Text(
           noJoin(widget.answerLabel),
-          style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, letterSpacing: 2, color: AppColors.gold),
+          style: const TextStyle(fontSize: AppText.xsSize, fontWeight: FontWeight.w700, letterSpacing: 2, color: AppColors.gold),
         ),
         Text(
           widget.answer,

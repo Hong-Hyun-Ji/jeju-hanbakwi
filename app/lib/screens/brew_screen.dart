@@ -5,6 +5,7 @@ import '../brand.dart';
 import '../brew_sim.dart';
 import '../controllers/brew_controller.dart';
 import '../dict.dart';
+import '../i18n.dart';
 import '../theme.dart';
 import '../widgets/brew_art.dart';
 import '../widgets/hold_button.dart';
@@ -114,7 +115,7 @@ class _BrewScreenState extends State<BrewScreen> {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                 decoration: BoxDecoration(border: Border.all(color: AppColors.line)),
-                child: Text('${i + 1}. ${names[i]}', style: const TextStyle(fontSize: 12, color: AppColors.muted)),
+                child: Text('${i + 1}. ${names[i]}', style: const TextStyle(fontSize: AppText.xsSize, color: AppColors.muted)),
               ),
           ],
         ),
@@ -127,7 +128,7 @@ class _BrewScreenState extends State<BrewScreen> {
         Text(
           t.text('brew.disclaimer'),
           textAlign: TextAlign.center,
-          style: const TextStyle(fontSize: 12, color: AppColors.muted),
+          style: const TextStyle(fontSize: AppText.xsSize, color: AppColors.muted),
         ),
       ],
     );
@@ -159,7 +160,7 @@ class _BrewScreenState extends State<BrewScreen> {
                     '${i + 1}. ${names[i]}',
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
-                      fontSize: 12,
+                      fontSize: AppText.xsSize,
                       color: i + 1 <= step ? AppColors.ink : AppColors.muted,
                       fontWeight: i + 1 == step ? FontWeight.w700 : FontWeight.w400,
                     ),
@@ -192,7 +193,7 @@ class _BrewScreenState extends State<BrewScreen> {
         Text(
           t.text('brew.disclaimer'),
           textAlign: TextAlign.center,
-          style: const TextStyle(fontSize: 12, color: AppColors.muted),
+          style: const TextStyle(fontSize: AppText.xsSize, color: AppColors.muted),
         ),
       ],
     );
@@ -498,7 +499,7 @@ class _BrewScreenState extends State<BrewScreen> {
         row(t.text('brew.result.grain'), Text(t.text('brew.grain.items.${b.grain!.name}.name'))),
         row(
           t.text('brew.result.ferment'),
-          Text('${b.days}${t.text('brew.ferment.dayUnit')} · ${t.text('brew.ferment.temps.${b.temp.name}')}'),
+          Text('${b.days}${t.text('brew.ferment.dayUnit')}$dot${t.text('brew.ferment.temps.${b.temp.name}')}'),
         ),
         row(t.text('brew.result.aging'), Text(t.text('brew.age.items.${b.vessel!.name}.name'))),
         if (b.path == BrewPath.distill) row(t.text('brew.result.volume'), Text('${distillMl(b.fraction)}ml')),
@@ -691,7 +692,7 @@ class _Gauge extends StatelessWidget {
             Text(
               label,
               textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 12, color: AppColors.muted),
+              style: const TextStyle(fontSize: AppText.xsSize, color: AppColors.muted),
             ),
             const SizedBox(height: 4),
             Text(value, style: const TextStyle(fontSize: 22, color: AppColors.red)),

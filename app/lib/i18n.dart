@@ -45,6 +45,13 @@ String keepAll(String text) => text.replaceAllMapped(_hangulPair, (m) => '${m[1]
 
 final RegExp _hangulPair = RegExp(r'([\uAC00-\uD7A3])(?=[\uAC00-\uD7A3])', unicode: true);
 
+/// 낱말 사이 가운뎃점 구분자. 점 앞을 줄바꿈 없는 공백(U+00A0)으로 두어, 줄이 "· 원료는…" 처럼 점으로 시작하지 않게 합니다.
+/// (웹 brewery/src/lib/dict/glue.ts 의 DOT 와 같음)
+const dot = '\u00A0· ';
+
+/// 글 안의 " · " 를 [dot] 으로 바꿉니다. 글 사전은 읽을 때 한 번에 바꾸므로 화면 코드에서는 [dot] 만 쓰면 됩니다.
+String glueDots(String text) => text.replaceAll(' · ', dot);
+
 /// [keepAll] 이 넣은 표시를 뺍니다. 자간(letterSpacing)을 넓힌 글은 표시에도 자간이 붙어 틈이 두 배가 되므로,
 /// 그런 짧은 글(머리글 · 회사 이름 · 링크)에만 씁니다. 짧아서 줄이 바뀔 일이 거의 없습니다.
 String noJoin(String text) => text.replaceAll('\u2060', '');

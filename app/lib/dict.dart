@@ -12,6 +12,7 @@ import 'i18n.dart';
 /// 없는 경로를 꺼내면 바로 오류를 냅니다. 오타가 있으면 화면 테스트에서 걸리게 하려는 것입니다.
 class Dict {
   /// 읽을 때 모든 한글 글에 [keepAll] 을 입혀, 화면 어디서든 낱말 중간에서 줄이 바뀌지 않게 합니다.
+  /// 가운뎃점 앞에서도 줄이 바뀌지 않게 [glueDots] 를 함께 입힙니다.
   Dict(this.lang, Map<String, dynamic> root) : _root = _keepAllDeep(root) as Map<String, dynamic>;
 
   final Lang lang;
@@ -50,7 +51,7 @@ class Dict {
 const _codeKeys = {'type', 'id'};
 
 dynamic _keepAllDeep(dynamic v) {
-  if (v is String) return keepAll(v);
+  if (v is String) return keepAll(glueDots(v));
   if (v is List) return v.map(_keepAllDeep).toList();
   if (v is Map) {
     return <String, dynamic>{for (final e in v.entries) e.key as String: _codeKeys.contains(e.key) ? e.value : _keepAllDeep(e.value)};

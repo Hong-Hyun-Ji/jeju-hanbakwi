@@ -228,7 +228,7 @@ class _BookBox extends StatelessWidget {
           for (final r in t.texts('program.rules'))
             Padding(
               padding: const EdgeInsets.only(bottom: 4),
-              child: Text('· $r', style: TextStyle(fontSize: 12, height: 1.6, color: AppColors.onDark(0.6))),
+              child: Text('· $r', style: TextStyle(fontSize: AppText.xsSize, height: 1.6, color: AppColors.onDark(0.6))),
             ),
         ],
       ),

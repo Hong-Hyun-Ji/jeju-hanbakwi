@@ -66,7 +66,7 @@ class HeroSection extends StatelessWidget {
                 const SizedBox(height: 40),
                 Text(
                   Brand.latin,
-                  style: AppText.small.copyWith(color: AppColors.muted, letterSpacing: 5, fontWeight: FontWeight.w300),
+                  style: AppText.small.copyWith(color: AppColors.muted, letterSpacing: 5, fontWeight: FontWeight.w400),
                 ),
                 const SizedBox(height: 20),
                 Text(t.text('brand.heroSub'), style: AppText.body.copyWith(color: AppColors.ink.withValues(alpha: 0.75))),

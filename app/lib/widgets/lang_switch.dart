@@ -25,6 +25,7 @@ class LangSwitch extends StatelessWidget {
               child: Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
                 color: l == scope.lang.value ? (onDark ? Colors.white : AppColors.dark) : Colors.transparent,
+                // 웹 위 메뉴와 같이 12. 이름 옆 한 줄에 들어가야 해서 가장 작은 글자(13)보다 작게 둡니다.
                 child: Text(langLabel[l]!, style: TextStyle(fontSize: 12, color: _textColor(l == scope.lang.value))),
               ),
             ),

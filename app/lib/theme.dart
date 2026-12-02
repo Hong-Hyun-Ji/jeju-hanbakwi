@@ -9,7 +9,7 @@ class AppColors {
   static const mist = Color(0xFFF4F2EE); // 한 단계 어두운 바탕 — 안개 낀 회색
   static const card = Color(0xFFFAF9F6); // 카드 바탕
   static const ink = Color(0xFF151515); // 본문 글자 — 먹색
-  static const muted = Color(0xFF6F6F6F); // 보조 글자
+  static const muted = Color(0xFF5F5F5F); // 보조 글자 — 회색 바탕(mist) 위에서도 읽히게 조금 진하게
   static const line = Color(0xFFE3E0DA); // 가는 선
   static const red = Color(0xFFB0242C); // 낙관 붉은색 — 강조는 이 색 하나만
   static const gold = Color(0xFFB9A06C); // 검은 바탕 위의 강조
@@ -80,6 +80,9 @@ class AppRadius {
 /// 글자 모양. 웹의 명조(serif) 제목 · 넓은 자간 영문 머리글을 앱에서는 굵기와 자간으로 흉내 냅니다.
 /// (명조 글꼴을 더 넣으면 앱이 무거워져, 넣어 둔 Pretendard 하나로 맞췄습니다)
 class AppText {
+  /// 가장 작은 글자 크기(출처 · 용량 · 시간 같은 보조 글). 12 는 읽기 힘들어 13 으로 둡니다. (웹 text-xs 와 같음)
+  static const double xsSize = 13;
+
   /// HISTORY 처럼 자간을 넓게 벌린 영문 머리글
   static const eyebrow = TextStyle(fontSize: 18, fontWeight: FontWeight.w400, letterSpacing: 6);
 

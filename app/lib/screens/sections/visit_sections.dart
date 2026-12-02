@@ -6,6 +6,7 @@ import '../../app_scope.dart';
 import '../../brand.dart';
 import '../../content.dart';
 import '../../dict.dart';
+import '../../i18n.dart';
 import '../../theme.dart';
 import '../../widgets/links.dart';
 import '../../widgets/section.dart';
@@ -45,7 +46,7 @@ class ExperienceSection extends StatelessWidget {
                   ? null
                   : InkWell(
                       onTap: () => onProgram(experienceToProgram[i]!),
-                      child: Text('${t.text('experience.more')} →', style: const TextStyle(fontSize: 12, color: AppColors.gold)),
+                      child: Text('${t.text('experience.more')} →', style: const TextStyle(fontSize: AppText.xsSize, color: AppColors.gold)),
                     ),
             ),
         ],
@@ -91,7 +92,7 @@ class MilestonesSection extends StatelessWidget {
                     ),
                     child: Text(
                       t.text(m.b('done') ? 'ui.done' : 'ui.plan'),
-                      style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: m.b('done') ? Colors.white : AppColors.red),
+                      style: TextStyle(fontSize: AppText.xsSize, fontWeight: FontWeight.w700, color: m.b('done') ? Colors.white : AppColors.red),
                     ),
                   ),
                   const SizedBox(height: 12),
@@ -135,9 +136,9 @@ class PartnerSection extends StatelessWidget {
                   style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w700, height: 1.35, color: Colors.white),
                 ),
                 const SizedBox(height: 20),
-                Text(t.texts('partner.fields').join(' · '), style: TextStyle(color: AppColors.onDark(0.8))),
+                Text(t.texts('partner.fields').join(dot), style: TextStyle(color: AppColors.onDark(0.8))),
                 const SizedBox(height: 28),
-                Text('${t.text('brand.company')} · ${t.text('brand.ceoLabel')} ${t.text('brand.ceo')}', style: small),
+                Text('${t.text('brand.company')}$dot${t.text('brand.ceoLabel')} ${t.text('brand.ceo')}', style: small),
                 Text(t.text('brand.address'), style: small),
                 Wrap(
                   crossAxisAlignment: WrapCrossAlignment.center,
@@ -162,13 +163,13 @@ class PartnerSection extends StatelessWidget {
                 Text(
                   t.text('brand.drinkingWarning'),
                   textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 12, height: 1.6, color: AppColors.onDark(0.45)),
+                  style: TextStyle(fontSize: AppText.xsSize, height: 1.6, color: AppColors.onDark(0.6)),
                 ),
                 const SizedBox(height: 4),
                 Text(
                   t.text('brand.notice'),
                   textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 12, height: 1.6, color: AppColors.onDark(0.45)),
+                  style: TextStyle(fontSize: AppText.xsSize, height: 1.6, color: AppColors.onDark(0.6)),
                 ),
               ],
             ),

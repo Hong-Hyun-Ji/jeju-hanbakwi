@@ -40,7 +40,7 @@ class ProcessSection extends StatelessWidget {
           Text(
             t.text('process.note'),
             textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 12, color: AppColors.muted),
+            style: const TextStyle(fontSize: AppText.xsSize, color: AppColors.muted),
           ),
           const SizedBox(height: 40),
           // 체험해 보기: 따로 만든 술 빚기 화면으로 갑니다.
@@ -112,7 +112,7 @@ class _Step extends StatelessWidget {
                 children: [
                   Text(step.s('title'), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
                   const SizedBox(height: 4),
-                  Text('$timeLabel · ${step.s('time')}', style: const TextStyle(fontSize: 12, color: AppColors.muted)),
+                  Text('$timeLabel$dot${step.s('time')}', style: const TextStyle(fontSize: AppText.xsSize, color: AppColors.muted)),
                   const SizedBox(height: 8),
                   Text(step.s('body'), style: AppText.small.copyWith(color: AppColors.ink.withValues(alpha: 0.75), height: 1.9)),
                   if (branches.isNotEmpty) ...[
@@ -138,7 +138,7 @@ class _Step extends StatelessWidget {
                                   ),
                                   TextSpan(
                                     text: '  ${b.s('note')}',
-                                    style: const TextStyle(fontSize: 12, color: AppColors.muted),
+                                    style: const TextStyle(fontSize: AppText.xsSize, color: AppColors.muted),
                                   ),
                                 ],
                               ),

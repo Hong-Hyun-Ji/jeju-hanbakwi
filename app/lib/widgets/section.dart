@@ -109,7 +109,7 @@ class DraftBadge extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
       decoration: BoxDecoration(border: Border.all(color: color.withValues(alpha: 0.6))),
-      child: Text(label, style: TextStyle(fontSize: 11, color: color)),
+      child: Text(label, style: TextStyle(fontSize: AppText.xsSize, color: color)),
     );
   }
 }

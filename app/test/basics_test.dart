@@ -62,6 +62,19 @@ void main() {
     expect(d.items('a').first['title'], '오⁠메⁠기⁠술');
   });
 
+  group('가운뎃점 (웹 glue.test.ts 와 같음)', () {
+    test('glueDots: 점 앞 띄어쓰기만 줄바꿈 없는 공백으로, 점 뒤 띄어쓰기는 그대로', () {
+      expect(glueDots('이름 · 양조장'), '이름 · 양조장');
+      expect(dot, ' · ');
+      expect(glueDots('제주 술'), '제주 술');
+    });
+    test('글 사전을 읽으면 점 앞 일반 띄어쓰기가 남지 않습니다', () {
+      final d = Dict(Lang.en, {'a': 'Jeju · spirits', 'list': ['x · y']});
+      expect(d.text('a'), 'Jeju · spirits');
+      expect(d.texts('list').first, 'x · y');
+    });
+  });
+
   test('fillTemplate: {0} 자리에 값을 넣습니다', () {
     expect(fillTemplate('{0}가지', [20]), '20가지');
     expect(fillTemplate('See {0}', ['Takju']), 'See Takju');

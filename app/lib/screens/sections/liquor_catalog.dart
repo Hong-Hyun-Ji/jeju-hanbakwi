@@ -44,7 +44,7 @@ class LiquorCatalog extends StatelessWidget {
               decoration: BoxDecoration(border: Border.all(color: AppColors.red)),
               child: Text(
                 t.text('liquor.badge'),
-                style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.red),
+                style: const TextStyle(fontSize: AppText.xsSize, fontWeight: FontWeight.w700, color: AppColors.red),
               ),
             ),
           ),
@@ -313,11 +313,11 @@ class LiquorCard extends StatelessWidget {
         const SizedBox(height: 10),
         Text(liquor.name, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
         const SizedBox(height: 4),
-        Text('${liquor.brewery} · ${liquor.area} · ${liquor.volumeMl}ml', style: const TextStyle(fontSize: 12, color: AppColors.muted)),
+        Text('${liquor.brewery}$dot${liquor.area}$dot${liquor.volumeMl}ml', style: const TextStyle(fontSize: AppText.xsSize, color: AppColors.muted)),
         const SizedBox(height: 10),
         Text(keepAll(liquor.tastingNote), style: AppText.small.copyWith(color: AppColors.ink.withValues(alpha: 0.8))),
         const SizedBox(height: 10),
-        Text('${t.text('liquor.pairing')}: ${liquor.pairing}', style: const TextStyle(fontSize: 12, color: AppColors.muted)),
+        Text('${t.text('liquor.pairing')}: ${liquor.pairing}', style: const TextStyle(fontSize: AppText.xsSize, color: AppColors.muted)),
         // 가격은 확인한 출처가 있을 때만 보여 줍니다(조사 때의 참고 가격).
         if (liquor.price != null) ...[
           const SizedBox(height: 6),
@@ -327,7 +327,7 @@ class LiquorCard extends StatelessWidget {
                 TextSpan(text: formatPrice(liquor.price!, t.lang), style: const TextStyle(fontSize: 14)),
                 TextSpan(
                   text: ' ${t.text('liquor.priceNote')}',
-                  style: const TextStyle(fontSize: 12, color: AppColors.muted),
+                  style: const TextStyle(fontSize: AppText.xsSize, color: AppColors.muted),
                 ),
               ],
             ),
@@ -336,7 +336,7 @@ class LiquorCard extends StatelessWidget {
         if (liquor.sourceUrl != null && liquor.sourceUrl!.isNotEmpty)
           Row(
             children: [
-              Text('${t.text('liquor.source')}: ', style: const TextStyle(fontSize: 12, color: AppColors.muted)),
+              Text('${t.text('liquor.source')}: ', style: const TextStyle(fontSize: AppText.xsSize, color: AppColors.muted)),
               Flexible(child: LinkText(liquor.source.isNotEmpty ? liquor.source : sourceHost(liquor.sourceUrl), url: liquor.sourceUrl!)),
             ],
           ),
@@ -398,7 +398,7 @@ class _ErrorBox extends StatelessWidget {
           const SizedBox(height: 8),
           Text(t.text('liquor.errorHelp'), style: const TextStyle(fontSize: 14, color: AppColors.muted)),
           const SizedBox(height: 4),
-          Text('($message)', style: const TextStyle(fontSize: 12, color: AppColors.muted)),
+          Text('($message)', style: const TextStyle(fontSize: AppText.xsSize, color: AppColors.muted)),
           const SizedBox(height: 16),
           FilledButton(
             onPressed: onRetry,

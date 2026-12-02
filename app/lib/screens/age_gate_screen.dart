@@ -103,7 +103,7 @@ class _AgeGateScreenState extends State<AgeGateScreen> {
                     Text(
                       t.text('ageGate.note'),
                       textAlign: TextAlign.center,
-                      style: TextStyle(fontSize: 12, height: 1.6, color: AppColors.onDark(0.45)),
+                      style: TextStyle(fontSize: AppText.xsSize, height: 1.6, color: AppColors.onDark(0.6)),
                     ),
                   ],
                 ],
