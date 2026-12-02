@@ -309,6 +309,15 @@ VS Code 에서는 `Ctrl+Shift+P` → `Tasks: Run Task` 의 "검사: …" 작업�
 | 자동 검사 CI (`.github/workflows/ci.yml`, GitHub Actions) | ✅ 커밋 `3383588` 푸시 → 서버 pytest, 양조장 lint · tsc · test · build 모두 success |
 | CI 가 실패하면 배포를 막기 (Vercel Deployment Checks 에 GitHub 검사 연결: 화면 ← `양조장 화면 검사 (brewery)`, 서버 ← `서버 테스트 (api)`) | ✅ `a287a81`(일부러 실패하는 테스트) → CI failure, 새 배포는 운영 주소로 안 올라가고 이전 배포 유지. `5c84924`(되돌림) → CI success, 새 배포가 운영 주소로 올라가고 `/liquors` 200 |
 
+### 배포 반영 (12-02)
+
+| 항목 | 확인 |
+|---|---|
+| `c3d9914` 까지 푸시 → CI(서버 pytest · 양조장 검사) success → Vercel 자동 배포 success | ✅ GitHub 커밋 상태: tamra-aragil-brewery · tamra-aragil-api 모두 success |
+| 운영 주소 `https://tamra-aragil-brewery.vercel.app` 에 새 화면이 올라감 | ✅ 받은 CSS 에 고소리 커서(`has-gosori`) · 반듯한 숫자(`lining-nums`) · `--text-xs:.8125rem` · 보조색 `#5f5f5f`, HTML 의 가운뎃점 145곳 모두 줄바꿈 없는 공백, 위 메뉴 `bg-paper`, `/brew` · `/en` 200. 크롬에서 클릭하면 고소리가 기울어 방울 |
+| 서버 `https://tamra-aragil-api.vercel.app` | ✅ `/health` 200, `/liquors` 응답 (이번 작업에서 서버 코드는 바꾸지 않음) |
+| 앱 배포 | ⏳ 앱은 배포처(스토어 · 앱 웹 빌드)가 아직 없음. 휴대폰에서 `API_URL` 을 운영 서버로 두면 같은 데이터를 씀 |
+
 ### 가독성 손질 (12-02, 웹 · 앱)
 
 | 항목 | 웹 | 앱 |
