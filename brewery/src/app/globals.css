@@ -35,6 +35,19 @@
   --text-xs--line-height: 1.5;
 }
 
+/*
+  3D 고소리(술 빚는 법 구역)의 재료 색. 클래스에서 쓰지 않고 three.js 가 실행 중에 읽어 가므로,
+  쓰지 않는 변수를 빼 버리지 않게 static 으로 둡니다. (components/Gosori3D.tsx)
+*/
+@theme static {
+  --color-clay: #7a5236; /* 옹기 몸통 */
+  --color-clay-dark: #5b3a24; /* 귀때 · 그늘진 옹기 */
+  --color-iron: #2f2a26; /* 무쇠솥 */
+  --color-water: #8fb4c7; /* 찬물 · 이슬 */
+  --color-sool: #e8dcc0; /* 솥 안의 오메기술(탁한 술) */
+  --color-fire: #e0782f; /* 불 */
+}
+
 /* 중국어 화면: 간체 글꼴을 먼저 쓰고, 띄어쓰기가 없는 글이라 글자 사이에서 줄바꿈되게 합니다. */
 html:lang(zh-Hans) {
   --font-sans: "Noto Sans SC", "Noto Sans KR", "Microsoft YaHei", system-ui, sans-serif;

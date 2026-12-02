@@ -273,6 +273,21 @@ export const en: Dict = {
     timeLabel: "Time",
     note: "This describes the general traditional method. Times vary with the season and the spirit.",
   },
+  gosori: {
+    eyebrow: "Gosori",
+    title: "Look inside the gosori, Jeju's still",
+    lead: "The gosori is Jeju's earthenware still, used to boil omegi-sul and catch its vapour as dew. Follow the vapour as it rises, cools and falls as drops.",
+    hint: "Drag to turn it",
+    cutaway: "Look inside",
+    whole: "Show outside",
+    label: "A 3D gosori you can turn",
+    fallback: "This device cannot show the 3D model, so here are the three parts of the gosori in words.",
+    parts: [
+      { name: "Pot", role: "Boil", body: "Omegi-sul is poured into the pot and heated. Alcohol boils at a lower temperature than water, so it turns to vapour first." },
+      { name: "Gosori", role: "Cool", body: "The earthenware body with a narrow waist. Rising vapour meets the bottom of the cold-water bowl on top, cools and turns to dew." },
+      { name: "Spout", role: "Collect", body: "The dew gathers in an inner groove and runs out of the side spout. What comes out is gosori-sul." },
+    ],
+  },
 
   experience: {
     title: "Visitor Brewery",

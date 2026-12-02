@@ -1,6 +1,7 @@
 // 술은 이렇게 빚습니다: 누룩 → 곡식 찌기 → 밑술 · 덧술 → 발효 → 거르기 → 증류 → 숙성.
 // 단계를 위에서 아래로 잇고, 술이 갈라지는 자리(거르기 → 탁주 · 약주, 증류 → 증류주)에 붉은 표를 붙여
-// "한 술독에서 세 가지 술" 이 나오는 흐름을 한눈에 보이게 합니다.
+// "한 술독에서 세 가지 술" 이 나오는 흐름을 한눈에 보이게 합니다. 그 아래 3D 고소리 → 체험해 보기.
+import { Gosori3D } from "@/components/Gosori3D";
 import { Heading, Section } from "@/components/Section";
 import { twoDigits } from "@/lib/carousel";
 import { getDict } from "@/lib/dict";
@@ -48,6 +49,9 @@ export function ProcessSection({ lang }: { lang: Lang }) {
         })}
       </ol>
       <p className="mx-auto max-w-3xl text-center text-xs text-muted">{process.note}</p>
+
+      {/* 증류 단계에서 쓰는 제주의 증류기 고소리를 3D 로 돌려 보고 속을 들여다봅니다. */}
+      <Gosori3D lang={lang} />
 
       {/* 체험해 보기: 따로 만든 술 빚기 페이지(/brew)로 갑니다. */}
       <div className="mx-auto mt-14 max-w-3xl border border-ink/80 bg-mist px-6 py-8 text-center md:px-10">
