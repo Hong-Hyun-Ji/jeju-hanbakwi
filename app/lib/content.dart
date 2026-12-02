@@ -29,7 +29,6 @@ const List<FlowerAsset> flowerAssets = [
 /// 양조 기술 (글 사전 craft.items 와 같은 순서)
 const List<String> craftImages = ['assets/products/craft-nuruk.jpg', 'assets/products/craft-barley.jpg', 'assets/products/craft-onggi.jpg'];
 
-const String overviewImage = 'assets/products/flower-trio.jpg';
 const String experienceImage = 'assets/products/experience-cellar.jpg';
 const String heroArt = 'assets/art/ink-jeju.svg';
 

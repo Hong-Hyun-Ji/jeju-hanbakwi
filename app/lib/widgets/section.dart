@@ -114,35 +114,6 @@ class DraftBadge extends StatelessWidget {
   }
 }
 
-/// 위에 가는 선이 있는 글 묶음 (사명 · 사업 영역에서 씀)
-class RedCard extends StatelessWidget {
-  const RedCard({super.key, required this.label, required this.title, required this.body});
-  final String label;
-  final String title;
-  final String body;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.only(top: 20),
-      decoration: BoxDecoration(
-        border: Border(top: BorderSide(color: AppColors.ink.withValues(alpha: 0.7))),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(label, style: const TextStyle(fontSize: 13, letterSpacing: 4, color: AppColors.red)),
-          const SizedBox(height: 10),
-          Text(title, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
-          const SizedBox(height: 10),
-          Text(body, style: AppText.small.copyWith(color: AppColors.muted)),
-        ],
-      ),
-    );
-  }
-}
-
 /// 붉은 낙관. [vertical] 이면 글자를 위에서 아래로 세워 씁니다(세로쓰기).
 class Seal extends StatelessWidget {
   const Seal({super.key, this.text = Brand.seal, this.vertical = false, this.size = 14});

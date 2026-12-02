@@ -40,6 +40,12 @@ void main() {
     }
   }
 
+  test('메뉴는 제주 술(역사 · 도감)로 시작해 회사 · 문의로 끝납니다 (웹 dict.test.ts 와 같음)', () {
+    final ids = ko.items('nav').map((n) => n['id']).toList();
+    expect(ids.take(2), ['history', 'liquors']);
+    expect(ids.skip(ids.length - 2), ['company', 'partner']);
+  });
+
   for (final lang in [Lang.en, Lang.zh]) {
     test('${lang.name} 사전의 모양이 한국어와 같습니다', () {
       sameShape(_json(Lang.ko), _json(lang), lang.name);
@@ -86,7 +92,7 @@ void main() {
   });
 
   test('앱에 넣은 사진 파일이 실제로 있습니다', () {
-    for (final path in [...flowerAssets.map((f) => f.image), ...craftImages, overviewImage, experienceImage, heroArt]) {
+    for (final path in [...flowerAssets.map((f) => f.image), ...craftImages, experienceImage, heroArt]) {
       expect(File(path).existsSync(), isTrue, reason: path);
     }
   });

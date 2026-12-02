@@ -5,7 +5,6 @@ import 'package:flutter/material.dart';
 import '../../app_scope.dart';
 import '../../brand.dart';
 import '../../content.dart';
-import '../../dict.dart';
 import '../../i18n.dart';
 import '../../theme.dart';
 import '../../widgets/links.dart';
@@ -48,59 +47,6 @@ class ExperienceSection extends StatelessWidget {
                       onTap: () => onProgram(experienceToProgram[i]!),
                       child: Text('${t.text('experience.more')} →', style: const TextStyle(fontSize: AppText.xsSize, color: AppColors.gold)),
                     ),
-            ),
-        ],
-      ),
-    );
-  }
-}
-
-class MilestonesSection extends StatelessWidget {
-  const MilestonesSection({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final t = AppScope.dictOf(context);
-    return Section(
-      tone: Tone.paper,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Center(
-            child: Heading(eyebrow: 'Milestones', title: t.text('milestones.title')),
-          ),
-          const SizedBox(height: 40),
-          for (final m in t.items('milestones.items'))
-            // 지나온 일은 붉은 선, 앞으로의 계획은 옅은 선으로 나눕니다.
-            Container(
-              width: double.infinity,
-              margin: const EdgeInsets.only(bottom: 32),
-              padding: const EdgeInsets.only(top: 18),
-              decoration: BoxDecoration(
-                border: Border(top: BorderSide(color: m.b('done') ? AppColors.red : AppColors.plan)),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(m.s('year'), style: AppText.display.copyWith(fontSize: 34, color: AppColors.red)),
-                  const SizedBox(height: 8),
-                  Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 2),
-                    decoration: BoxDecoration(
-                      color: m.b('done') ? AppColors.dark : null,
-                      border: m.b('done') ? null : Border.all(color: AppColors.red),
-                    ),
-                    child: Text(
-                      t.text(m.b('done') ? 'ui.done' : 'ui.plan'),
-                      style: TextStyle(fontSize: AppText.xsSize, fontWeight: FontWeight.w700, color: m.b('done') ? Colors.white : AppColors.red),
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  Text(m.s('title'), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
-                  const SizedBox(height: 6),
-                  Text(m.s('body'), style: AppText.small.copyWith(color: AppColors.muted)),
-                ],
-              ),
             ),
         ],
       ),

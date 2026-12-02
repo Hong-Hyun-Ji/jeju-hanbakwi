@@ -15,6 +15,7 @@
     ],
     "heroSub": "From Jeju, where Korean distilled soju first took root, we open the road to the revival of Jeju's traditional spirits.",
     "heroLink": "Read the history of Jeju spirits",
+    "heroCta": "See experience programs",
     "verticalTitle": false,
     "notice": "A learning project, based on the company's 2026 brochure.",
     "drinkingWarning": "Excessive drinking can cause stroke, memory loss or dementia. Drinking during pregnancy increases the risk of birth defects. In Korea, alcohol may be purchased from age 19."
@@ -181,7 +182,6 @@
     "navLabel": "Sections",
     "langLabel": "Language",
     "draft": "Draft · to be confirmed",
-    "done": "Done",
     "plan": "Planned"
   },
   "nav": [
@@ -190,20 +190,16 @@
       "label": "History"
     },
     {
+      "id": "liquors",
+      "label": "Collection"
+    },
+    {
       "id": "story",
       "label": "Story"
     },
     {
-      "id": "overview",
-      "label": "Company"
-    },
-    {
       "id": "flowers",
       "label": "Products"
-    },
-    {
-      "id": "liquors",
-      "label": "Collection"
     },
     {
       "id": "process",
@@ -214,8 +210,8 @@
       "label": "Visit"
     },
     {
-      "id": "milestones",
-      "label": "Timeline"
+      "id": "company",
+      "label": "Company"
     },
     {
       "id": "partner",
@@ -223,8 +219,8 @@
     }
   ],
   "history": {
-    "title": "On an island short of rice paddies, spirits brewed from millet",
-    "lead": "On volcanic Jeju, water sinks into the porous ground, so rice paddies were rare. Instead of rice, islanders steamed cakes and brewed spirits from millet and barley grown in dry fields. The story of Jeju's spirits begins with this hardship.",
+    "title": "From Tamna to today: the road of Jeju spirits",
+    "lead": "From island wines brewed with field grains, to Mongol distillation that gave rise to Gosori-sul, to near extinction and revival. Here is the big picture of Jeju spirits, era by era.",
     "items": [
       {
         "era": "Tamna",
@@ -289,9 +285,7 @@
     ]
   },
   "overview": {
-    "eyebrow": "About",
     "title": "Company Overview",
-    "imageAlt": "Three boxes of Camellia, Canola and Buckwheat Flower Jeju in front of the Jeju sea",
     "rows": [
       [
         "Company",
@@ -354,24 +348,7 @@
   },
   "mission": {
     "title": "Leading the revival of Jeju spirits, the origin of distilled soju",
-    "lead": "Building on Jeju Boncho's spirits and experience, we are creating a landmark brewery where Jeju's history, culture and nature meet.",
-    "cards": [
-      {
-        "label": "EYES",
-        "title": "A joy to the eyes",
-        "body": "Bright colours and bottles inspired by Jeju win you over at first sight."
-      },
-      {
-        "label": "NOSE",
-        "title": "A joy to the nose",
-        "body": "Aromas from Jeju's flowers, herbs and nuruk."
-      },
-      {
-        "label": "PALATE",
-        "title": "A joy to the palate",
-        "body": "Good water and good ingredients for a smooth finish."
-      }
-    ]
+    "lead": "Building on Jeju Boncho's spirits and experience, we are creating a landmark brewery where Jeju's history, culture and nature meet."
   },
   "flowers": {
     "title": "Three flower wines, three delights in one glass",
@@ -399,7 +376,7 @@
     ]
   },
   "business": {
-    "title": "Four areas of business",
+    "title": "Areas of business",
     "items": [
       {
         "title": "Traditional spirits brand",

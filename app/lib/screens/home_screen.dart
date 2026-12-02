@@ -16,9 +16,12 @@ import 'sections/process_section.dart';
 import 'sections/program_section.dart';
 import 'sections/visit_sections.dart';
 
-/// 한 화면 회사 소개. (웹 HomePage.tsx 와 같은 순서)
-/// 표지 → 제주 술의 역사 → 양조장 이야기 → 회사 개요 → 이름 → 사명 → 꽃술(제품) → 사업 → 제주 술 이야기 · 전통주 도감
-/// → 기술 → 술 빚는 법 → 찾아가는 양조장 → 체험 프로그램 → 연혁 → 문의
+/// 한 화면 소개. (웹 HomePage.tsx 와 같은 순서: 넓게 → 좁게 → 와 보기)
+///   표지
+///   [제주 술을 알리다]   제주 술의 역사 → 제주 술 이야기 · 퀴즈 · 전통주 도감
+///   [탐라아라길 소개]    양조장 이야기 → 이름 → 꽃술(제품) → 기술
+///   [와서 해 보기]       술 빚는 법 → 찾아가는 양조장 → 체험 프로그램
+///   [회사 정보 · 문의]   회사(사명 · 개요 · 사업 영역 · 연혁, 짧게) → 문의
 ///
 /// 위 막대: 낙관 + 이름, 언어 버튼. 그 아래 구역 이동 메뉴(가로로 밀어 보기). 지금 보는 구역은 먹색 글자 + 붉은 점.
 class HomeScreen extends StatefulWidget {
@@ -37,14 +40,13 @@ class _HomeScreenState extends State<HomeScreen> {
     for (final id in [
       'top',
       'history',
-      'story',
-      'overview',
-      'flowers',
       'liquors',
+      'story',
+      'flowers',
       'process',
       'experience',
       'program',
-      'milestones',
+      'company',
       'partner',
     ])
       id: GlobalKey(debugLabel: id),
@@ -150,20 +152,21 @@ class _HomeScreenState extends State<HomeScreen> {
         controller: _scroll,
         child: Column(
           children: [
-            _keyed('top', HeroSection(onHistory: () => _goTo(_keys['history']!))),
+            _keyed('top', HeroSection(onHistory: () => _goTo(_keys['history']!), onProgram: () => _goTo(_keys['program']!))),
+
             _keyed('history', const HistorySection()),
-            _keyed('story', const StorySection()),
-            _keyed('overview', const OverviewSection()),
-            const NameSection(),
-            const MissionSection(),
-            _keyed('flowers', const FlowerShowcase()),
-            const BusinessSection(),
             _keyed('liquors', LiquorCatalog(controller: _liquors!, listKey: _liquorListKey, onExplore: _explore)),
+
+            _keyed('story', const StorySection()),
+            const NameSection(),
+            _keyed('flowers', const FlowerShowcase()),
             const CraftSection(),
+
             _keyed('process', ProcessSection(onBrew: _openBrew)),
             _keyed('experience', ExperienceSection(onProgram: _openProgram)),
             _keyed('program', ProgramSection(selected: _programIndex)),
-            _keyed('milestones', const MilestonesSection()),
+
+            _keyed('company', const CompanySection()),
             _keyed('partner', const PartnerSection()),
           ],
         ),

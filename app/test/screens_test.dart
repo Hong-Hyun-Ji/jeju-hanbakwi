@@ -130,6 +130,15 @@ void main() {
     expect(find.text(ko.text('liquor.errorTitle')), findsNothing);
   });
 
+  testWidgets('표지의 [체험 프로그램 보기] 를 누르면 체험 프로그램으로 내려갑니다', (tester) async {
+    await pumpApp(tester);
+    final first = ko.items('program.items').first['name'] as String;
+    expect(find.text(first).hitTestable(), findsNothing);
+    await tester.tap(find.text(noJoin(ko.text('brand.heroCta'))));
+    await tester.pumpAndSettle();
+    expect(find.text(first).hitTestable(), findsWidgets);
+  });
+
   testWidgets('찾아가는 양조장의 "클래스 보기" 는 그 체험 프로그램을 엽니다', (tester) async {
     await pumpApp(tester);
     final more = '${ko.text('experience.more')} →';
