@@ -74,14 +74,3 @@ export function DraftBadge({ label, onDark = false }: { label: string; onDark?: 
     </span>
   );
 }
-
-/** 위에 가는 선이 있는 글 묶음 (사명 · 사업 영역에서 씀) */
-export function RedCard({ label, title, body }: { label: string; title: string; body: string }) {
-  return (
-    <div className="border-t border-ink/70 pt-6">
-      <p className="font-display text-sm tracking-[0.3em] text-red">{label}</p>
-      <h3 className="mt-3 font-serif text-lg font-semibold">{title}</h3>
-      <p className="mt-3 text-sm leading-loose text-muted">{body}</p>
-    </div>
-  );
-}

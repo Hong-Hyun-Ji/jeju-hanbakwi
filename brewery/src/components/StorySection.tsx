@@ -1,6 +1,6 @@
 // 양조장 이야기: 제주본초(2017) → 꽃술(2019) → 탐라아라길(2026) → 양조장의 자리(김녕).
-// 제주 술 전체의 역사(HistorySection) 다음에 "그럼 이 양조장은 어디서 왔나" 를 이어 들려줍니다.
-// 왼쪽 큰 숫자 · 오른쪽 글을 지그재그로 두어 연혁 표(Milestones)와 다르게 읽히게 합니다.
+// 제주 술 전체(역사 · 이야기 · 도감)를 본 다음에 "그럼 이 양조장은 어디서 왔나" 를 이어 들려줍니다.
+// 왼쪽 큰 숫자 · 오른쪽 글을 지그재그로 둡니다. 짧은 연혁 표는 맨 아래 회사 구역에 있습니다.
 import { DraftBadge, Heading, Section } from "@/components/Section";
 import { getDict } from "@/lib/dict";
 import type { Lang } from "@/lib/i18n";
@@ -9,7 +9,7 @@ export function StorySection({ lang }: { lang: Lang }) {
   const t = getDict(lang);
   const { story } = t;
   return (
-    <Section id="story" tone="paper">
+    <Section id="story" tone="mist">
       <Heading eyebrow="Our Story" title={story.title} />
       <p className="mx-auto mt-8 max-w-2xl text-center leading-loose text-muted">{story.lead}</p>
 

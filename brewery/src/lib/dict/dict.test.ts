@@ -67,6 +67,11 @@ describe("언어와 상관없는 자료", () => {
   it("메뉴 id 는 겹치지 않습니다", () => {
     expect(new Set(ko.nav.map((n) => n.id)).size).toBe(ko.nav.length);
   });
+  it("메뉴는 제주 술(역사 · 도감)로 시작해 회사 · 문의로 끝납니다 (관광객이 먼저 볼 것을 앞에)", () => {
+    const ids = ko.nav.map((n) => n.id);
+    expect(ids.slice(0, 2)).toEqual(["history", "liquors"]);
+    expect(ids.slice(-2)).toEqual(["company", "partner"]);
+  });
   it("연혁은 완료가 계획보다 먼저 나옵니다", () => {
     const items = ko.milestones.items;
     const firstPlan = items.findIndex((m) => !m.done);

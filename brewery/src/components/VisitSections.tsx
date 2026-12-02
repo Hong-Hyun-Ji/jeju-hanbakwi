@@ -41,32 +41,6 @@ export function ExperienceSection({ lang }: { lang: Lang }) {
   );
 }
 
-export function MilestonesSection({ lang }: { lang: Lang }) {
-  const t = getDict(lang);
-  return (
-    <Section id="milestones" tone="paper">
-      <Heading eyebrow="Milestones" title={t.milestones.title} />
-      <ol className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-5 lg:gap-6">
-        {t.milestones.items.map((m) => (
-          // 지나온 일은 붉은 선, 앞으로의 계획은 옅은 선으로 나눕니다.
-          <li key={m.title} className={`border-t pt-5 ${m.done ? "border-red" : "border-plan"}`}>
-            <p className="font-display text-4xl text-red">{m.year}</p>
-            <span
-              className={`mt-2 inline-block px-3 py-0.5 text-xs font-bold ${
-                m.done ? "bg-dark text-white" : "border border-red text-red"
-              }`}
-            >
-              {m.done ? t.ui.done : t.ui.plan}
-            </span>
-            <h3 className="mt-3 font-serif text-lg font-semibold">{m.title}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-muted">{m.body}</p>
-          </li>
-        ))}
-      </ol>
-    </Section>
-  );
-}
-
 export function PartnerSection({ lang }: { lang: Lang }) {
   const t = getDict(lang);
   return (

@@ -1,23 +1,9 @@
-// 사업과 기술을 보여 주는 두 구역: 사업 영역(카드 네 장) → 양조 기술(사진 세 장). (제품은 꽃술 구역에서 보여 줍니다)
-import { Heading, RedCard, Section } from "@/components/Section";
-import { twoDigits } from "@/lib/carousel";
+// 양조 기술(사진 세 장). 꽃술(제품) 바로 뒤에 두어 "이 술을 어떻게 만드나" 를 이어 보여 줍니다.
+// 사업 영역은 맨 아래 회사 구역(CompanySections)에 짧게 있습니다.
+import { Heading, Section } from "@/components/Section";
 import { CRAFT_IMAGES } from "@/lib/content";
 import { getDict } from "@/lib/dict";
 import type { Lang } from "@/lib/i18n";
-
-export function BusinessSection({ lang }: { lang: Lang }) {
-  const { business } = getDict(lang);
-  return (
-    <Section id="business" tone="paper">
-      <Heading eyebrow="Business" title={business.title} />
-      <div className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-        {business.items.map((b, i) => (
-          <RedCard key={b.title} label={twoDigits(i + 1)} title={b.title} body={b.body} />
-        ))}
-      </div>
-    </Section>
-  );
-}
 
 export function CraftSection({ lang }: { lang: Lang }) {
   const { craft } = getDict(lang);

@@ -1,5 +1,5 @@
 // 제주 술의 역사: 검은 바탕 위에 시대(왼쪽 큰 글씨)와 이야기(오른쪽)를 한 줄씩 내려 읽게 합니다.
-// 제품을 보기 전에 "이 술이 왜 제주에 있는가" 를 먼저 들려주려고 표지 바로 다음에 둡니다.
+// 시대 순으로 큰 흐름만 짚고, 바로 아래 '제주 술 이야기' 팸플릿이 장마다 자세히(출처와 함께) 풀어 줍니다.
 import { Heading, Section } from "@/components/Section";
 import { getDict } from "@/lib/dict";
 import type { Lang } from "@/lib/i18n";

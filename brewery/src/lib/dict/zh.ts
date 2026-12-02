@@ -16,6 +16,7 @@ export const zh: Dict = {
     heroTitle: ["重新酿造", "济州酒的起源"],
     heroSub: "在韩国蒸馏烧酒最早扎根的济州，开启济州传统酒复兴之路。",
     heroLink: "了解济州酒的历史",
+    heroCta: "查看体验项目",
     verticalTitle: true,
     notice: "本网站为学习作品，内容依据公司介绍资料（2026）制作。",
     drinkingWarning: "过量饮酒可能导致中风、记忆力损伤或痴呆。孕期饮酒会增加胎儿畸形的风险。在韩国，年满19周岁方可购买酒类。",
@@ -140,24 +141,22 @@ export const zh: Dict = {
     navLabel: "版块导航",
     langLabel: "选择语言",
     draft: "示例 · 待确认",
-    done: "已完成",
     plan: "计划中",
   },
   nav: [
     { id: "history", label: "历史" },
-    { id: "story", label: "酒坊故事" },
-    { id: "overview", label: "公司" },
-    { id: "flowers", label: "产品" },
     { id: "liquors", label: "酒类图鉴" },
+    { id: "story", label: "酒坊故事" },
+    { id: "flowers", label: "产品" },
     { id: "process", label: "酿造方法" },
     { id: "experience", label: "体验" },
-    { id: "milestones", label: "沿革" },
+    { id: "company", label: "公司" },
     { id: "partner", label: "联系" },
   ],
 
   history: {
-    title: "在稻田稀少的海岛上，用小米酿的酒",
-    lead: "火山岛济州的雨水会渗入地下，因此水田稀少。人们不用大米，而是用旱田里收获的小米和大麦蒸糕酿酒。济州酒的故事，就从这片贫瘠的土地开始。",
+    title: "从耽罗到今天，济州酒走过的路",
+    lead: "用旱田谷物酿的海岛之酒，遇上蒙古传来的蒸馏术成为古苏里酒，几近消失又重获新生。按时代顺序梳理济州酒的大致脉络。",
     items: [
       { era: "耽罗", title: "用旱田粮食酿造的海岛之酒", body: "在大米珍贵的岛上，糯小米和大麦是酿酒的根本。祭祀和宴席所用的酒，家家户户都亲手酿造。" },
       { era: "13世纪", title: "蒙古传来的蒸馏术——“阿拉克”", body: "据传在高丽末期，元朝在耽罗设立牧场驻留期间，把发酵酒加热、收集“露水”的蒸馏技术传入济州。据说意为蒸馏酒的“阿拉克（arak）”一词也随之传入。" },
@@ -200,9 +199,7 @@ export const zh: Dict = {
   },
 
   overview: {
-    eyebrow: "About",
     title: "公司概况",
-    imageAlt: "济州大海前摆放的山茶花、油菜花、荞麦花济州花酒礼盒",
     rows: [
       ["公司名称", "耽罗阿拉吉农业公司法人（株）"],
       ["品牌", "耽罗阿拉吉酿酒坊"],
@@ -227,11 +224,6 @@ export const zh: Dict = {
   mission: {
     title: "蒸馏烧酒之源，引领济州酒的复兴",
     lead: "继承济州本草积累的酒与经验，打造一座融合济州历史、文化与自然的地标酒坊。",
-    cards: [
-      { label: "EYES", title: "悦目之酒", body: "明亮的色彩和像济州一样的瓶身设计，让人一见倾心。" },
-      { label: "NOSE", title: "悦鼻之酒", body: "盛着济州的花、草药与酒曲酿出的香气。" },
-      { label: "PALATE", title: "悦口之酒", body: "用好水和好原料，酿出柔顺的口感。" },
-    ],
   },
 
   flowers: {
@@ -245,7 +237,7 @@ export const zh: Dict = {
     ],
   },
   business: {
-    title: "四大业务领域",
+    title: "业务领域",
     items: [
       { title: "传统酒品牌", body: "从花酒、佐餐发酵酒到大麦蒸馏酒和迷你瓶，酿造装满济州风味的酒。" },
       { title: "体验与教育", body: "运营参观酒坊、一日酿酒课程、橡木桶寄存和酿酒学院。" },

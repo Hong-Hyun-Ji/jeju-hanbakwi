@@ -16,6 +16,7 @@ export const en: Dict = {
     heroTitle: ["Brewing Jeju's", "first spirits again"],
     heroSub: "From Jeju, where Korean distilled soju first took root, we open the road to the revival of Jeju's traditional spirits.",
     heroLink: "Read the history of Jeju spirits",
+    heroCta: "See experience programs",
     verticalTitle: false,
     notice: "A learning project, based on the company's 2026 brochure.",
     drinkingWarning:
@@ -141,24 +142,22 @@ export const en: Dict = {
     navLabel: "Sections",
     langLabel: "Language",
     draft: "Draft · to be confirmed",
-    done: "Done",
     plan: "Planned",
   },
   nav: [
     { id: "history", label: "History" },
-    { id: "story", label: "Story" },
-    { id: "overview", label: "Company" },
-    { id: "flowers", label: "Products" },
     { id: "liquors", label: "Collection" },
+    { id: "story", label: "Story" },
+    { id: "flowers", label: "Products" },
     { id: "process", label: "Process" },
     { id: "experience", label: "Visit" },
-    { id: "milestones", label: "Timeline" },
+    { id: "company", label: "Company" },
     { id: "partner", label: "Contact" },
   ],
 
   history: {
-    title: "On an island short of rice paddies, spirits brewed from millet",
-    lead: "On volcanic Jeju, water sinks into the porous ground, so rice paddies were rare. Instead of rice, islanders steamed cakes and brewed spirits from millet and barley grown in dry fields. The story of Jeju's spirits begins with this hardship.",
+    title: "From Tamna to today: the road of Jeju spirits",
+    lead: "From island wines brewed with field grains, to Mongol distillation that gave rise to Gosori-sul, to near extinction and revival. Here is the big picture of Jeju spirits, era by era.",
     items: [
       { era: "Tamna", title: "An island spirit brewed from field grains", body: "Where rice was precious, glutinous millet and barley were the base of every brew. Each household made its own spirits for ancestral rites and feasts." },
       { era: "13th c.", title: "Distillation from the Mongols: 'arak'", body: "In the late Goryeo period, when the Yuan Mongols kept ranches on Tamna, the art of boiling a fermented brew and collecting its 'dew' is said to have arrived. The word 'arak' for distilled spirit is also said to have come with it." },
@@ -201,9 +200,7 @@ export const en: Dict = {
   },
 
   overview: {
-    eyebrow: "About",
     title: "Company Overview",
-    imageAlt: "Three boxes of Camellia, Canola and Buckwheat Flower Jeju in front of the Jeju sea",
     rows: [
       ["Company", "Tamna Aragil Agricultural Corporation"],
       ["Brand", "Tamna Aragil Brewery"],
@@ -228,11 +225,6 @@ export const en: Dict = {
   mission: {
     title: "Leading the revival of Jeju spirits, the origin of distilled soju",
     lead: "Building on Jeju Boncho's spirits and experience, we are creating a landmark brewery where Jeju's history, culture and nature meet.",
-    cards: [
-      { label: "EYES", title: "A joy to the eyes", body: "Bright colours and bottles inspired by Jeju win you over at first sight." },
-      { label: "NOSE", title: "A joy to the nose", body: "Aromas from Jeju's flowers, herbs and nuruk." },
-      { label: "PALATE", title: "A joy to the palate", body: "Good water and good ingredients for a smooth finish." },
-    ],
   },
 
   flowers: {
@@ -246,7 +238,7 @@ export const en: Dict = {
     ],
   },
   business: {
-    title: "Four areas of business",
+    title: "Areas of business",
     items: [
       { title: "Traditional spirits brand", body: "From flower and food-pairing wines to barley spirits and miniatures, we make spirits that capture Jeju." },
       { title: "Experiences & education", body: "Visitor brewery, one-day brewing classes, oak-cask storage and a brewing academy." },
