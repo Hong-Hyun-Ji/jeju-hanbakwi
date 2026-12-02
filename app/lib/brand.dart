@@ -1,11 +1,13 @@
-/// 서비스 이름과 화면 문구. 수강생이 자기 서비스로 바꿀 때 여기만 고치면 됩니다.
+/// 언어와 상관없이 같은 값: 낙관 글자, 영문 이름, 연락처. (웹 brewery/src/lib/brand.ts 와 같음)
+/// 화면에 보이는 문구는 언어마다 달라서 assets/dict/(ko · en · zh).json 에 있습니다.
+/// 내용은 "탐라아라길 양조장 회사소개서(2026)" 를 따랐습니다.
 class Brand {
-  static const String name = '제주 한 바퀴';
-  static const String greeting = '어디로 한 바퀴 돌까요?';
-  static const String searchHint = '가고 싶은 곳, 하고 싶은 것을 검색해 보세요';
-  static const String aiCardTitle = 'AI에게 일정 맡기기';
-  static const String aiCardBody = '누구와, 며칠, 어떤 여행인지만 알려 주세요.\n하루하루 코스를 짜 드려요.';
-  static const String loginNeedTitle = '로그인이 필요해요';
-  static const String loginNeedBody = '찜하기와 일정 저장은 로그인 후에 쓸 수 있어요.\n"내 여행" 탭에서 구글로 로그인해 주세요.';
-  static const String loginNotReady = '로그인 설정이 아직 없어요';
+  /// 앱 이름(작업 표시줄 · 최근 앱 목록). 화면 안의 이름은 글 사전의 brand.full 을 씁니다.
+  static const appName = '탐라아라길 양조장';
+
+  /// 붉은 낙관에 새기는 글자 (한글 그대로 둡니다)
+  static const seal = '탐라';
+  static const latin = 'TAMNA ARAGIL BREWERY';
+  static const phone = '1588-9910';
+  static const email = 'j92cap@naver.com';
 }

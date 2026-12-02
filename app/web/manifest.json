@@ -1,11 +1,11 @@
 {
-    "name": "jeju_hanbakwi",
-    "short_name": "jeju_hanbakwi",
+    "name": "탐라아라길 양조장",
+    "short_name": "탐라아라길 양조장",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "description": "탐라아라길 양조장 — 제주 술의 시작을 다시 빚습니다",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

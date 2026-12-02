@@ -1,0 +1,55 @@
+import 'package:flutter/foundation.dart';
+
+import '../api/api_client.dart';
+import '../models/liquor.dart';
+import 'safe_notifier.dart';
+
+/// 화면이 그릴 세 가지 상태: 불러오는 중 · 다 받음 · 오류. (결과 없음은 "다 받음" 인데 목록이 빈 것)
+enum LoadStatus { loading, ok, error }
+
+/// 전통주 도감의 상태. (웹 brewery/src/hooks/useLiquors.ts 를 옮김)
+/// 고른 종류의 술을 서버에서 받아 오고, 종류를 바꾸면 다시 받습니다.
+class LiquorsController extends ChangeNotifier with SafeNotifier {
+  LiquorsController({required this.api});
+
+  final ApiClient api;
+
+  String type = allTypes;
+  LoadStatus status = LoadStatus.loading;
+  List<Liquor> items = const [];
+  int total = 0;
+  String? message;
+
+  // 종류를 빨리 바꾸면 늦게 온 옛 답이 화면을 덮을 수 있습니다. 몇 번째 요청인지 세어 마지막 답만 씁니다.
+  int _request = 0;
+
+  Future<void> load() async {
+    final mine = ++_request;
+    status = LoadStatus.loading;
+    message = null;
+    notifyListeners();
+    try {
+      final list = await api.getLiquors(type);
+      if (isDisposed || mine != _request) return;
+      items = list.items;
+      total = list.total;
+      status = LoadStatus.ok;
+    } on ApiException catch (e) {
+      if (isDisposed || mine != _request) return;
+      // 서버가 꺼져 있어도 화면은 죽지 않고 안내를 보여 줍니다.
+      message = e.message;
+      status = LoadStatus.error;
+    }
+    notifyListeners();
+  }
+
+  /// 종류 탭을 눌렀을 때. 같은 종류면 다시 받지 않습니다.
+  Future<void> select(String next) async {
+    if (next == type && status != LoadStatus.error) return;
+    type = next;
+    await load();
+  }
+
+  /// "다시 시도"
+  Future<void> retry() => load();
+}

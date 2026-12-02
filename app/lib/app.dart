@@ -1,36 +1,34 @@
 import 'package:flutter/material.dart';
 
+import 'age_gate.dart';
 import 'api/api_client.dart';
 import 'app_scope.dart';
-import 'auth/ai_key_store.dart';
-import 'auth/auth_service.dart';
-import 'auth/favorites_store.dart';
 import 'brand.dart';
-import 'screens/home_shell.dart';
+import 'dict.dart';
+import 'i18n.dart';
+import 'screens/age_gate_screen.dart';
+import 'screens/home_screen.dart';
 import 'theme.dart';
 
-/// 앱의 뿌리. api 와 auth 를 밖에서 받으므로 테스트에서 가짜를 넣을 수 있습니다.
-class JejuApp extends StatefulWidget {
-  const JejuApp({super.key, required this.api, required this.auth, this.aiKey});
-  final ApiClient api;
-  final AuthService auth;
+/// 앱의 뿌리. api · 글 사전 · 나이 확인 저장소를 밖에서 받으므로 테스트에서 가짜를 넣을 수 있습니다.
+class BreweryApp extends StatefulWidget {
+  const BreweryApp({super.key, required this.api, required this.dicts, required this.ageStore, this.initialLang = Lang.ko});
 
-  /// 내 AI 키 보관소. 주지 않으면 메모리에만 두는 것을 씁니다(테스트).
-  final AiKeyStore? aiKey;
+  final ApiClient api;
+  final Map<Lang, Dict> dicts;
+  final AgeStore ageStore;
+  final Lang initialLang;
 
   @override
-  State<JejuApp> createState() => _JejuAppState();
+  State<BreweryApp> createState() => _BreweryAppState();
 }
 
-class _JejuAppState extends State<JejuApp> {
-  late final ShellController _shell = ShellController();
-  late final FavoritesStore _favorites = FavoritesStore(api: widget.api, auth: widget.auth);
-  late final AiKeyStore _aiKey = widget.aiKey ?? AiKeyStore(MemoryKeyVault());
+class _BreweryAppState extends State<BreweryApp> {
+  late final ValueNotifier<Lang> _lang = ValueNotifier(widget.initialLang);
 
   @override
   void dispose() {
-    _favorites.dispose();
-    _shell.dispose();
+    _lang.dispose();
     super.dispose();
   }
 
@@ -38,15 +36,14 @@ class _JejuAppState extends State<JejuApp> {
   Widget build(BuildContext context) {
     return AppScope(
       api: widget.api,
-      auth: widget.auth,
-      favorites: _favorites,
-      shell: _shell,
-      aiKey: _aiKey,
+      dicts: widget.dicts,
+      lang: _lang,
       child: MaterialApp(
-        title: Brand.name,
+        title: Brand.appName,
         debugShowCheckedModeBanner: false,
         theme: buildTheme(),
-        home: const HomeShell(),
+        // 처음에는 나이 확인 창. "예" 를 누르면 그 자리에 양조장 소개 화면이 나옵니다.
+        home: AgeGateScreen(store: widget.ageStore, child: const HomeScreen()),
       ),
     );
   }

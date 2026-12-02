@@ -2,7 +2,7 @@
     <!-- 서버(API)와 통신하려면 인터넷 권한이 필요합니다. -->
     <uses-permission android:name="android.permission.INTERNET"/>
     <application
-        android:label="jeju_hanbakwi"
+        android:label="탐라아라길 양조장"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
@@ -26,14 +26,6 @@
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
-            <!-- 구글 로그인이 끝나면 브라우저가 이 주소로 앱을 다시 엽니다. (딥링크)
-                 auth/auth_service.dart 의 redirectTo 와 같은 스킴이어야 합니다. -->
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW"/>
-                <category android:name="android.intent.category.DEFAULT"/>
-                <category android:name="android.intent.category.BROWSABLE"/>
-                <data android:scheme="com.goldmagnet.jejuhanbakwi" android:host="login-callback"/>
-            </intent-filter>
         </activity>
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
@@ -50,6 +42,19 @@
         <intent>
             <action android:name="android.intent.action.PROCESS_TEXT"/>
             <data android:mimeType="text/plain"/>
+        </intent>
+        <!-- 출처 링크 · 전화 · 메일을 바깥 앱으로 열기(url_launcher). 안드로이드 11 부터 미리 적어야 합니다. -->
+        <intent>
+            <action android:name="android.intent.action.VIEW"/>
+            <data android:scheme="https"/>
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.DIAL"/>
+            <data android:scheme="tel"/>
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.SENDTO"/>
+            <data android:scheme="mailto"/>
         </intent>
     </queries>
 </manifest>

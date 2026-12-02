@@ -1,6 +1,7 @@
-# 제주 한 바퀴 — 앱 (Flutter)
+# 탐라아라길 양조장 — 앱 (Flutter)
 
-날씨와 취향에 맞는 제주 관광지를 찾고, AI가 일자별 여행 일정을 짜 주는 Flutter 앱입니다.
+웹 소개 페이지 `brewery/`(Next.js) 의 내용을 휴대폰 앱으로 옮긴 것입니다.
+나이 확인 → 한 화면 소개(역사 · 양조장 · 회사 · 제품 · 제주 술 이야기 · 전통주 도감 · 빚는 법 · 체험 · 연혁 · 협력) → 술 빚기 체험(7단계)까지, 한국어 · 영어 · 중국어로 볼 수 있습니다.
 
 ## 실행 방법
 
@@ -8,51 +9,65 @@
 flutter pub get
 cp env.example.json env.json        # Windows PowerShell 은 copy 를 쓰세요
 flutter run --dart-define-from-file=env.json                 # 안드로이드 에뮬레이터
-flutter run -d chrome --dart-define-from-file=env.json       # 크롬
+flutter run -d chrome --dart-define=API_URL=http://localhost:8000   # 크롬
 ```
+
+도감(전통주 목록)만 서버에서 받아 옵니다. 서버가 꺼져 있어도 나머지 화면은 그대로 보이고, 도감 자리에 "다시 시도" 가 나옵니다.
 
 ## 설정 값 (`env.json`)
 
-- `API_URL`: 서버(FastAPI) 주소. 안드로이드 에뮬레이터에서는 `http://10.0.2.2:8000`, 크롬에서는 `http://localhost:8000` 을 씁니다.
-- `SUPABASE_URL`: Supabase 프로젝트 주소. 로그인에만 씁니다. 비워 두면 로그인 버튼 대신 안내가 나옵니다.
-- `SUPABASE_ANON_KEY`: Supabase 공개(anon) 키. 로그인에만 씁니다.
+- `API_URL`: 서버(FastAPI) 주소.
+  - 안드로이드 에뮬레이터: `http://10.0.2.2:8000` (에뮬레이터 안에서 내 컴퓨터를 가리키는 주소)
+  - 크롬: `http://localhost:8000`
+  - 진짜 휴대폰: 배포한 서버 `https://tamra-aragil-api.vercel.app` (휴대폰은 내 컴퓨터의 localhost 에 닿지 않습니다)
+
+비밀 키는 앱에 넣지 않습니다. 앱은 공개된 `/liquors` 주소만 부릅니다.
 
 ## 검사 명령
 
 ```bash
 flutter analyze   # 정적 분석
-flutter test      # 단위·위젯 테스트
+flutter test      # 단위 · 위젯 테스트
 ```
 
 ## 폴더 안내 (`lib/`)
 
-화면은 "그리기"만, 상태와 데이터 불러오기는 "컨트롤러"가 맡습니다. 컨트롤러는 위젯 없이 `test/controllers/` 에서 단위 테스트합니다.
+화면은 "그리기"만, 상태와 데이터 불러오기는 "컨트롤러"가 맡습니다. 계산은 화면 없는 순수 함수로 빼서 테스트합니다.
 
-| 폴더·파일 | 하는 일 |
+| 폴더 · 파일 | 하는 일 |
 |---|---|
-| `main.dart`, `app.dart` | 앱 시작점과 기본 틀(테마, 첫 화면). `app_scope.dart` 는 화면 어디서든 api·로그인·찜·탭 이동을 꺼내 쓰는 통로 |
-| `screens/` | 화면. 홈·탐색·AI 플래너·내 여행·관광지 상세. `home_shell.dart` 가 하단 탭(넓은 화면은 왼쪽 메뉴)을 맡음 |
-| `screens/my_trips/` | 내 여행 화면 안의 두 탭(찜한 곳, 저장한 일정) |
-| `controllers/` | 화면 상태를 가진 `ChangeNotifier`: `explore_controller`(검색 조건·목록·더 보기), `home_controller`(날씨·추천), `planner_controller`(입력·결과·저장), `trips_controller`(저장한 일정) |
-| `widgets/` | 여러 화면이 쓰는 작은 위젯: 관광지 카드, 지도, 일정 보기, 필터 메뉴, 날씨 배너, 상태 화면 등 |
-| `models/` | 서버 응답을 담는 데이터 모양(관광지, 일정, 여행, 날씨) |
+| `main.dart`, `app.dart`, `app_scope.dart` | 앱 시작점, 테마, 첫 화면(나이 확인 → 홈). `app_scope` 는 화면 어디서든 api · 글 사전 · 언어를 꺼내 쓰는 통로 |
+| `screens/home_screen.dart` | 위 메뉴 + 한 줄로 이어지는 소개 구역들. 메뉴를 누르면 그 구역으로 스크롤 |
+| `screens/sections/` | 소개 구역들(웹의 `components/` 하나하나에 해당) |
+| `screens/brew_screen.dart` | 술 빚기 체험 7단계 (웹 `/brew`) |
+| `screens/age_gate_screen.dart` | "19세 이상입니까?" 확인 창 |
+| `controllers/` | `liquors_controller`(도감 불러오기 · 종류 탭), `brew_controller`(체험 단계 · 선택), `age_gate_controller`(나이 확인) |
+| `widgets/` | 여러 구역이 쓰는 작은 위젯: 제목 · 낙관 · 세로쓰기(`section.dart`), 언어 버튼, 꾹 누르기 버튼, 술독 · 고소리 그림(`brew_art.dart`), 병 그림 |
+| `models/liquor.dart` | 서버 `/liquors` 응답 모양 |
 | `api/api_client.dart` | 서버와 통하는 **유일한 문**. 화면과 컨트롤러는 http 를 직접 부르지 않음 |
-| `auth/` | 구글 로그인(`auth_service.dart`)과 찜 목록(`favorites_store.dart`) |
-| `config.dart`, `brand.dart`, `theme.dart`, `format.dart` | 설정 값 읽기 / 서비스 이름·문구 / 색·모서리 / 날짜 표기 |
+| `brew_sim.dart` | 체험의 도수 · 종류 계산 (웹 `brewSim.ts` 와 같은 식) |
+| `dict.dart`, `i18n.dart` | 세 언어 글 사전 읽기, 가격 표기, 한국어 줄바꿈(단어 중간에서 끊지 않기) |
+| `config.dart`, `brand.dart`, `theme.dart`, `content.dart` | 서버 주소 / 이름 · 연락처 / 색 · 글꼴 · 모서리 / 사진 파일 이름 |
 
-화면 하나의 흐름: `screens/*` 가 컨트롤러를 만들고 → 컨트롤러가 `api_client` 로 서버를 부르고 → `ListenableBuilder` 가 컨트롤러가 바뀔 때마다 화면을 다시 그립니다.
+## 웹과 맞추기
+
+화면 글(세 언어)은 웹의 `brewery/src/lib/dict/{ko,en,zh}.ts` 를 그대로 가져와 `assets/dict/*.json` 으로 둡니다. 웹 글을 고쳤으면 저장소 루트에서:
+
+```bash
+node app/tool/export_dict.mjs     # Node 22.18 이상 (타입스크립트 파일을 바로 읽음)
+```
+
+그다음 `flutter test` 로 세 언어의 모양이 같은지 확인합니다. 병 그림(`assets/bottles/`)과 사진(`assets/products/`)도 웹 `brewery/public/` 의 파일을 복사한 것입니다.
 
 ## 이걸 바꾸려면 어디를 고치나
 
 | 바꾸고 싶은 것 | 고칠 곳 |
 |---|---|
-| 서비스 이름, 화면 문구(인사말, 검색창 안내, AI 카드 등) | `lib/brand.dart` |
-| 브랜드 색, 모서리 둥글기 | `lib/theme.dart` (`AppColors`, `AppRadius`) — 값은 이 한 곳에서만 정의 |
-| 하단 탭(이름·아이콘·순서) | `lib/screens/home_shell.dart` 의 `_tabs` 와 `IndexedStack` 의 화면 순서 |
-| 화면에 직접 쓰인 글(버튼, 안내 문구) | 해당 `lib/screens/*.dart` 또는 `lib/widgets/*.dart` |
-| 서버 주소, 로그인 설정 | `env.json` (`API_URL` 등). 읽는 곳은 `lib/config.dart` |
-| 새 화면 추가 | ① `lib/screens/` 에 화면 파일 ② 상태·불러오기가 있으면 `lib/controllers/` 에 컨트롤러(+ `test/controllers/` 테스트) ③ 탭이면 `home_shell.dart` 에 등록, 아니면 `Navigator.push` (상세 화면은 `SpotDetailScreen.open`) |
-| 새 API 메서드 추가 | ① `docs/api.md` 에 주소·응답 적기 ② `lib/models/` 에 응답 모양 ③ `lib/api/api_client.dart` 에 메서드 ④ 컨트롤러에서 호출 ⑤ `test/api_client_test.dart` 에 시험 |
-| 관광지 상세 화면으로 이동 | 어디서든 `SpotDetailScreen.open(context, spotId: ..., initial: ...)` |
+| 화면 글 | 웹 `brewery/src/lib/dict/*.ts` 를 고치고 위 "웹과 맞추기" |
+| 이름 · 전화 · 메일 | `lib/brand.dart` |
+| 색 · 글꼴 크기 · 모서리 | `lib/theme.dart` — 값은 이 한 곳에서만 정의 |
+| 위 메뉴(순서 · 이름) | 글 사전의 `nav` 와 `home_screen.dart` 의 구역 순서 |
+| 체험의 도수 계산 | `lib/brew_sim.dart` (+ `test/brew_sim_test.dart`) |
+| 새 API 메서드 | ① `docs/api.md` ② `lib/models/` ③ `lib/api/api_client.dart` ④ 컨트롤러 ⑤ `test/api_client_test.dart` |
 
 전체 설명은 저장소 루트 README 참고.
