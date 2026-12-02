@@ -10,9 +10,10 @@ import { Heading, Section } from "@/components/Section";
 import { SoolStory } from "@/components/SoolStory";
 import { useHorizontalScroll } from "@/hooks/useHorizontalScroll";
 import { useLiquors } from "@/hooks/useLiquors";
+import { useMyBrews } from "@/hooks/useMyBrews";
 import type { Liquor, LiquorFilter } from "@/lib/api";
 import { getDict, type Dict } from "@/lib/dict";
-import { formatPrice, type Lang } from "@/lib/i18n";
+import { formatPrice, myPath, type Lang } from "@/lib/i18n";
 import { DOT } from "@/lib/dict/glue";
 import { LIQUOR_TYPES, sourceHost } from "@/lib/liquor";
 
@@ -23,6 +24,7 @@ export function LiquorCatalog({ lang }: { lang: Lang }) {
   const copy = t.liquor;
   const [type, setType] = useState<LiquorFilter>("전체");
   const { state, retry } = useLiquors(type);
+  const { brews } = useMyBrews();
   // 카드가 많아 세로로 길어지지 않도록 한 줄로 두고 옆으로 넘겨 봅니다. 종류가 바뀌면 맨 앞으로.
   const { attach, atStart, atEnd, progress, scrollPage } = useHorizontalScroll<HTMLDivElement>(state.status === "ok" ? `${type}:${state.items.length}` : "");
 
@@ -43,6 +45,10 @@ export function LiquorCatalog({ lang }: { lang: Lang }) {
         <span className="inline-block border border-red px-3 py-1 text-xs font-bold text-red">{copy.badge}</span>
         <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-muted">{copy.lead}</p>
         {copy.dataNote && <p className="mx-auto mt-2 max-w-2xl text-xs text-muted">{copy.dataNote}</p>}
+        {/* 술 빚기 체험에서 담은 '나의 도감' 바로가기. 담은 술이 있으면 개수도 보여 줍니다. */}
+        <a href={myPath(lang)} className="mt-5 inline-block border-b border-ink pb-0.5 font-serif text-sm hover:border-red hover:text-red">
+          {brews && brews.length > 0 ? t.my.viewCount(brews.length) : t.my.view} →
+        </a>
       </div>
 
       {/* 종류 탭: 가는 명조 글씨, 고른 것만 먹색 + 붉은 점. 휴대폰 폭에서는 가로로 밀어 봅니다. */}

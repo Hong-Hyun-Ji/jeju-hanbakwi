@@ -10,7 +10,15 @@ import {
   isSour,
   similarLiquors,
   takjuAbv,
+  bottleColor,
+  pathColor,
 } from "./brewSim";
+
+it("bottleColor: 오크통 숙성이면 호박색, 아니면 술 종류 색", () => {
+  expect(bottleColor("distill", "oak")).not.toBe(pathColor("distill"));
+  expect(bottleColor("distill", "onggi")).toBe(pathColor("distill"));
+  expect(bottleColor("takju", null)).toBe(pathColor("takju"));
+});
 
 describe("발효", () => {
   it("담근 날은 0도, 날이 갈수록 오릅니다", () => {

@@ -85,3 +85,17 @@ export function similarLiquors(grain: Grain, path: BrewPath): string[] {
   if (grain === "rice") return ["성산포소주", "제주낭만"];
   return ["성산포소주", "고소리술"];
 }
+
+// 완성한 술의 병 속 색 (그림용). 체험 결과와 나의 도감이 같은 색을 씁니다.
+const PATH_COLOR: Record<BrewPath, string> = { takju: "#efe8da", yakju: "#e3c66d", distill: "#dfeef3" };
+const AGED_COLOR: Record<Vessel, string | null> = { onggi: null, oak: "#d6a04f", none: null };
+
+/** 오크통에 숙성하면 호박색, 아니면 술 종류의 색 */
+export function bottleColor(path: BrewPath, vessel: Vessel | null): string {
+  return (vessel && AGED_COLOR[vessel]) || PATH_COLOR[path];
+}
+
+/** 체험 중 그림에서 쓰는 술 종류 색 */
+export function pathColor(path: BrewPath): string {
+  return PATH_COLOR[path];
+}

@@ -33,6 +33,11 @@ export function brewPath(lang: Lang): string {
   return lang === "ko" ? "/brew" : `/${lang}/brew`;
 }
 
+// 나의 도감 페이지: "/my", "/en/my", "/zh/my"
+export function myPath(lang: Lang): string {
+  return lang === "ko" ? "/my" : `/${lang}/my`;
+}
+
 // 18000 → "18,000원" / "₩18,000" / "18,000韩元"
 export function formatPrice(won: number, lang: Lang = "ko"): string {
   const n = won.toLocaleString("ko-KR");

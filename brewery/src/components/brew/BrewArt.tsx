@@ -2,6 +2,8 @@
 // 사진 없이 SVG 로 직접 그리고, 상태(차오름 · 거품 · 김 · 방울)에 따라 모습이 바뀝니다.
 // 움직임은 globals.css 의 brew-* 애니메이션을 씁니다.
 
+import { useId } from "react";
+
 const INK = "#23201c";
 
 type JarProps = {
@@ -151,7 +153,26 @@ export function Gosori({ heat, fraction }: { heat: boolean; fraction: number }) 
 }
 
 /** 완성 병: 종류에 따라 병 모양 · 색, 라벨에 이름과 도수 */
-export function ResultBottle({ name, abv, kind, color }: { name: string; abv: number; kind: "탁주" | "약주" | "증류주"; color: string }) {
+/**
+ * 완성한 술 병. 나의 도감에는 병이 여러 개라 그림 안의 자르기(clipPath) 이름이 겹치지 않게 useId 로 만듭니다.
+ * still: 붓는 움직임 없이 가득 찬 병 (도감 카드용)
+ */
+export function ResultBottle({
+  name,
+  abv,
+  kind,
+  color,
+  className = "mx-auto h-[300px] w-auto md:h-[380px]",
+  still = false,
+}: {
+  name: string;
+  abv: number;
+  kind: "탁주" | "약주" | "증류주";
+  color: string;
+  className?: string;
+  still?: boolean;
+}) {
+  const clipId = `result-b-${useId().replace(/:/g, "")}`;
   const body =
     kind === "탁주"
       ? "M146 432 Q146 444 158 444 L242 444 Q254 444 254 432 L254 250 Q254 214 226 206 L222 150 L178 150 L174 206 Q146 214 146 250 Z"
@@ -160,16 +181,16 @@ export function ResultBottle({ name, abv, kind, color }: { name: string; abv: nu
         : "M150 432 Q150 444 162 444 L238 444 Q250 444 250 432 L250 230 L226 206 L222 128 L178 128 L174 206 L150 230 Z";
   const label = name.length > 7 ? `${name.slice(0, 7)}…` : name;
   return (
-    <svg viewBox="0 0 400 480" className="mx-auto h-[300px] w-auto md:h-[380px]" role="img" aria-label={`${name} ${abv}%`}>
+    <svg viewBox="0 0 400 480" className={className} role="img" aria-label={`${name} ${abv}%`}>
       <defs>
-        <clipPath id="result-b">
+        <clipPath id={clipId}>
           <path d={body} />
         </clipPath>
       </defs>
       <ellipse cx="200" cy="448" rx="80" ry="9" fill={INK} opacity="0.15" />
       <path d={body} fill="#fff" fillOpacity="0.7" stroke={INK} strokeOpacity="0.4" strokeWidth="2" />
-      <g clipPath="url(#result-b)">
-        <rect x="130" y="250" width="140" height="200" fill={color} className="brew-pour" />
+      <g clipPath={`url(#${clipId})`}>
+        <rect x="130" y="250" width="140" height="200" fill={color} className={still ? undefined : "brew-pour"} />
       </g>
       <rect x="176" y="100" width="48" height="26" rx="4" fill="#1e2321" />
       <rect x="150" y="300" width="100" height="78" rx="6" fill="#fbf8f3" stroke="#a3313a" strokeWidth="1.5" />

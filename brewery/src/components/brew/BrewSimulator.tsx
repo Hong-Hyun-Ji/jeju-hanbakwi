@@ -4,6 +4,7 @@
 // 단계마다 방문자가 직접 누르고(꾹 누르기 · 여러 번 누르기 · 슬라이더) 그 결과가 다음 단계에 이어집니다.
 // 계산은 lib/brewSim.ts, 그림은 BrewArt.tsx, 글은 lib/dict 의 brew 에 있습니다.
 import { useCallback, useState } from "react";
+import { useMyBrews } from "@/hooks/useMyBrews";
 import { Gosori, Jar, ResultBottle } from "@/components/brew/BrewArt";
 import { useHold } from "@/hooks/useHold";
 import {
@@ -13,8 +14,10 @@ import {
   fermentAbv,
   fermentState,
   finalAbv,
+  bottleColor,
   finalType,
   isSour,
+  pathColor,
   similarLiquors,
   type BrewPath,
   type Grain,
@@ -23,7 +26,8 @@ import {
 } from "@/lib/brewSim";
 import { getDict } from "@/lib/dict";
 import { DOT } from "@/lib/dict/glue";
-import { langPath, type Lang } from "@/lib/i18n";
+import { langPath, myPath, type Lang } from "@/lib/i18n";
+import { makeBrew, NAME_MAX } from "@/lib/myBrews";
 
 const GRAINS: Grain[] = ["millet", "rice", "barley"];
 const TEMPS: Temp[] = ["cool", "mild", "hot"];
@@ -32,14 +36,16 @@ const VESSELS: Vessel[] = ["onggi", "oak", "none"];
 
 // 곡식 · 술 색 (그림용)
 const GRAIN_COLOR: Record<Grain, string> = { rice: "#f3efe4", millet: "#e9cf7a", barley: "#c9a46b" };
-const PATH_COLOR: Record<BrewPath, string> = { takju: "#efe8da", yakju: "#e3c66d", distill: "#dfeef3" };
-const AGED_COLOR: Record<Vessel, string | null> = { onggi: null, oak: "#d6a04f", none: null };
 
 const NURUK_TIMES = 3;
 const STIR_TIMES = 5;
 
 export function BrewSimulator({ lang }: { lang: Lang }) {
   const t = getDict(lang).brew;
+  const my = getDict(lang).my;
+  const { brews, save } = useMyBrews();
+  // 담은 결과: 아직 안 담음(null) · 담음 · 저장 실패
+  const [saved, setSaved] = useState<"ok" | "error" | null>(null);
   const [step, setStep] = useState(0); // 0 시작 화면, 1~7 단계
   const [grain, setGrain] = useState<Grain | null>(null);
   const [sprinkles, setSprinkles] = useState(0);
@@ -75,6 +81,7 @@ export function BrewSimulator({ lang }: { lang: Lang }) {
     setDistilled(false);
     setVessel(null);
     setName("");
+    setSaved(null);
     steam.reset();
     settle.reset();
     distill.reset();
@@ -91,7 +98,7 @@ export function BrewSimulator({ lang }: { lang: Lang }) {
     if (step === 5 && path === "distill") return <Gosori heat={distill.holding} fraction={fraction} />;
     if (step >= 7 && path) {
       const kind = finalType(path);
-      const color = (vessel && AGED_COLOR[vessel]) || PATH_COLOR[path];
+      const color = bottleColor(path, vessel);
       return <ResultBottle name={name || t.result.defaultName} abv={finalAbv(path, baseAbv, fraction, sour)} kind={kind} color={color} />;
     }
     const filled = step >= 1 && grain !== null;
@@ -102,9 +109,9 @@ export function BrewSimulator({ lang }: { lang: Lang }) {
       bubbles = state === "start" ? 3 : state === "bubbling" ? 16 : state === "calm" ? 5 : 10;
       color = sour ? "#b9b46a" : state === "calm" ? "#e6cf86" : "#ead9a6";
     }
-    if (step === 5 && path === "takju") color = stirs > 0 ? PATH_COLOR.takju : color;
+    if (step === 5 && path === "takju") color = stirs > 0 ? pathColor("takju") : color;
     if (step === 5 && path === "yakju") color = settle.progress > 0.2 ? "#f0dc95" : color;
-    if (step >= 6 && path) color = PATH_COLOR[path];
+    if (step >= 6 && path) color = pathColor(path);
     return (
       <Jar
         fill={filled ? (step === 1 ? 0.45 : 0.7) : 0}
@@ -200,7 +207,7 @@ export function BrewSimulator({ lang }: { lang: Lang }) {
             <Panel title={t.path.title} hint={t.path.hint}>
               <div className="grid gap-3">
                 {PATHS.map((p) => (
-                  <Choice key={p} on={false} onClick={() => setPath(p)} title={t.path.items[p].name} desc={t.path.items[p].desc} swatch={PATH_COLOR[p]} />
+                  <Choice key={p} on={false} onClick={() => setPath(p)} title={t.path.items[p].name} desc={t.path.items[p].desc} swatch={pathColor(p)} />
                 ))}
               </div>
             </Panel>
@@ -281,7 +288,7 @@ export function BrewSimulator({ lang }: { lang: Lang }) {
             <input
               id="brew-name"
               value={name}
-              maxLength={12}
+              maxLength={NAME_MAX}
               placeholder={t.result.defaultName}
               onChange={(e) => setName(e.target.value)}
               className="mt-2 w-full border border-line bg-paper px-4 py-3 font-serif text-lg focus:border-ink focus:outline-none"
@@ -316,7 +323,32 @@ export function BrewSimulator({ lang }: { lang: Lang }) {
                 </li>
               ))}
             </ul>
-            <div className="mt-6 grid gap-2 sm:grid-cols-2">
+            {/* 나의 도감에 담기: 한 번 담으면 버튼이 "담았어요 · 보기" 로 바뀝니다(같은 술을 두 번 담지 않게). */}
+            <div className="mt-6" aria-live="polite">
+              {saved === "ok" ? (
+                <a href={myPath(lang)} className="block bg-red px-5 py-3 text-center font-serif text-white hover:bg-dark">
+                  ✓ {my.saved}{DOT}{my.view} →
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => {
+                    const brew = makeBrew(
+                      { name, grain, temp, days, path, vessel, abv, ml: path === "distill" ? distillMl(fraction) : null, sour },
+                      t.result.defaultName,
+                      Date.now(),
+                      crypto.randomUUID(),
+                    );
+                    setSaved(save(brew) ? "ok" : "error");
+                  }}
+                  className="w-full bg-red px-5 py-3 font-serif text-white hover:bg-dark"
+                >
+                  + {my.save}
+                </button>
+              )}
+              {saved === "error" && <p className="mt-2 text-sm text-red">{my.saveError}</p>}
+            </div>
+            <div className="mt-2 grid gap-2 sm:grid-cols-2">
               <a href={langPath(lang, "liquors")} className="bg-dark px-5 py-3 text-center font-serif text-sm text-white hover:bg-red">
                 {t.result.toCatalog} →
               </a>
@@ -349,6 +381,14 @@ export function BrewSimulator({ lang }: { lang: Lang }) {
         <button type="button" onClick={() => setStep(1)} className="mt-10 bg-red px-10 py-4 font-serif text-lg text-white transition-colors hover:bg-dark">
           {t.start} →
         </button>
+        {/* 전에 담아 둔 술이 있으면 나의 도감으로 가는 길도 보여 줍니다. */}
+        {brews && brews.length > 0 && (
+          <p className="mt-5">
+            <a href={myPath(lang)} className="border-b border-ink pb-0.5 font-serif text-sm hover:border-red hover:text-red">
+              {my.viewCount(brews.length)} →
+            </a>
+          </p>
+        )}
         <p className="mt-8 text-xs text-muted">{t.disclaimer}</p>
       </div>
     );
