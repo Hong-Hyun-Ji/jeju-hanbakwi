@@ -149,6 +149,8 @@ export const en: Dict = {
     yes: "Remove",
     no: "Keep",
     back: "Back to the brewery",
+    noteApp: "Saved only on this phone. It will not appear on other devices and is removed if you delete the app.",
+    saveErrorApp: "This device cannot save it.",
   },
 
   ageGate: {

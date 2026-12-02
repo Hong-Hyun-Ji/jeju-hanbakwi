@@ -148,6 +148,8 @@ export const zh: Dict = {
     yes: "删除",
     no: "保留",
     back: "返回酿酒坊",
+    noteApp: "只保存在这部手机上。其他设备看不到，删除应用后也会一起消失。",
+    saveErrorApp: "此设备无法保存。",
   },
 
   ageGate: {
