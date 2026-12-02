@@ -6,11 +6,28 @@
 ## 실행 방법
 
 ```bash
+# 1) 서버 켜기 (다른 창에서, 저장소 루트 기준)
+cd api
+.venv\Scripts\activate             # macOS · Linux 는 source .venv/bin/activate
+uvicorn main:app --reload --port 8000
+
+# 2) 에뮬레이터 켜기
+flutter emulators                                   # 만들어 둔 에뮬레이터 이름 보기
+flutter emulators --launch Medium_Phone_API_37.0    # 이름은 위 목록에 나온 것으로
+flutter devices                                     # emulator-5554 가 보이면 준비 끝
+
+# 3) 앱 실행 (또 다른 창에서, 저장소 루트 기준)
+cd app
 flutter pub get
 cp env.example.json env.json        # Windows PowerShell 은 copy 를 쓰세요
 flutter run --dart-define-from-file=env.json                 # 안드로이드 에뮬레이터
 flutter run -d chrome --dart-define=API_URL=http://localhost:8000   # 크롬
 ```
+
+실행 중 터미널에서 `r` 은 바로 고친 화면 다시 그리기(hot reload), `R` 은 처음부터 다시 시작, `q` 는 끝내기입니다.
+
+처음 빌드할 때 안드로이드 NDK 를 내려받으려다 실패하면 직접 설치합니다(한 번만):
+`%LOCALAPPDATA%\Android\Sdk\cmdline-tools\latest\bin\android.exe sdk install ndk/28.2.13676358`
 
 도감(전통주 목록)만 서버에서 받아 옵니다. 서버가 꺼져 있어도 나머지 화면은 그대로 보이고, 도감 자리에 "다시 시도" 가 나옵니다.
 

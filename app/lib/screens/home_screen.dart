@@ -140,7 +140,7 @@ class _HomeScreenState extends State<HomeScreen> {
             ],
           ),
         ),
-        actions: const [LangSwitch()],
+        actions: const [LangSwitch(), SizedBox(width: 8)],
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(44),
           child: _NavBar(active: _active, onTap: (id) => _goTo(_keys[id]!)),

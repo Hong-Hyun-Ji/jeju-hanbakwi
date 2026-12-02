@@ -52,7 +52,7 @@ class _AgeGateScreenState extends State<AgeGateScreen> {
         const Positioned(
           top: 8,
           right: 8,
-          child: Material(color: AppColors.paper, child: LangSwitch()),
+          child: Material(type: MaterialType.transparency, child: LangSwitch(onDark: true)),
         ),
         Center(
           child: SingleChildScrollView(

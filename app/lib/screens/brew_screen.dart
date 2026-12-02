@@ -70,7 +70,7 @@ class _BrewScreenState extends State<BrewScreen> {
             ),
           ],
         ),
-        actions: const [LangSwitch()],
+        actions: const [LangSwitch(), SizedBox(width: 8)],
       ),
       body: ListenableBuilder(
         listenable: _brew,
