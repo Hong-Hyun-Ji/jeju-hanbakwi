@@ -27,6 +27,8 @@ export function RootDocument({ lang, children }: { lang: Lang; children: React.R
   const fonts = `https://fonts.googleapis.com/css2?${FONTS}${lang === "zh" ? FONTS_ZH : ""}&display=swap`;
   return (
     <html lang={HTML_LANG[lang]}>
+      {/* 이 규칙은 옛 pages 방식용입니다. app 방식의 최상위 레이아웃에서는 <head> 에 글꼴 링크를 직접 두는 것이 맞습니다. */}
+      {/* eslint-disable-next-line @next/next/no-head-element */}
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="stylesheet" href={fonts} />

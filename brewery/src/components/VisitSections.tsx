@@ -1,4 +1,4 @@
-// 찾아가는 양조장(어두운 바탕) → 연혁 → 함께할 파트너(문의 · 바닥글).
+// 찾아가는 양조장(어두운 바탕), 맨 끝의 문의(체험 예약 · 단체 · 거래처 모두 · 바닥글).
 // 체험 프로그램의 자세한 진행안은 ProgramSection 에 있습니다.
 import { Heading, Section } from "@/components/Section";
 import { BRAND } from "@/lib/brand";
@@ -46,7 +46,7 @@ export function PartnerSection({ lang }: { lang: Lang }) {
   return (
     <section id="partner" className="bg-dark text-white">
       <div className="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-24">
-        <p className="font-display text-xl font-normal tracking-[0.4em] uppercase md:text-3xl">Partner</p>
+        <p className="font-display text-xl font-normal tracking-[0.4em] uppercase md:text-3xl">Contact</p>
         <span className="mt-5 block h-px w-10 bg-gold" aria-hidden />
         <h2 className="mt-6 font-serif text-3xl leading-snug font-semibold md:text-5xl">
           {t.partner.title[0]}

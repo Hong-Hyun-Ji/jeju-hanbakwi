@@ -207,11 +207,9 @@ export const en: Dict = {
       ["Founded", "28 April 2026"],
       ["CEO", "Jang Mi-hyeon"],
       ["Address", "16, Gimnyeong-ro 8-gil, Gujwa-eup, Jeju-si"],
-      ["Business", "Traditional spirits (making & sales), brewing experiences & education, collaboration & OEM"],
       ["License", "Liquor manufacturing license in progress"],
       ["Products", "3 flower wines, 4 food-pairing wines (carried on from Jeju Boncho)"],
       ["Business No.", "844-86-03565"],
-      ["Contact", "+82 1588-9910 · j92cap@naver.com"],
     ],
   },
   name: {
@@ -362,8 +360,8 @@ export const en: Dict = {
     ],
   },
   partner: {
-    title: ["Looking for partners", "to brew Jeju's spirits with us"],
-    fields: ["Distribution", "Collaboration", "OEM", "Corporate gifts", "Experience tourism"],
+    title: ["Curious about Jeju spirits?", "Get in touch anytime"],
+    fields: ["Experience bookings", "Group programmes", "Corporate gifts", "Distribution", "OEM"],
   },
 
   liquorStory: {

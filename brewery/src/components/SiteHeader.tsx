@@ -4,6 +4,7 @@
 // 흰 바탕에 가는 명조 글씨로 조용하게 두고, 지금 보는 구역은 먹색 글자와 붉은 점으로 표시합니다.
 // 휴대폰에서는 메뉴가 둘째 줄로 내려가 가로로 밀어 볼 수 있습니다.
 import { useActiveSection } from "@/hooks/useActiveSection";
+import { useKeepHashInView } from "@/hooks/useKeepHashInView";
 import { BRAND } from "@/lib/brand";
 import { getDict } from "@/lib/dict";
 import { LANGS, LANG_LABEL, langPath, type Lang } from "@/lib/i18n";
@@ -15,6 +16,8 @@ const NAV_IDS = ["top", ...getDict("ko").nav.map((n) => n.id)];
 export function SiteHeader({ lang }: { lang: Lang }) {
   const t = getDict(lang);
   const active = useActiveSection(NAV_IDS);
+  // 언어를 바꾸거나 #구역 주소로 들어왔을 때, 늦게 오는 도감 카드 때문에 자리가 밀리지 않게 합니다.
+  useKeepHashInView();
 
   return (
     <header className="fixed inset-x-0 top-0 z-30 border-b border-line/70 bg-paper text-ink">
