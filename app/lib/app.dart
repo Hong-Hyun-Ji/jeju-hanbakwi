@@ -9,6 +9,7 @@ import 'i18n.dart';
 import 'screens/age_gate_screen.dart';
 import 'screens/home_screen.dart';
 import 'theme.dart';
+import 'widgets/tap_gosori.dart';
 
 /// 앱의 뿌리. api · 글 사전 · 나이 확인 저장소를 밖에서 받으므로 테스트에서 가짜를 넣을 수 있습니다.
 class BreweryApp extends StatefulWidget {
@@ -42,6 +43,8 @@ class _BreweryAppState extends State<BreweryApp> {
         title: Brand.appName,
         debugShowCheckedModeBanner: false,
         theme: buildTheme(),
+        // 어느 화면이든 누른 자리에 고소리가 술을 따르는 효과 (웹의 고소리 마우스 커서를 휴대폰에 맞게)
+        builder: (context, child) => TapGosori(child: child ?? const SizedBox.shrink()),
         // 처음에는 나이 확인 창. "예" 를 누르면 그 자리에 양조장 소개 화면이 나옵니다.
         home: AgeGateScreen(store: widget.ageStore, child: const HomeScreen()),
       ),
