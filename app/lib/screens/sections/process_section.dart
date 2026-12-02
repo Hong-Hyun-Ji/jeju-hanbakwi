@@ -4,11 +4,12 @@ import '../../app_scope.dart';
 import '../../dict.dart';
 import '../../i18n.dart';
 import '../../theme.dart';
+import '../../widgets/gosori_cutaway.dart';
 import '../../widgets/section.dart';
 
 /// 술은 이렇게 빚습니다: 누룩 → 곡식 찌기 → 밑술 · 덧술 → 발효 → 거르기 → 증류 → 숙성. (웹 ProcessSection.tsx)
 /// 술이 갈라지는 자리(거르기 → 탁주 · 약주, 증류 → 증류주)에 붉은 표를 붙여
-/// "한 술독에서 세 가지 술" 이 나오는 흐름을 한눈에 보이게 합니다. 아래에 [체험해 보기] 버튼.
+/// "한 술독에서 세 가지 술" 이 나오는 흐름을 한눈에 보이게 합니다. 아래에 고소리 단면 그림, [체험해 보기] 버튼.
 class ProcessSection extends StatelessWidget {
   const ProcessSection({super.key, required this.onBrew});
 
@@ -42,6 +43,9 @@ class ProcessSection extends StatelessWidget {
             textAlign: TextAlign.center,
             style: const TextStyle(fontSize: AppText.xsSize, color: AppColors.muted),
           ),
+          const SizedBox(height: 56),
+          // 증류 단계에서 쓰는 제주의 증류기 고소리. (웹은 3D 로 돌려 보고, 앱은 단면 그림)
+          const _GosoriBlock(),
           const SizedBox(height: 40),
           // 체험해 보기: 따로 만든 술 빚기 화면으로 갑니다.
           Container(
@@ -153,6 +157,59 @@ class _Step extends StatelessWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// 고소리: 제목 · 설명 → 움직이는 단면 그림 → 세 부분(솥 · 고소리 · 귀때). 그림의 번호와 목록 번호가 같습니다.
+class _GosoriBlock extends StatelessWidget {
+  const _GosoriBlock();
+
+  @override
+  Widget build(BuildContext context) {
+    final t = AppScope.dictOf(context);
+    final parts = t.items('gosori.parts');
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(t.text('gosori.eyebrow').toUpperCase(), style: const TextStyle(fontSize: 14, letterSpacing: 4, color: AppColors.red)),
+        const SizedBox(height: 10),
+        Text(t.text('gosori.title'), style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700, height: 1.4)),
+        const SizedBox(height: 12),
+        Text(t.text('gosori.lead'), style: AppText.small.copyWith(color: AppColors.ink.withValues(alpha: 0.75))),
+        const SizedBox(height: 20),
+        Semantics(
+          label: t.text('gosori.title'),
+          image: true,
+          child: Container(color: AppColors.mist, padding: const EdgeInsets.all(12), child: const GosoriCutaway()),
+        ),
+        const SizedBox(height: 8),
+        const Divider(),
+        for (var i = 0; i < parts.length; i++)
+          Container(
+            padding: const EdgeInsets.symmetric(vertical: 14),
+            decoration: const BoxDecoration(border: Border(bottom: BorderSide(color: AppColors.line))),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SizedBox(width: 32, child: Text('${i + 1}', style: AppText.display.copyWith(fontSize: 24, color: AppColors.red))),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text.rich(TextSpan(children: [
+                        TextSpan(text: parts[i].s('name'), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+                        TextSpan(text: '  ${parts[i].s('role')}', style: const TextStyle(fontSize: 14, color: AppColors.muted)),
+                      ])),
+                      const SizedBox(height: 4),
+                      Text(parts[i].s('body'), style: AppText.small.copyWith(color: AppColors.muted)),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+      ],
     );
   }
 }

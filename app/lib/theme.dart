@@ -42,6 +42,7 @@ class ArtColors {
   static const flameOrange = Color(0xFFE98B2A);
   static const gosoriTop = Color(0xFF6B4A30);
   static const coldWater = Color(0xFF8FB4C7);
+  static const sool = Color(0xFFE8DCC0); // 고소리 솥 안의 오메기술 (웹 globals.css --color-sool)
   static const pot = Color(0xFF2F2A26);
   static const potRim = Color(0xFF45403B);
   static const stove = Color(0xFF3D3833);

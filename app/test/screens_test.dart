@@ -23,6 +23,10 @@ void main() {
     tester.view.physicalSize = const Size(1080, 2340);
     tester.view.devicePixelRatio = 3;
     addTearDown(tester.view.reset);
+    // 움직임 줄이기를 켜 둡니다. 고소리 단면처럼 계속 움직이는 그림이 있으면 pumpAndSettle 이 끝나지 않아서입니다.
+    // (움직이는 모습 자체는 gosori_test.dart · tap_gosori_test.dart 에서 따로 확인)
+    tester.platformDispatcher.accessibilityFeaturesTestValue = const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
   }
 
   Future<void> pumpApp(WidgetTester tester, {FakeApi? api, AgeStore? store, Lang lang = Lang.ko}) async {
