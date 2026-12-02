@@ -144,3 +144,59 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .brew-bubble, .brew-steam, .brew-fall, .brew-flame, .brew-drop, .brew-pour { animation: none; }
 }
+
+/* ---------- 고소리 마우스 커서 (components/GosoriCursor.tsx) ---------- */
+/* 기본 커서를 숨기고 고소리 그림이 대신 따라다닙니다. 글자 칸에서는 어디에 쓰는지 보여야 해서 글자 커서를 둡니다. */
+html.has-gosori,
+html.has-gosori * { cursor: none !important; }
+html.has-gosori :is(input:not([type="range"]), textarea) { cursor: text !important; }
+
+.gosori-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999; /* 나이 확인 창(z-50) 위에서도 보이게 */
+  pointer-events: none; /* 그림이 클릭을 가로채지 않게 */
+  will-change: transform;
+  transition: opacity 0.15s;
+}
+.gosori-cursor[data-mode="text"] { visibility: hidden; }
+
+/* 크기 · 기울기는 모두 대롱 끝(3px, 31px)을 축으로 해서, 누른 자리가 움직이지 않게 합니다. */
+.gosori-scale {
+  display: block;
+  transform-origin: 3px 31px;
+  transition: transform 0.15s ease;
+}
+.gosori-cursor[data-mode="interactive"] .gosori-scale { transform: scale(1.18); }
+.gosori-art {
+  display: block;
+  transform-origin: 3px 31px;
+  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.35));
+}
+
+/* 누르면: 대롱 쪽으로 기울어 따르고(잠깐 멈춤) 다시 섬 */
+@keyframes gosori-pour {
+  0% { transform: rotate(0); }
+  30%, 55% { transform: rotate(-32deg); }
+  100% { transform: rotate(0); }
+}
+.gosori-art.gosori-pour { animation: gosori-pour 0.6s ease-in-out; }
+
+/* 따른 술 한 방울: 기울어진 뒤 대롱 끝에서 떨어지며 사라짐 */
+@keyframes gosori-drip {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(28px); opacity: 0; }
+}
+.gosori-drop {
+  position: fixed;
+  z-index: 9998;
+  width: 6px;
+  height: 8px;
+  margin-left: -3px;
+  pointer-events: none;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  background: #cfe3ec; /* 체험 화면 고소리 방울(.brew-drop)과 같은 색 */
+  box-shadow: 0 0 0 1px rgb(21 21 21 / 0.25);
+  animation: gosori-drip 0.55s ease-in 0.15s both;
+}

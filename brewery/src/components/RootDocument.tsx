@@ -1,6 +1,7 @@
 // 세 언어가 함께 쓰는 <html> 틀. 언어마다 <html lang> 이 달라야 해서
 // app/(ko) · (en) · (zh) 에 루트 레이아웃을 따로 두고, 내용은 이 파일 하나로 같게 맞춥니다.
 import type { Metadata } from "next";
+import { GosoriCursor } from "@/components/GosoriCursor";
 import { getDict } from "@/lib/dict";
 import { HTML_LANG, LANGS, langPath, type Lang } from "@/lib/i18n";
 
@@ -30,7 +31,11 @@ export function RootDocument({ lang, children }: { lang: Lang; children: React.R
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="stylesheet" href={fonts} />
       </head>
-      <body className="antialiased">{children}</body>
+      <body className="antialiased">
+        {children}
+        {/* 마우스 커서를 고소리 모양으로 (마우스가 있는 기기만) */}
+        <GosoriCursor />
+      </body>
     </html>
   );
 }
