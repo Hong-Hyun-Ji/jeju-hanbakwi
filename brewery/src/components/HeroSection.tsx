@@ -19,7 +19,7 @@ export function HeroSection({ lang }: { lang: Lang }) {
       />
       <div className="relative mx-auto flex min-h-svh max-w-6xl flex-col justify-between gap-10 px-5 pt-32 pb-40 md:flex-row md:items-start md:px-8 md:pt-40">
         <div className={`max-w-md ${vertical ? "" : "order-2 md:order-1"}`}>
-          <p className="font-display text-sm font-light tracking-[0.4em] text-muted uppercase md:text-base">{BRAND.latin}</p>
+          <p className="font-display text-sm font-normal tracking-[0.4em] text-muted uppercase md:text-base">{BRAND.latin}</p>
           <p className="mt-6 leading-loose text-ink/75">{t.brand.heroSub}</p>
           <a
             href="#history"

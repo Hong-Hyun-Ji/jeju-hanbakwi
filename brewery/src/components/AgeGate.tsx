@@ -66,7 +66,7 @@ export function AgeGate({ lang }: { lang: Lang }) {
         <span className="vertical mx-auto inline-grid place-items-center bg-red px-1.5 py-2 font-serif text-sm font-bold tracking-[0.2em] text-white" aria-hidden>
           {BRAND.seal}
         </span>
-        <p className="mt-6 font-display text-sm font-light tracking-[0.4em] text-white/60 uppercase">{BRAND.latin}</p>
+        <p className="mt-6 font-display text-sm font-normal tracking-[0.4em] text-white/70 uppercase">{BRAND.latin}</p>
 
         {answer === "no" ? (
           <>
@@ -108,7 +108,7 @@ export function AgeGate({ lang }: { lang: Lang }) {
                 {t.no}
               </button>
             </div>
-            <p className="mt-8 text-xs leading-relaxed text-white/45">{t.note}</p>
+            <p className="mt-8 text-xs leading-relaxed text-white/60">{t.note}</p>
           </>
         )}
       </div>

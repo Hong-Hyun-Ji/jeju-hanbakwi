@@ -17,7 +17,7 @@ export function SiteHeader({ lang }: { lang: Lang }) {
   const active = useActiveSection(NAV_IDS);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-30 border-b border-line/70 bg-paper/85 text-ink backdrop-blur-sm">
+    <header className="fixed inset-x-0 top-0 z-30 border-b border-line/70 bg-paper text-ink">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 px-5 md:h-16 md:flex-nowrap md:px-8">
         <a href="#top" className="flex h-12 shrink-0 items-center gap-2.5 font-serif md:h-auto">
           {/* 붉은 낙관 — 회사 이름의 첫 글자 */}
@@ -27,8 +27,9 @@ export function SiteHeader({ lang }: { lang: Lang }) {
           <span className="tracking-[0.15em]">{t.brand.full}</span>
         </a>
 
-        {/* 언어 버튼. 지금 보던 구역을 주소 뒤(#)에 붙여, 바꾼 뒤에도 같은 자리를 보여 줍니다. */}
-        <div role="group" aria-label={t.ui.langLabel} className="flex items-center gap-1 text-xs md:order-3">
+        {/* 언어 버튼. 지금 보던 구역을 주소 뒤(#)에 붙여, 바꾼 뒤에도 같은 자리를 보여 줍니다.
+            휴대폰 폭에서 이름 옆 한 줄에 들어가야 해서 글자를 12px 로 둡니다(text-xs 는 13px). */}
+        <div role="group" aria-label={t.ui.langLabel} className="flex items-center gap-1 text-[12px] md:order-3">
           {LANGS.map((l) => {
             const on = l === lang;
             return (

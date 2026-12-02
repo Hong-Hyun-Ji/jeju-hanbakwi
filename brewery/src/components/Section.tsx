@@ -19,7 +19,7 @@ type Props = {
 export function Section({ id, tone, className = "", children }: Props) {
   return (
     <section id={id} className={`${BG[tone]} ${className}`}>
-      <div className="mx-auto max-w-6xl px-5 py-24 md:px-8 md:py-36">{children}</div>
+      <div className="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-24">{children}</div>
     </section>
   );
 }
@@ -44,7 +44,7 @@ export function Heading({
     <div className={center ? "text-center" : ""}>
       {/* 자간 때문에 글자 끝에 빈칸이 생겨 가운데가 틀어지므로, 같은 만큼 오른쪽을 당깁니다. */}
       <p
-        className={`font-display text-xl font-light tracking-[0.4em] uppercase md:text-3xl ${
+        className={`font-display text-xl font-normal tracking-[0.4em] uppercase md:text-3xl ${
           center ? "-mr-[0.4em]" : ""
         } ${onDark ? "text-white" : "text-ink"}`}
       >
@@ -66,7 +66,7 @@ export function Heading({
 export function DraftBadge({ label, onDark = false }: { label: string; onDark?: boolean }) {
   return (
     <span
-      className={`inline-block border border-dashed px-2 py-0.5 text-[11px] tracking-wide ${
+      className={`inline-block border border-dashed px-2 py-0.5 text-xs tracking-wide ${
         onDark ? "border-white/40 text-white/60" : "border-muted/60 text-muted"
       }`}
     >
@@ -78,7 +78,7 @@ export function DraftBadge({ label, onDark = false }: { label: string; onDark?: 
 /** 위에 가는 선이 있는 글 묶음 (사명 · 사업 영역에서 씀) */
 export function RedCard({ label, title, body }: { label: string; title: string; body: string }) {
   return (
-    <div className="border-t border-ink/70 pt-6 md:min-h-56">
+    <div className="border-t border-ink/70 pt-6">
       <p className="font-display text-sm tracking-[0.3em] text-red">{label}</p>
       <h3 className="mt-3 font-serif text-lg font-semibold">{title}</h3>
       <p className="mt-3 text-sm leading-loose text-muted">{body}</p>

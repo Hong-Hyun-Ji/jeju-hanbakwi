@@ -4,6 +4,7 @@ import { Heading, Section } from "@/components/Section";
 import { BRAND } from "@/lib/brand";
 import { EXPERIENCE_TO_PROGRAM } from "@/lib/content";
 import { getDict } from "@/lib/dict";
+import { DOT } from "@/lib/dict/glue";
 import type { Lang } from "@/lib/i18n";
 
 export function ExperienceSection({ lang }: { lang: Lang }) {
@@ -70,32 +71,32 @@ export function PartnerSection({ lang }: { lang: Lang }) {
   const t = getDict(lang);
   return (
     <section id="partner" className="bg-dark text-white">
-      <div className="mx-auto max-w-6xl px-5 py-24 md:px-8 md:py-32">
-        <p className="font-display text-xl font-light tracking-[0.4em] uppercase md:text-3xl">Partner</p>
+      <div className="mx-auto max-w-6xl px-5 py-20 md:px-8 md:py-24">
+        <p className="font-display text-xl font-normal tracking-[0.4em] uppercase md:text-3xl">Partner</p>
         <span className="mt-5 block h-px w-10 bg-gold" aria-hidden />
         <h2 className="mt-6 font-serif text-3xl leading-snug font-semibold md:text-5xl">
           {t.partner.title[0]}
           <br />
           {t.partner.title[1]}
         </h2>
-        <p className="mt-6 text-white/80">{t.partner.fields.join(" · ")}</p>
+        <p className="mt-6 text-white/80">{t.partner.fields.join(DOT)}</p>
         <div className="mt-8 space-y-1 text-sm text-white/65">
           <p>
-            {t.brand.company} · {t.brand.ceoLabel} {t.brand.ceo}
+            {t.brand.company}{DOT}{t.brand.ceoLabel} {t.brand.ceo}
           </p>
           <p>{t.brand.address}</p>
           <p>
             <a href={`tel:${BRAND.phone}`} className="hover:text-gold">
               {BRAND.phone}
             </a>
-            {" · "}
+            {DOT}
             <a href={`mailto:${BRAND.email}`} className="hover:text-gold">
               {BRAND.email}
             </a>
           </p>
         </div>
       </div>
-      <footer className="border-t border-white/10 px-5 py-6 text-center text-xs leading-relaxed text-white/45">
+      <footer className="border-t border-white/10 px-5 py-6 text-center text-xs leading-relaxed text-white/60">
         <p>{t.brand.drinkingWarning}</p>
         <p className="mt-1">{t.brand.notice}</p>
       </footer>

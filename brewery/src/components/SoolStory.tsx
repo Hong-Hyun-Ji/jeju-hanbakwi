@@ -7,6 +7,7 @@ import { useState } from "react";
 import { twoDigits, wrapIndex } from "@/lib/carousel";
 import type { LiquorFilter } from "@/lib/api";
 import { getDict } from "@/lib/dict";
+import { DOT } from "@/lib/dict/glue";
 import type { Lang } from "@/lib/i18n";
 
 export function SoolStory({ lang, onExplore }: { lang: Lang; onExplore: (type: LiquorFilter) => void }) {
@@ -24,7 +25,7 @@ export function SoolStory({ lang, onExplore }: { lang: Lang; onExplore: (type: L
     <div>
       {/* 팸플릿 표지 글 */}
       <div className="text-center">
-        <p className="-mr-[0.4em] font-display text-xl font-light tracking-[0.4em] uppercase md:text-3xl">{s.eyebrow}</p>
+        <p className="-mr-[0.4em] font-display text-xl font-normal tracking-[0.4em] uppercase md:text-3xl">{s.eyebrow}</p>
         <span className="mx-auto mt-5 block h-px w-10 bg-red" aria-hidden />
         <h2 className="mt-5 font-serif text-2xl leading-snug font-semibold md:text-4xl">{s.title}</h2>
         <p className="mx-auto mt-5 max-w-2xl leading-loose text-muted">{s.lead}</p>
@@ -96,7 +97,7 @@ export function SoolStory({ lang, onExplore }: { lang: Lang; onExplore: (type: L
             {s.sourceLabel}:{" "}
             {chapter.sources.map((src, i) => (
               <span key={src.url}>
-                {i > 0 && " · "}
+                {i > 0 && DOT}
                 <a href={src.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-red">
                   {src.name}
                 </a>

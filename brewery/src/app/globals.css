@@ -11,7 +11,7 @@
   --color-mist: #f4f2ee; /* 한 단계 어두운 바탕 — 안개 낀 회색 */
   --color-card: #faf9f6; /* 카드 바탕 */
   --color-ink: #151515; /* 본문 글자 — 먹색 */
-  --color-muted: #6f6f6f; /* 보조 글자 */
+  --color-muted: #5f5f5f; /* 보조 글자 — 회색 바탕(mist) 위에서도 읽히게 조금 진하게 */
   --color-line: #e3e0da; /* 가는 선 */
   --color-red: #b0242c; /* 낙관 붉은색 — 강조는 이 색 하나만 */
   --color-gold: #b9a06c; /* 검은 바탕 위의 강조 */
@@ -29,6 +29,10 @@
   --font-serif: "Noto Serif KR", "Nanum Myeongjo", serif;
   /* 자간을 넓게 벌린 영문 제목 (H I S T O R Y) */
   --font-display: "Cormorant Garamond", "Noto Serif KR", serif;
+
+  /* 가장 작은 글자(text-xs). 기본 12px 은 출처 · 용량 같은 보조 글이 읽기 힘들어 13px 로 둡니다. */
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.5;
 }
 
 /* 중국어 화면: 간체 글꼴을 먼저 쓰고, 띄어쓰기가 없는 글이라 글자 사이에서 줄바꿈되게 합니다. */
@@ -55,6 +59,11 @@ body {
   font-family: var(--font-sans);
   /* 한글이 낱말 중간에서 줄바꿈되지 않게 합니다("시/작을" 처럼 끊기는 것 방지). */
   word-break: keep-all;
+}
+
+/* 영문 글꼴(Cormorant)의 기본 숫자는 옛날식이라 01 이 "oı", 2017 의 7 이 아래로 처져 보입니다. 숫자만 반듯하게. */
+.font-display {
+  font-variant-numeric: lining-nums;
 }
 
 :focus-visible {

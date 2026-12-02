@@ -22,6 +22,7 @@ import {
   type Vessel,
 } from "@/lib/brewSim";
 import { getDict } from "@/lib/dict";
+import { DOT } from "@/lib/dict/glue";
 import { langPath, type Lang } from "@/lib/i18n";
 
 const GRAINS: Grain[] = ["millet", "rice", "barley"];
@@ -295,7 +296,7 @@ export function BrewSimulator({ lang }: { lang: Lang }) {
               <dt className="text-muted">{t.result.ferment}</dt>
               <dd>
                 {days}
-                {t.ferment.dayUnit} · {t.ferment.temps[temp]}
+                {t.ferment.dayUnit}{DOT}{t.ferment.temps[temp]}
               </dd>
               <dt className="text-muted">{t.result.aging}</dt>
               <dd>{t.age.items[vessel].name}</dd>

@@ -13,6 +13,7 @@ import { useLiquors } from "@/hooks/useLiquors";
 import type { Liquor, LiquorFilter } from "@/lib/api";
 import { getDict, type Dict } from "@/lib/dict";
 import { formatPrice, type Lang } from "@/lib/i18n";
+import { DOT } from "@/lib/dict/glue";
 import { LIQUOR_TYPES, sourceHost } from "@/lib/liquor";
 
 const FILTERS: LiquorFilter[] = ["전체", ...LIQUOR_TYPES];
@@ -148,7 +149,7 @@ function LiquorCard({ liquor, lang, copy }: { liquor: Liquor; lang: Lang; copy: 
         </div>
         <h3 className="mt-3 font-serif text-lg font-semibold">{liquor.name}</h3>
         <p className="mt-1 text-xs text-muted">
-          {liquor.brewery} · {liquor.area} · {liquor.volume_ml}ml
+          {liquor.brewery}{DOT}{liquor.area}{DOT}{liquor.volume_ml}ml
         </p>
         <p className="mt-3 text-sm leading-relaxed text-ink/80">{liquor.tasting_note}</p>
         <p className="mt-3 text-xs text-muted">

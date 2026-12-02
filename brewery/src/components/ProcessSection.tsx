@@ -4,6 +4,7 @@
 import { Heading, Section } from "@/components/Section";
 import { twoDigits } from "@/lib/carousel";
 import { getDict } from "@/lib/dict";
+import { DOT } from "@/lib/dict/glue";
 import { brewPath, type Lang } from "@/lib/i18n";
 
 export function ProcessSection({ lang }: { lang: Lang }) {
@@ -27,7 +28,7 @@ export function ProcessSection({ lang }: { lang: Lang }) {
                 <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                   <h3 className="font-serif text-lg font-semibold md:text-xl">{s.title}</h3>
                   <p className="text-xs text-muted">
-                    {process.timeLabel} · {s.time}
+                    {process.timeLabel}{DOT}{s.time}
                   </p>
                 </div>
                 <p className="mt-2 text-sm leading-loose text-ink/75 md:text-base">{s.body}</p>

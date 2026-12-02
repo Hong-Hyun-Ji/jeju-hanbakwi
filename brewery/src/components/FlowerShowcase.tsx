@@ -25,7 +25,7 @@ export function FlowerShowcase({ lang }: { lang: Lang }) {
 
   return (
     <section id="flowers" className={`transition-colors duration-700 ${tone.soft}`}>
-      <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-24 md:grid-cols-2 md:gap-16 md:px-8 md:py-36">
+      <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-20 md:grid-cols-2 md:gap-16 md:px-8 md:py-24">
         <div className="order-2 flex justify-center md:order-1">
           <img
             key={asset.id}
