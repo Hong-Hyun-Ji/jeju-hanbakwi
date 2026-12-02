@@ -5,6 +5,7 @@ import 'age_gate.dart';
 import 'api/api_client.dart';
 import 'app.dart';
 import 'dict.dart';
+import 'my_brews.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -17,7 +18,7 @@ Future<void> main() async {
   final dicts = await loadDicts();
 
   // 2) 서버 주소는 env.json 의 API_URL (lib/config.dart).
-  runApp(BreweryApp(api: ApiClient(), dicts: dicts, ageStore: DeviceAgeStore()));
+  runApp(BreweryApp(api: ApiClient(), dicts: dicts, ageStore: DeviceAgeStore(), myBrewsStore: DeviceMyBrewsStore()));
 }
 
 Future<void> _loadFonts() async {

@@ -5,6 +5,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../brew_sim.dart' show BrewPath, Vessel;
 import '../theme.dart';
 
 /// 웹 SVG 의 path 글자("M100 110 Q60 140 62 220 L210 335 Z")를 Flutter Path 로 바꿉니다.
@@ -385,16 +386,36 @@ const Map<String, String> _bottleBody = {
   '증류주': 'M150 432 Q150 444 162 444 L238 444 Q250 444 250 432 L250 230 L226 206 L222 128 L178 128 L174 206 L150 230 Z',
 };
 
+/// 술 색: 탁주 · 약주 · 증류주. 체험 화면과 나의 도감이 같은 색을 씁니다.
+Color pathColor(BrewPath path) => switch (path) {
+  BrewPath.takju => ArtColors.takju,
+  BrewPath.yakju => ArtColors.yakju,
+  BrewPath.distill => ArtColors.distilled,
+};
+
+/// 완성 병의 색: 오크통에서 익혔으면 호박색, 아니면 술 색
+Color bottleColor(BrewPath path, Vessel? vessel) => vessel == Vessel.oak ? ArtColors.oak : pathColor(path);
+
 /// 완성 병: 종류([kind] = 탁주 · 약주 · 증류주)에 따라 병 모양 · 색, 라벨에 이름과 도수. 술이 아래에서 차오릅니다.
+/// [still] 이면 붓는 움직임 없이 가득 찬 병 (나의 도감 카드처럼 여러 병을 한꺼번에 보일 때)
 class ResultBottle extends StatelessWidget {
-  const ResultBottle({super.key, required this.name, required this.abv, required this.kind, required this.color});
+  const ResultBottle({super.key, required this.name, required this.abv, required this.kind, required this.color, this.still = false});
   final String name;
   final String abv; // 화면에 쓸 도수 글자 (예: "15")
   final String kind;
   final Color color;
+  final bool still;
 
   @override
   Widget build(BuildContext context) {
+    if (still) {
+      return _ArtCanvas(
+        viewBox: const Size(400, 480),
+        animate: false,
+        label: '$name $abv%',
+        paint: (canvas, _) => _paintBottle(canvas, name, abv, kind, color, 0),
+      );
+    }
     return TweenAnimationBuilder<double>(
       tween: Tween(begin: 200, end: 0),
       duration: const Duration(milliseconds: 1200),

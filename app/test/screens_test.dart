@@ -3,9 +3,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:jeju_hanbakwi/age_gate.dart';
 import 'package:jeju_hanbakwi/app.dart';
 import 'package:jeju_hanbakwi/app_scope.dart';
+import 'package:jeju_hanbakwi/brew_sim.dart';
+import 'package:jeju_hanbakwi/controllers/my_brews_controller.dart';
 import 'package:jeju_hanbakwi/i18n.dart';
 import 'package:jeju_hanbakwi/models/liquor.dart';
+import 'package:jeju_hanbakwi/my_brews.dart';
 import 'package:jeju_hanbakwi/screens/brew_screen.dart';
+import 'package:jeju_hanbakwi/screens/my_brews_screen.dart';
 import 'package:jeju_hanbakwi/theme.dart';
 
 import 'support.dart';
@@ -32,7 +36,13 @@ void main() {
   Future<void> pumpApp(WidgetTester tester, {FakeApi? api, AgeStore? store, Lang lang = Lang.ko}) async {
     phone(tester);
     await tester.pumpWidget(
-      BreweryApp(api: api ?? FakeApi(), dicts: dicts, ageStore: store ?? MemoryAgeStore(confirmed), initialLang: lang),
+      BreweryApp(
+        api: api ?? FakeApi(),
+        dicts: dicts,
+        ageStore: store ?? MemoryAgeStore(confirmed),
+        myBrewsStore: MemoryMyBrewsStore(),
+        initialLang: lang,
+      ),
     );
     await tester.pumpAndSettle();
   }
@@ -183,14 +193,17 @@ void main() {
   });
 
   group('술 빚기 체험', () {
-    Future<void> pumpBrew(WidgetTester tester) async {
+    Future<void> pumpBrew(WidgetTester tester, {MemoryMyBrewsStore? store, Widget home = const BrewScreen()}) async {
       phone(tester);
+      final myBrews = MyBrewsController(store ?? MemoryMyBrewsStore())..load();
+      addTearDown(myBrews.dispose);
       await tester.pumpWidget(
         AppScope(
           api: FakeApi(),
           dicts: dicts,
+          myBrews: myBrews,
           lang: ValueNotifier(Lang.ko),
-          child: MaterialApp(theme: buildTheme(), home: const BrewScreen()),
+          child: MaterialApp(theme: buildTheme(), home: home),
         ),
       );
       await tester.pumpAndSettle();
@@ -252,6 +265,109 @@ void main() {
       await tapText(tester, '↻ ${ko.text('brew.result.again')}');
       await tester.pumpAndSettle();
       expect(find.text(ko.text('brew.title')), findsOneWidget);
+    });
+
+    // 끝까지 가는 짧은 길: 쌀 → 찌기 → 누룩 → 발효 → 탁주(다섯 번 젓기) → 숙성 없이 → 완성
+    Future<void> brewTakju(WidgetTester tester) async {
+      final next = '${ko.text('brew.next')} →';
+      await tapText(tester, '${ko.text('brew.start')} →');
+      await tapText(tester, ko.text('brew.grain.items.rice.name'));
+      await tapText(tester, next);
+      await hold(tester, ko.text('brew.steam.hold'), const Duration(milliseconds: 2800));
+      await tapText(tester, next);
+      for (var i = 0; i < 3; i++) {
+        await tapText(tester, '${ko.text('brew.nuruk.button')} ($i/3)');
+      }
+      await tapText(tester, next);
+      await tapText(tester, next);
+      await tapText(tester, ko.text('brew.path.items.takju.name'));
+      for (var i = 0; i < 5; i++) {
+        await tapText(tester, '${ko.text('brew.takju.button')} ($i/5)');
+      }
+      await tapText(tester, next);
+      await tapText(tester, ko.text('brew.age.items.none.name'));
+      await tapText(tester, next);
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('완성한 술을 나의 도감에 담고, 도감에서 보고, 지웁니다', (tester) async {
+      final store = MemoryMyBrewsStore();
+      await pumpBrew(tester, store: store);
+      await brewTakju(tester);
+      expect(find.text(ko.text('brew.result.title')), findsOneWidget);
+
+      await tapText(tester, '+ ${ko.text('my.save')}');
+      await tester.pumpAndSettle();
+      final saved = parseMyBrews(store.value);
+      expect(saved, hasLength(1));
+      expect(saved.single.path, BrewPath.takju);
+      expect(saved.single.ml, isNull, reason: '탁주는 받은 양이 없음');
+      expect(saved.single.name, ko.text('brew.result.defaultName'), reason: '이름을 비워 두면 기본 이름');
+
+      // 담으면 버튼이 "보기" 로 바뀝니다 → 나의 도감 화면
+      await tapText(tester, '✓ ${ko.text('my.saved')}$dot${ko.text('my.view')} →');
+      await tester.pumpAndSettle();
+      expect(find.byType(MyBrewsScreen), findsOneWidget);
+      expect(find.textContaining(ko.fill('my.count', [1]), findRichText: true), findsOneWidget);
+
+      // 지우기는 한 번 더 묻고, 지우면 비었음 상태
+      await tapText(tester, ko.text('my.remove'));
+      expect(find.text(ko.text('my.removeAsk')), findsOneWidget);
+      await tapText(tester, ko.text('my.yes'));
+      await tester.pumpAndSettle();
+      expect(find.text(ko.text('my.empty')), findsOneWidget);
+      expect(parseMyBrews(store.value), isEmpty);
+
+      // "체험하기" → 새 체험 화면을 쌓지 않고 돌아가 처음부터
+      await tapText(tester, '${ko.text('my.emptyCta')} →');
+      await tester.pumpAndSettle();
+      expect(find.byType(MyBrewsScreen), findsNothing);
+      expect(find.byType(BrewScreen), findsOneWidget);
+      expect(find.text(ko.text('brew.title')), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('저장에 실패하면 오류 문구를 보이고 담기 버튼은 그대로', (tester) async {
+      final store = MemoryMyBrewsStore()..failWrites = true;
+      await pumpBrew(tester, store: store);
+      await brewTakju(tester);
+      await tapText(tester, '+ ${ko.text('my.save')}');
+      await tester.pumpAndSettle();
+      expect(find.text(ko.text('my.saveErrorApp')), findsOneWidget);
+      expect(find.text('+ ${ko.text('my.save')}'), findsOneWidget);
+    });
+
+    testWidgets('나의 도감: 비었으면 체험하러 가기', (tester) async {
+      await pumpBrew(tester, home: const MyBrewsScreen());
+      expect(find.text(ko.text('my.empty')), findsOneWidget);
+      expect(find.text('${ko.text('my.emptyCta')} →'), findsOneWidget);
+      expect(find.text(ko.text('my.noteApp')), findsOneWidget);
+    });
+
+    testWidgets('나의 도감: 저장된 술을 카드로, 깨진 항목은 버림', (tester) async {
+      final one = makeBrew(
+        name: '우리술',
+        defaultName: '-',
+        grain: Grain.barley,
+        temp: Temp.hot,
+        days: 12,
+        path: BrewPath.distill,
+        vessel: Vessel.oak,
+        abv: 41.5,
+        ml: 320,
+        sour: true,
+        now: DateTime(2026, 12, 2).millisecondsSinceEpoch,
+        id: 'a',
+      );
+      final good = encodeMyBrews([one]);
+      final raw = '${good.substring(0, good.length - 1)},{"id":"broken"}]';
+      await pumpBrew(tester, store: MemoryMyBrewsStore(raw), home: const MyBrewsScreen());
+      expect(find.text('우리술'), findsOneWidget);
+      expect(find.text('2026.12.02'), findsOneWidget);
+      expect(find.text('320ml'), findsOneWidget);
+      expect(find.text(ko.text('brew.result.sour')), findsOneWidget);
+      expect(find.textContaining(ko.fill('my.count', [1]), findRichText: true), findsOneWidget);
+      expect(tester.takeException(), isNull);
     });
 
     testWidgets('할 일을 마치기 전에는 "다음" 이 꺼져 있습니다', (tester) async {

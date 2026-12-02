@@ -4,20 +4,30 @@ import 'age_gate.dart';
 import 'api/api_client.dart';
 import 'app_scope.dart';
 import 'brand.dart';
+import 'controllers/my_brews_controller.dart';
 import 'dict.dart';
 import 'i18n.dart';
+import 'my_brews.dart';
 import 'screens/age_gate_screen.dart';
 import 'screens/home_screen.dart';
 import 'theme.dart';
 import 'widgets/tap_gosori.dart';
 
-/// 앱의 뿌리. api · 글 사전 · 나이 확인 저장소를 밖에서 받으므로 테스트에서 가짜를 넣을 수 있습니다.
+/// 앱의 뿌리. api · 글 사전 · 기기 저장소(나이 확인, 나의 도감)를 밖에서 받으므로 테스트에서 가짜를 넣을 수 있습니다.
 class BreweryApp extends StatefulWidget {
-  const BreweryApp({super.key, required this.api, required this.dicts, required this.ageStore, this.initialLang = Lang.ko});
+  const BreweryApp({
+    super.key,
+    required this.api,
+    required this.dicts,
+    required this.ageStore,
+    required this.myBrewsStore,
+    this.initialLang = Lang.ko,
+  });
 
   final ApiClient api;
   final Map<Lang, Dict> dicts;
   final AgeStore ageStore;
+  final MyBrewsStore myBrewsStore;
   final Lang initialLang;
 
   @override
@@ -26,10 +36,12 @@ class BreweryApp extends StatefulWidget {
 
 class _BreweryAppState extends State<BreweryApp> {
   late final ValueNotifier<Lang> _lang = ValueNotifier(widget.initialLang);
+  late final MyBrewsController _myBrews = MyBrewsController(widget.myBrewsStore)..load();
 
   @override
   void dispose() {
     _lang.dispose();
+    _myBrews.dispose();
     super.dispose();
   }
 
@@ -38,6 +50,7 @@ class _BreweryAppState extends State<BreweryApp> {
     return AppScope(
       api: widget.api,
       dicts: widget.dicts,
+      myBrews: _myBrews,
       lang: _lang,
       child: MaterialApp(
         title: Brand.appName,

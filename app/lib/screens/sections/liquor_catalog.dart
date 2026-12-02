@@ -6,6 +6,7 @@ import '../../controllers/liquors_controller.dart';
 import '../../dict.dart';
 import '../../i18n.dart';
 import '../../models/liquor.dart';
+import '../my_brews_screen.dart';
 import '../../theme.dart';
 import '../../widgets/bottle_image.dart';
 import '../../widgets/links.dart';
@@ -54,7 +55,20 @@ class LiquorCatalog extends StatelessWidget {
             textAlign: TextAlign.center,
             style: AppText.small.copyWith(color: AppColors.muted),
           ),
-          const SizedBox(height: 32),
+          // 체험에서 담은 나만의 술 모음으로 가는 길 (웹 전통주 도감의 "나의 도감 N병 →")
+          ListenableBuilder(
+            listenable: AppScope.of(context).myBrews,
+            builder: (context, _) {
+              final n = AppScope.of(context).myBrews.brews?.length ?? 0;
+              return Center(
+                child: TextButton(
+                  onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const MyBrewsScreen())),
+                  child: Text('${n > 0 ? t.fill('my.viewCount', [n]) : t.text('my.view')} →'),
+                ),
+              );
+            },
+          ),
+          const SizedBox(height: 24),
           ListenableBuilder(listenable: controller, builder: (context, _) => _body(context, t)),
         ],
       ),

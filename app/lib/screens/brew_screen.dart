@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 
 import '../app_scope.dart';
@@ -6,19 +8,16 @@ import '../brew_sim.dart';
 import '../controllers/brew_controller.dart';
 import '../dict.dart';
 import '../i18n.dart';
+import '../my_brews.dart';
 import '../theme.dart';
 import '../widgets/brew_art.dart';
 import '../widgets/hold_button.dart';
 import '../widgets/lang_switch.dart';
 import '../widgets/section.dart';
+import 'my_brews_screen.dart';
 
-// 그림 색 (곡식 · 술)
+// 그림 색 (곡식). 술 색은 brew_art.dart 의 pathColor · bottleColor (나의 도감과 함께 씀)
 const Map<Grain, Color> _grainColor = {Grain.rice: ArtColors.rice, Grain.millet: ArtColors.millet, Grain.barley: ArtColors.barley};
-const Map<BrewPath, Color> _pathColor = {
-  BrewPath.takju: ArtColors.takju,
-  BrewPath.yakju: ArtColors.yakju,
-  BrewPath.distill: ArtColors.distilled,
-};
 
 // 꾹 누르는 시간 (웹과 같음)
 const _steamTime = Duration(milliseconds: 2500);
@@ -39,6 +38,10 @@ class _BrewScreenState extends State<BrewScreen> {
   final _brew = BrewController();
   final _nameField = TextEditingController();
 
+  // 나의 도감에 담은 결과: 아직(null) · 담음(true) · 저장 실패(false). 한 번 담으면 버튼이 "보기" 로 바뀌어 같은 술을 두 번 담지 않습니다.
+  bool? _saved;
+  bool _saving = false;
+
   @override
   void dispose() {
     _brew.dispose();
@@ -48,6 +51,7 @@ class _BrewScreenState extends State<BrewScreen> {
 
   void _restart() {
     _nameField.clear();
+    setState(() => _saved = null);
     _brew.restart();
   }
 
@@ -123,6 +127,17 @@ class _BrewScreenState extends State<BrewScreen> {
         FilledButton(
           onPressed: _brew.next,
           child: Text('${t.text('brew.start')} →', style: const TextStyle(fontSize: 18)),
+        ),
+        ListenableBuilder(
+          listenable: AppScope.of(context).myBrews,
+          builder: (context, _) {
+            final n = AppScope.of(context).myBrews.brews?.length ?? 0;
+            if (n == 0) return const SizedBox.shrink();
+            return Padding(
+              padding: const EdgeInsets.only(top: 12),
+              child: TextButton(onPressed: _openMyBrews, child: Text('${t.fill('my.viewCount', [n])} →')),
+            );
+          },
         ),
         const SizedBox(height: 24),
         Text(
@@ -210,7 +225,7 @@ class _BrewScreenState extends State<BrewScreen> {
       return Gosori(heat: b.holding[HoldKind.distill]!, fraction: b.fraction);
     }
     if (step >= 7 && path != null) {
-      final color = b.vessel == Vessel.oak ? ArtColors.oak : _pathColor[path]!;
+      final color = bottleColor(path, b.vessel);
       return ResultBottle(
         name: b.name.isEmpty ? t.text('brew.result.defaultName') : b.name,
         abv: abvText(b.resultAbv),
@@ -233,7 +248,7 @@ class _BrewScreenState extends State<BrewScreen> {
     }
     if (step == 5 && path == BrewPath.takju && b.stirs > 0) color = ArtColors.takju;
     if (step == 5 && path == BrewPath.yakju && b.progress[HoldKind.settle]! > 0.2) color = ArtColors.clearing;
-    if (step >= 6 && path != null) color = _pathColor[path]!;
+    if (step >= 6 && path != null) color = pathColor(path);
     final steaming = b.holding[HoldKind.steam]!;
 
     return Jar(
@@ -402,7 +417,7 @@ class _BrewScreenState extends State<BrewScreen> {
                 onTap: () => b.choosePath(p),
                 title: t.text('brew.path.items.${p.name}.name'),
                 desc: t.text('brew.path.items.${p.name}.desc'),
-                swatch: _pathColor[p],
+                swatch: pathColor(p),
               ),
           ],
         );
@@ -486,7 +501,7 @@ class _BrewScreenState extends State<BrewScreen> {
         const SizedBox(height: 8),
         TextField(
           controller: _nameField,
-          maxLength: 12,
+          maxLength: nameMax,
           onChanged: b.setName,
           style: const TextStyle(fontSize: 18),
           decoration: InputDecoration(hintText: t.text('brew.result.defaultName'), counterText: ''),
@@ -526,6 +541,8 @@ class _BrewScreenState extends State<BrewScreen> {
           ],
         ),
         const SizedBox(height: 24),
+        _saveButton(t),
+        const SizedBox(height: 8),
         FilledButton(
           onPressed: () => Navigator.of(context).pop(true),
           style: const ButtonStyle(backgroundColor: WidgetStatePropertyAll(AppColors.dark)),
@@ -536,6 +553,52 @@ class _BrewScreenState extends State<BrewScreen> {
       ],
     );
   }
+
+  // ---------- 나의 도감 ----------
+  Widget _saveButton(Dict t) {
+    if (_saved == true) {
+      return FilledButton(onPressed: _openMyBrews, child: Text('✓ ${t.text('my.saved')}$dot${t.text('my.view')} →'));
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        FilledButton(onPressed: _saving ? null : () => _save(t), child: Text('+ ${t.text('my.save')}')),
+        if (_saved == false)
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: Text(t.text('my.saveErrorApp'), style: const TextStyle(fontSize: 14, color: AppColors.red)),
+          ),
+      ],
+    );
+  }
+
+  Future<void> _save(Dict t) async {
+    final b = _brew;
+    final myBrews = AppScope.of(context).myBrews;
+    setState(() => _saving = true);
+    final brew = makeBrew(
+      name: b.name,
+      defaultName: t.text('brew.result.defaultName'),
+      grain: b.grain!,
+      temp: b.temp,
+      days: b.days,
+      path: b.path!,
+      vessel: b.vessel!,
+      abv: b.resultAbv,
+      ml: b.path == BrewPath.distill ? distillMl(b.fraction) : null,
+      sour: b.sour,
+      now: DateTime.now().millisecondsSinceEpoch,
+      id: _newId(),
+    );
+    final ok = await myBrews.save(brew);
+    if (!mounted) return;
+    setState(() {
+      _saving = false;
+      _saved = ok;
+    });
+  }
+
+  void _openMyBrews() => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => MyBrewsScreen(onBrewAgain: _restart)));
 
   Widget _hold(HoldKind kind, String label, Duration time, {bool enabled = true}) => HoldButton(
     label: label,
@@ -720,3 +783,6 @@ class _Done extends StatelessWidget {
     );
   }
 }
+
+/// 저장할 술의 이름표(id). 겹치지만 않으면 되므로 시각 + 난수로 만듭니다(따로 라이브러리를 쓰지 않으려고).
+String _newId() => '${DateTime.now().microsecondsSinceEpoch.toRadixString(36)}-${Random().nextInt(1 << 32).toRadixString(36)}';
