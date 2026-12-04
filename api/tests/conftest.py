@@ -35,12 +35,13 @@ class FakeGemini:
         self.calls = []
         self.reply = "고소리술은 증류주예요."
         self.error = None
+        self.replies = []  # 값이 있으면 부를 때마다 차례로 하나씩 돌려줌
 
     def generate(self, system, messages):
         self.calls.append({"system": system, "messages": messages})
         if self.error:
             raise self.error
-        return self.reply
+        return self.replies.pop(0) if self.replies else self.reply
 
 
 @pytest.fixture

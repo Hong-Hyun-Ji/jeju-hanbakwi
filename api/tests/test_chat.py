@@ -40,6 +40,7 @@ def test_system_prompt_has_catalog_and_brand_facts(client, gemini):
 
 
 def test_language_is_passed_to_prompt(client, gemini):
+    gemini.reply = "Gosori-sul is a distilled spirit."  # 한글이 없는 답(있으면 다시 쓰기 시킴)
     ask(client, lang="en")
     assert "English" in gemini.calls[0]["system"]
     ask(client, lang="zh")
@@ -124,10 +125,45 @@ def test_liquor_line_uses_translated_fields_for_other_languages():
     base = LIQUORS[0]
     en = chat_service.liquor_line(base, "en")
     assert base["i18n"]["en"]["name"] in en and base["i18n"]["en"]["tasting_note"] in en
-    assert f"({base['name']})" in en  # 한국어 이름은 괄호로 덧붙임
+    assert base["name"] not in en and base["type"] not in en  # 한국어 이름 · 종류가 새지 않게
+    assert chat_service.TYPE_NAMES["en"][base["type"]] in en
     assert base["i18n"]["zh"]["area"] in chat_service.liquor_line(base, "zh")
     ko = chat_service.liquor_line(base, "ko")
     assert base["tasting_note"] in ko and base["i18n"]["en"]["name"] not in ko
+
+
+def test_non_korean_answer_with_hangul_is_rewritten_once(client, gemini):
+    gemini.replies = ["달콤한 술은 제주 전통주예요.", "I recommend a sweet fruit wine."]
+    response = ask(client, lang="en")
+    assert response.json() == {"reply": "I recommend a sweet fruit wine."}
+    assert len(gemini.calls) == 2
+    assert "한글을 한 글자도" in gemini.calls[1]["system"]  # 두 번째에는 다시 쓰라는 말이 붙음
+    assert "한글을 한 글자도" not in gemini.calls[0]["system"]
+
+
+def test_clean_non_korean_answer_is_not_retried(client, gemini):
+    gemini.reply = "这是蒸馏酒。"
+    assert ask(client, lang="zh").status_code == 200
+    assert len(gemini.calls) == 1
+
+
+def test_korean_answer_is_never_retried(client, gemini):
+    assert ask(client, lang="ko").status_code == 200  # 기본 답은 한글
+    assert len(gemini.calls) == 1
+
+
+def test_still_hangul_after_retry_returns_second_reply(client, gemini):
+    gemini.replies = ["제주", "제주 again"]
+    assert ask(client, lang="zh").json() == {"reply": "제주 again"}
+    assert len(gemini.calls) == 2  # 두 번까지만(무한 반복 없음)
+
+
+def test_address_is_given_in_the_answer_language_only(client, gemini):
+    gemini.reply = "ok"
+    ask(client, lang="zh")
+    assert "金宁路8街16号" in gemini.calls[0]["system"]
+    ask(client, lang="ko")
+    assert "金宁路" not in gemini.calls[1]["system"]
 
 
 def test_liquor_line_falls_back_to_korean_without_translation():
