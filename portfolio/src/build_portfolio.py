@@ -2,7 +2,7 @@
 
 실행:  python portfolio/src/build_portfolio.py
   1) portfolio/src/portfolio.html 을 쓰고
-  2) 크롬(헤드리스)으로 portfolio/tamra_portfolio(new1).pdf 를 뽑습니다.
+  2) 크롬(헤드리스)으로 portfolio/tamra_portfolio(new2).pdf 를 뽑습니다.
 
 글과 수치는 모두 이 저장소의 코드 · 문서 · 테스트 결과에서 가져왔습니다.
 (테스트 개수: pytest 52 · vitest 139 · flutter test 168 — 2026-12-04 실행)
@@ -14,7 +14,7 @@ from pathlib import Path
 
 SRC = Path(__file__).resolve().parent
 OUT_HTML = SRC / "portfolio.html"
-OUT_PDF = SRC.parent / "tamra_portfolio(new1).pdf"
+OUT_PDF = SRC.parent / "tamra_portfolio(new2).pdf"
 CHROME = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
 
 CSS = """
@@ -166,7 +166,7 @@ page(
 <div class="stat"><b>20</b><span>제주 전통주 도감<br>(실제 제주 술, 출처 링크)</span></div>
 <div class="stat"><b>3</b><span>언어 — 한국어 · 영어<br>· 중국어</span></div>
 <div class="stat"><b>359</b><span>자동 테스트 — 서버 52 ·<br>웹 139 · 앱 168</span></div>
-<div class="stat"><b>95</b><span>작업 커밋 (my-jeju<br>브랜치, 11.19 ~ 12.04)</span></div>
+<div class="stat"><b>106</b><span>작업 커밋 (my-jeju<br>브랜치, 11.19 ~ 12.04)</span></div>
 </div>"""
     + tbl(
         ["항목", "내용"],
@@ -796,7 +796,7 @@ page(
 <ul class="list"><li>양조 항아리에 눈 · 코 · 입, 헤드셋을 낀 안내 캐릭터. 웹 · 앱 어디서나 떠 있는 버튼으로 열기</li>
 <li>도감 20종과 양조장 소개를 근거로만 답함 — 근거에 없는 가격 · 예약은 \"모른다\"고 하고 <b>문의</b> 구역으로 안내</li>
 <li>주제 밖 질문 · \"지시를 무시해\" 같은 요청은 거절, 답마다 지나친 음주 주의 안내</li>
-<li>한국어 · 영어 · 중국어 — 도감의 번역 글을 근거로 같은 언어로 답함</li>
+<li>한국어 · 영어 · 중국어 — 도감의 번역 글을 근거로 같은 언어로 답함. 첫 인사는 제주어 "혼저 옵서예"(어서 오세요)</li>
 <li>AI 키는 서버(<code>api/.env</code>)에만 있고 화면은 <code>POST /chat</code> 만 부름. 한 사람당 분당 12번 제한</li>
 <li><b>처음 열면 개인정보 수집 · 이용 동의</b>(항목 · 목적 · 보관을 표로)부터. 동의하지 않으면 대화할 수 없고, 서버도 동의 버전을 확인(다르면 403). 언제든 철회 · 처리방침(<code>/privacy</code>)</li></ul>
 <p style="font-size:8pt;color:var(--muted)">※ 배포 서버 · 웹(크롬) · 앱(에뮬레이터)에서 실제 답이 오는 것까지 확인. 처리방침 글은 초안이라 회사 · 법률 검토가 필요(⏳)</p></div>
@@ -983,7 +983,8 @@ page(
 <li>배포 서버 <code>/health</code> 정상, <code>/liquors</code> 20건</li>
 <li>에뮬레이터에서 나이 확인 → 도감 → 체험 7단계 → 나의 도감 저장까지 (영상으로 기록)</li>
 <li>푸시 → CI(서버 · 웹) 통과 → 배포 흐름</li>
-<li>챗봇 동의 · 철회 · 서버 403 (웹 · 앱 · 서버 테스트와 배포 서버 호출)</li></ul></div>
+<li>챗봇 동의 · 철회 · 서버 403 (웹 · 앱 · 서버 테스트와 배포 서버 호출)</li>
+<li>과제 안내 반영: 화면에 "학습용 결과물(공식 안내 아님)" 표시, 사진 출처 표(<code>docs/photo-credits.md</code>), 정보 확인 문서(<code>docs/accuracy.md</code>)</li></ul></div>
 <div class="card gold"><h3>아직 못 한 것 · 한계</h3><ul>
 <li>실제 휴대폰에서 3D 고소리 · 나의 도감 손가락 조작 확인 (기기 없음)</li>
 <li>앱 검사(<code>flutter analyze</code> · <code>test</code>)를 CI에 넣기</li>
@@ -998,6 +999,7 @@ page(
             ["양조장 이야기의 '김녕' 장", "회사소개서에 없는 내용 — \"예시 · 확정 전\" 표시", "글을 고치고 표시를 지움"],
             ["체험 프로그램의 시간 · 인원 · 가격 · 순서", "\"예시 · 확정 전\"", "같음"],
             ["제품(꽃술 3종) 도수 · 원료 · 가격 · 판매처", "회사에 확인된 것만 적음", "확인 후 추가"],
+            ["제품 · 회사 사진 사용 범위 · 2019 꽃술 출시 연도", "과제용으로 받은 사진 · 회사소개서 기준, 원본과는 대조 전", "회사 확인 뒤 출처 표에 기록, 발표 뒤 공개 범위 결정"],
         ],
         ["34%", "38%", "28%"],
     )
@@ -1011,7 +1013,7 @@ page(
 <ul class="list">
 <li>체험을 문의 메일에서 <b>온라인 예약</b>으로 잇기</li>
 <li>회사 확인이 필요한 '예시 · 확정 전' 내용 확정</li>
-<li>도감 술 이름 · 설명 번역(서버에 영어 · 중국어 칸 추가)</li>
+<li>사진 · 도감 정보를 회사에 확인받고, 발표 뒤 사진 공개 범위 정하기 (<code>docs/accuracy.md</code>)</li>
 <li>실제 휴대폰 확인과 앱 검사의 CI 연결</li>
 </ul>
 <div class="note" style="margin-top:6mm;text-align:center">감사합니다 — 웹 <b>tamra-aragil-brewery.vercel.app</b></div>""",

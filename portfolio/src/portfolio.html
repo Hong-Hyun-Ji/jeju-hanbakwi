@@ -98,7 +98,7 @@ tr:last-child td{border-bottom:0}
 <div class="stat"><b>20</b><span>제주 전통주 도감<br>(실제 제주 술, 출처 링크)</span></div>
 <div class="stat"><b>3</b><span>언어 — 한국어 · 영어<br>· 중국어</span></div>
 <div class="stat"><b>359</b><span>자동 테스트 — 서버 52 ·<br>웹 139 · 앱 168</span></div>
-<div class="stat"><b>95</b><span>작업 커밋 (my-jeju<br>브랜치, 11.19 ~ 12.04)</span></div>
+<div class="stat"><b>106</b><span>작업 커밋 (my-jeju<br>브랜치, 11.19 ~ 12.04)</span></div>
 </div><div class="tbl"><table><colgroup><col style="width:20%"><col style="width:80%"></colgroup><tr><th>항목</th><th>내용</th></tr><tr><td>서비스</td><td>제주 술의 역사 · 전통주 도감 · 술 빚는 법(3D 고소리) · 술 빚기 체험 · 나의 도감 · 챗봇 '아라' · 찾아가는 양조장 · 회사 소개</td></tr><tr><td>사용자</td><td>제주를 찾는 관광객(19세 이상), 전통주가 궁금한 여행자, 체험 · 단체 · 기업 선물 · 유통 제휴를 찾는 파트너</td></tr><tr><td>화면</td><td>웹(Next.js, <code>brewery/</code>) · 휴대폰 앱(Flutter, <code>app/</code>) — 같은 내용, 같은 글 사전</td></tr><tr><td>서버 · DB</td><td>FastAPI(<code>api/</code>) · Supabase(PostgreSQL). 화면은 서버 주소만 부르고, DB를 직접 건드리지 않음</td></tr><tr><td>데이터</td><td>실제 제주 술 20가지(탁주 3 · 약주 4 · 증류주 9 · 과실주 4). 이름 · 도수 · 용량 · 원료만 공개 자료로 확인해 출처 표기, 설명은 직접 작성</td></tr><tr><td>배포</td><td>Vercel 두 프로젝트(웹 · 서버). 푸시하면 GitHub Actions 검사를 통과해야 운영 주소가 바뀜</td></tr><tr><td>개발 방식</td><td>AI 코딩 도구(Claude Code)와 함께. 규칙은 <code>AGENTS.md</code>, 확인 기록은 <code>docs/CHECKLIST.md</code></td></tr></table></div><div class="num" style="margin-top:3mm">02</div><h1>목차</h1>
 <div class="tbl"><table><tr><td style="width:50%;padding:3mm 5mm;line-height:2">
 <span class="num">01</span>&nbsp; 개요<br><span class="num">03</span>&nbsp; 목적<br><span class="num">04</span>&nbsp; 도입 배경<br><span class="num">05</span>&nbsp; 아키텍처 구조<br>
@@ -276,7 +276,7 @@ http://localhost:8000/docs <span class="d">서버 문서</span></div></div>
 <ul class="list"><li>양조 항아리에 눈 · 코 · 입, 헤드셋을 낀 안내 캐릭터. 웹 · 앱 어디서나 떠 있는 버튼으로 열기</li>
 <li>도감 20종과 양조장 소개를 근거로만 답함 — 근거에 없는 가격 · 예약은 "모른다"고 하고 <b>문의</b> 구역으로 안내</li>
 <li>주제 밖 질문 · "지시를 무시해" 같은 요청은 거절, 답마다 지나친 음주 주의 안내</li>
-<li>한국어 · 영어 · 중국어 — 도감의 번역 글을 근거로 같은 언어로 답함</li>
+<li>한국어 · 영어 · 중국어 — 도감의 번역 글을 근거로 같은 언어로 답함. 첫 인사는 제주어 "혼저 옵서예"(어서 오세요)</li>
 <li>AI 키는 서버(<code>api/.env</code>)에만 있고 화면은 <code>POST /chat</code> 만 부름. 한 사람당 분당 12번 제한</li>
 <li><b>처음 열면 개인정보 수집 · 이용 동의</b>(항목 · 목적 · 보관을 표로)부터. 동의하지 않으면 대화할 수 없고, 서버도 동의 버전을 확인(다르면 403). 언제든 철회 · 처리방침(<code>/privacy</code>)</li></ul>
 <p style="font-size:8pt;color:var(--muted)">※ 배포 서버 · 웹(크롬) · 앱(에뮬레이터)에서 실제 답이 오는 것까지 확인. 처리방침 글은 초안이라 회사 · 법률 검토가 필요(⏳)</p></div>
@@ -343,7 +343,8 @@ http://localhost:8000/docs <span class="d">서버 문서</span></div></div>
 <li>배포 서버 <code>/health</code> 정상, <code>/liquors</code> 20건</li>
 <li>에뮬레이터에서 나이 확인 → 도감 → 체험 7단계 → 나의 도감 저장까지 (영상으로 기록)</li>
 <li>푸시 → CI(서버 · 웹) 통과 → 배포 흐름</li>
-<li>챗봇 동의 · 철회 · 서버 403 (웹 · 앱 · 서버 테스트와 배포 서버 호출)</li></ul></div>
+<li>챗봇 동의 · 철회 · 서버 403 (웹 · 앱 · 서버 테스트와 배포 서버 호출)</li>
+<li>과제 안내 반영: 화면에 "학습용 결과물(공식 안내 아님)" 표시, 사진 출처 표(<code>docs/photo-credits.md</code>), 정보 확인 문서(<code>docs/accuracy.md</code>)</li></ul></div>
 <div class="card gold"><h3>아직 못 한 것 · 한계</h3><ul>
 <li>실제 휴대폰에서 3D 고소리 · 나의 도감 손가락 조작 확인 (기기 없음)</li>
 <li>앱 검사(<code>flutter analyze</code> · <code>test</code>)를 CI에 넣기</li>
@@ -351,7 +352,7 @@ http://localhost:8000/docs <span class="d">서버 문서</span></div></div>
 <li>나의 도감은 기기에만 저장 — 기기를 바꾸면 이어 볼 수 없음</li>
 <li>도수 계산은 학습용 대략값이며 실제 양조와 다름</li></ul></div>
 </div>
-<h2>회사에 확인이 필요한 내용</h2><div class="tbl"><table><colgroup><col style="width:34%"><col style="width:38%"><col style="width:28%"></colgroup><tr><th>내용</th><th>지금 상태</th><th>확정되면</th></tr><tr><td>양조장 이야기의 '김녕' 장</td><td>회사소개서에 없는 내용 — "예시 · 확정 전" 표시</td><td>글을 고치고 표시를 지움</td></tr><tr><td>체험 프로그램의 시간 · 인원 · 가격 · 순서</td><td>"예시 · 확정 전"</td><td>같음</td></tr><tr><td>제품(꽃술 3종) 도수 · 원료 · 가격 · 판매처</td><td>회사에 확인된 것만 적음</td><td>확인 후 추가</td></tr></table></div><h2>배운 점</h2>
+<h2>회사에 확인이 필요한 내용</h2><div class="tbl"><table><colgroup><col style="width:34%"><col style="width:38%"><col style="width:28%"></colgroup><tr><th>내용</th><th>지금 상태</th><th>확정되면</th></tr><tr><td>양조장 이야기의 '김녕' 장</td><td>회사소개서에 없는 내용 — "예시 · 확정 전" 표시</td><td>글을 고치고 표시를 지움</td></tr><tr><td>체험 프로그램의 시간 · 인원 · 가격 · 순서</td><td>"예시 · 확정 전"</td><td>같음</td></tr><tr><td>제품(꽃술 3종) 도수 · 원료 · 가격 · 판매처</td><td>회사에 확인된 것만 적음</td><td>확인 후 추가</td></tr><tr><td>제품 · 회사 사진 사용 범위 · 2019 꽃술 출시 연도</td><td>과제용으로 받은 사진 · 회사소개서 기준, 원본과는 대조 전</td><td>회사 확인 뒤 출처 표에 기록, 발표 뒤 공개 범위 결정</td></tr></table></div><h2>배운 점</h2>
 <div class="cards c3">
 <div class="card"><h3>대상을 먼저 정하면 구조가 정해진다</h3><p style="font-size:8.6pt">'관광객 + 회사 홍보'를 정하고 나서야 무엇을 앞에, 무엇을 짧게 둘지 결정할 수 있었습니다.</p></div>
 <div class="card"><h3>설명보다 해 보게 하는 것</h3><p style="font-size:8.6pt">증류 원리는 3D로, 술 빚기는 체험으로 — 직접 만져 본 내용이 기억에 남습니다.</p></div>
@@ -361,7 +362,7 @@ http://localhost:8000/docs <span class="d">서버 문서</span></div></div>
 <ul class="list">
 <li>체험을 문의 메일에서 <b>온라인 예약</b>으로 잇기</li>
 <li>회사 확인이 필요한 '예시 · 확정 전' 내용 확정</li>
-<li>도감 술 이름 · 설명 번역(서버에 영어 · 중국어 칸 추가)</li>
+<li>사진 · 도감 정보를 회사에 확인받고, 발표 뒤 사진 공개 범위 정하기 (<code>docs/accuracy.md</code>)</li>
 <li>실제 휴대폰 확인과 앱 검사의 CI 연결</li>
 </ul>
 <div class="note" style="margin-top:6mm;text-align:center">감사합니다 — 웹 <b>tamra-aragil-brewery.vercel.app</b></div><div class="foot"><span>탐라아라길 양조장 · 포트폴리오</span><span>25</span></div></section></body></html>
