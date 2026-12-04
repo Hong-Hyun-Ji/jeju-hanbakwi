@@ -1,108 +1,218 @@
-# 제주 한 바퀴
+# 탐라아라길 양조장 — 제주 술 이야기
 
-> **이 브랜치는 2일차 수업이 끝난 상태입니다.** 오늘까지 만든 것: 웹(홈·탐색·상세 — 임시 데이터 `web/src/lib/sample-spots.json` 12건으로 동작), DB 테이블(`supabase/migrations`)과 임시 데이터 `supabase/seed_step2.sql`, 서버의 첫 API(`/health`·`/meta`·`/spots`·`/spots/{id}`) / 다음 날 만드는 것: 외부 데이터 가공·적재(`transform.py`, `tools/sync_spots.py`), 날씨와 지도, 웹과 서버 연결 — [API 명세](docs/api.md)에는 있어도 이 브랜치의 서버에는 아직 없는 주소(`/weather`, `/photos`, `/status`, 검색·필터 인자 등)가 있습니다 / 완성본은 main 브랜치.
+제주 구좌읍 김녕의 양조장 **탐라아라길**과 제주 전통주를 관광객에게 알리는 소개 웹 · 앱.
+제주 술의 역사, 실제 제주 술 20가지 도감, 술 빚는 법(3D 고소리), 손으로 해 보는 **술 빚기 체험**, 내가 빚은 술을 모으는 **나의 도감**을 한국어 · 영어 · 중국어로 보여 줍니다.
 
-취향에 맞는 제주 관광지를 찾아보는 여행 서비스.
-화면이 **서버를 거쳐 DB** 를 쓰는 구조를 처음부터 끝까지 따라 만들어 보는 수업용 샘플입니다.
+수업 샘플 "제주 한 바퀴"(웹 · 앱 → 서버 → DB 구조)를 바탕으로, 주제를 양조장 소개로 바꿔 만들었습니다.
 
 ```
-[web  Next.js] ─(3일차에 연결)→ [api  FastAPI] ───→ Supabase (PostgreSQL)
-     └ 지금은 임시 데이터(sample-spots.json)로 동작
+[brewery  Next.js] ─┐
+                    ├─→ [api  FastAPI] ───→ Supabase (PostgreSQL)
+[app      Flutter] ─┘        └ GET /liquors  실제 제주 술 20가지
+
+[supabase/build_liquors.py]  jeju_liquors.json → seed_liquors.sql (DB 에 넣을 SQL 만들기)
 ```
+
+## 목차
+
+1. [제출물 — 포트폴리오 · 영상 · 배포 주소 · QR](#1-제출물--포트폴리오--영상--배포-주소--qr)
+2. [무엇을 만들었나](#2-무엇을-만들었나)
+3. [폴더 구조](#3-폴더-구조)
+4. [지키는 규칙](#4-지키는-규칙)
+5. [다시 열었을 때 실행하기 (튜토리얼)](#5-다시-열었을-때-실행하기-튜토리얼)
+6. [고친 뒤 검사 · 배포](#6-고친-뒤-검사--배포)
+7. [막힐 때](#7-막힐-때)
+8. [문서](#8-문서)
+
+## 1. 제출물 — 포트폴리오 · 영상 · 배포 주소 · QR
+
+파일은 모두 [portfolio/](portfolio/README.md) 폴더에 있습니다.
+
+| 번호 | 무엇 | 어디 |
+|---|---|---|
+| 1 | 포트폴리오 PPT (24장) | [portfolio/tamra_portfolio.pptx](portfolio/tamra_portfolio.pptx) · 같은 내용 PDF [portfolio/tamra_portfolio.pdf](portfolio/tamra_portfolio.pdf) |
+| 2 | 기능 소개 영상 (안드로이드 앱 화면 녹화 2분 32초, 소리 없음) | [portfolio/tamra_demo.mp4](portfolio/tamra_demo.mp4) |
+| 3 | Vercel 배포 주소 | 웹 <https://tamra-aragil-brewery.vercel.app> · 서버 <https://tamra-aragil-api.vercel.app/docs> |
+| 4 | 배포 주소 QR 코드 (웹으로 갑니다) | [portfolio/qr_web.png](portfolio/qr_web.png) |
+
+<img src="portfolio/qr_web.png" alt="탐라아라길 양조장 웹으로 가는 QR 코드" width="180">
+
+영상 순서: 나이 확인 → 첫 화면 → 메뉴로 '역사' · '빚는 법' · '도감' 이동 → 나의 도감(비어 있음) → 술 빚기 체험(쌀 → 꾹 눌러 찌기 → 누룩 세 번 → 발효 → 탁주로 거르기 → 바로 병에) → 이름 짓고 나의 도감에 담기.
+
+## 2. 무엇을 만들었나
+
+| 기능 | 웹 | 앱 | 내용 |
+|---|---|---|---|
+| 나이 확인 | ✅ | ✅ | 처음 들어오면 "19세 이상입니까?" — 술을 알리는 페이지라서 |
+| 한 화면 소개 | ✅ | ✅ | 역사 · 양조장 · 회사 · 제품(꽃술 3종) · 빚는 법 · 체험 · 연혁 · 문의. 위 메뉴를 누르면 그 구역으로 |
+| 세 언어 | ✅ `/` `/en` `/zh` | ✅ | 글은 웹 사전(`brewery/src/lib/dict`)을 앱이 그대로 가져다 씀 |
+| 제주 술 이야기 | ✅ | ✅ | 여섯 장짜리 팸플릿 + 퀴즈 카드, 장마다 출처 링크 |
+| 전통주 도감 | ✅ | ✅ | 서버 `GET /liquors` 에서 실제 제주 술 20가지. 종류 탭(탁주 · 약주 · 증류주 · 과실주) |
+| 3D 고소리 | ✅ 3D | ✅ 단면 그림 | 소줏고리 안에서 술이 내려오는 모습 |
+| 술 빚기 체험 | ✅ `/brew` | ✅ | 곡식 → 찌기 → 누룩 → 발효 → 거르기/떠내기/내리기 → 숙성 → 이름 짓기. 도수 계산은 학습용 대략값 |
+| 나의 도감 | ✅ `/my` | ✅ | 체험에서 빚은 술을 이 기기에만 모아 보기(최대 30병, 로그인 없음) |
+
+## 3. 폴더 구조
 
 | 폴더 | 내용 |
 |---|---|
-| `web/` | 웹 화면 (Next.js, Tailwind) |
-| `api/` | 서버 (FastAPI) · 테스트 |
-| `supabase/` | DB 테이블 정의 (SQL) |
+| `brewery/` | **양조장 웹** (Next.js · 포트 3001) — 이 프로젝트의 웹 화면 |
+| `app/` | **양조장 앱** (Flutter — 안드로이드 · 크롬) |
+| `api/` | 서버 (FastAPI · 포트 8000) — `/health`, `/liquors` 와 수업 샘플의 `/meta`, `/spots` |
+| `supabase/` | DB 테이블 정의(`migrations/`)와 전통주 데이터(`jeju_liquors.json` → `seed_liquors.sql`) |
+| `portfolio/` | 제출물 (PPT · PDF · 영상 · QR) |
 | `docs/` | 문서 (아래 "문서" 표) |
-| `dev/` | (강사용) Docker 로 띄우는 로컬 DB |
+| `web/`, `dev/` | 수업 샘플 "제주 한 바퀴" 웹과 로컬 DB(Docker). 참고용으로 남겨 둠 |
 
-## 문서
+## 4. 지키는 규칙
 
-| 문서 | 내용 |
-|---|---|
-| [구조와 설계](docs/architecture.md) | 층 나누기, 쓰인 설계 패턴, 자료가 흐르는 길, 테스트 전략 |
-| [API 명세](docs/api.md) | 서버 주소와 응답 모양 (웹·앱이 함께 쓰는 약속) |
-| [화면·디자인 기준](docs/design.md) | 디자인 토큰, 화면 구성 |
-| [배포 안내](docs/deploy.md) | Supabase + Vercel 무료 등급에 올리는 순서 |
-| [운영과 수정](docs/operations.md) | 올린 뒤 살펴보기, 데이터 바꾸기, "이걸 바꾸려면 어디를", 사고 대응 |
-| [일차별 브랜치](docs/steps.md) | `step-1` ~ `step-6` 쓰는 방법 |
-| [체크리스트](docs/CHECKLIST.md) | 무엇을 확인했고 무엇이 남았는지 |
-| [코드 분석 기록](docs/code-analysis-2026-11-20.md) | 고친 것, 보류·기각한 것과 이유 |
-| [사진 출처](docs/photo-credits.md) | 샘플 사진의 저작자와 라이선스 |
+자세한 것은 [AGENTS.md](AGENTS.md).
 
-## 일차별 브랜치
+1. 화면(brewery, app)은 DB 를 직접 부르지 않고 **반드시 서버(api)를 거칩니다.**
+2. **비밀 키는 `api/.env` 에만** 둡니다. `.env`, `.env.local`, `app/env.json` 은 git 에 올라가지 않습니다. 새 변수는 `*.example` 파일에 **이름만** 적습니다.
+3. 도수 · 원료 · 가격은 공개 자료나 회사에 확인한 것만 적고, 확인 안 된 내용에는 "예시 · 확정 전" 표시를 붙입니다.
+4. 술을 알리는 화면에는 음주 경고 문구를 남겨 둡니다.
+5. 기능 하나마다 테스트 → 실제 실행 → 화면 확인 뒤에 커밋하고, [체크리스트](docs/CHECKLIST.md)에 적습니다.
 
-`main` 은 완성본이고, `step-1` ~ `step-6` 은 각 일차 수업이 끝났을 때의 상태입니다. 전날 다 못 끝냈으면 그날 브랜치에서 다시 시작할 수 있습니다. 쓰는 방법은 [docs/steps.md](docs/steps.md).
+## 5. 다시 열었을 때 실행하기 (튜토리얼)
 
-| 브랜치 | 그날까지 있는 것 |
-|---|---|
-| `step-1` | Next.js 첫 화면 한 장 |
-| `step-2` | 홈·탐색·상세(임시 데이터), DB 테이블, 서버 첫 API |
-| `step-3` | 외부 데이터 가공·적재, 날씨, 웹과 서버 연결 |
-| `step-4` | 구글 로그인, 찜 |
-| `step-5` | AI 일정, 일정 저장, 앱 홈·탐색·상세 |
-| `step-6` | 앱 로그인·찜·AI 플래너 (= `main`) |
+준비물: Git · Node.js 22 이상 · Python 3.12 · Flutter 3.35 이상(앱을 켤 때만) · Android Studio(에뮬레이터를 쓸 때만)
 
-## 지키는 규칙
+> **가장 빠르게 보기만 하려면**: 설치 없이 <https://tamra-aragil-brewery.vercel.app> 을 열거나 위 QR 을 휴대폰으로 찍습니다.
 
-1. 화면(web)은 DB 를 직접 부르지 않고 **반드시 서버(api)를 거칩니다.** (지금은 임시 데이터를 쓰고, 3일차에 서버와 연결합니다)
-2. **비밀 키는 `api/.env` 에만** 둡니다. `.env` 파일은 git 에 올라가지 않습니다.
+### 5-0. 코드 받기
 
-## 처음 실행하기
+```bash
+git clone https://github.com/Hong-Hyun-Ji/jeju-hanbakwi.git
+cd jeju-hanbakwi
+git checkout my-jeju          # 양조장 작업은 이 브랜치에 있습니다
+```
 
-준비물: Node.js 22 이상 · Python 3.12 이상 · Supabase 프로젝트
-폴더는 `C:\work\jeju-hanbakwi` 처럼 **영문 경로**에 두세요.
+폴더는 `C:\work\jeju\jeju-hanbakwi` 처럼 **영문 경로**에 두세요(한글 경로에서는 Flutter 빌드가 실패할 수 있습니다). 이미 받아 두었다면 `git pull` 만 합니다.
 
-### 1. DB 만들기
+### 5-1. DB (처음 한 번만)
 
-Supabase 대시보드 > SQL Editor 에 [`supabase/migrations/`](supabase/migrations) 의 SQL 파일을 **번호 순서대로**(001 → 002) 붙여 넣고 실행합니다. 이어서 [`supabase/seed_step2.sql`](supabase/seed_step2.sql) 을 실행하면 임시 관광지 12건이 들어갑니다.
+Supabase 대시보드 > SQL Editor 에서 차례로 실행합니다. 이미 배포에 쓰는 DB 가 있으면 건너뜁니다.
 
-### 2. 서버 (api)
+1. [`supabase/migrations/`](supabase/migrations) 의 SQL 을 **번호 순서대로** (001 → 002 → 003 → 004)
+2. [`supabase/seed_liquors.sql`](supabase/seed_liquors.sql) — 제주 술 20가지
+
+술을 더하거나 고칠 때는 `supabase/jeju_liquors.json` 을 고친 뒤 `python supabase/build_liquors.py` 로 SQL 을 다시 만들고 2번을 다시 실행합니다.
+
+### 5-2. 서버 (api) — 터미널 ①
 
 ```bash
 cd api
-python -m venv .venv
-.venv\Scripts\activate            # macOS·Linux: source .venv/bin/activate
-pip install -r requirements-dev.txt
-copy .env.example .env            # 그다음 .env 를 열어 값을 채웁니다
-uvicorn main:app --reload
+python -m venv .venv                # 처음 한 번만
+.venv\Scripts\activate              # macOS · Linux: source .venv/bin/activate
+pip install -r requirements-dev.txt # 처음 한 번만
+copy .env.example .env              # 처음 한 번만. 그다음 .env 를 열어 값을 채웁니다
+uvicorn main:app --reload --port 8000
 ```
 
-`http://localhost:8000/docs` 에서 주소를 직접 눌러 볼 수 있습니다. 테스트는 `pytest`.
+`.env` 에 채울 이름: `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`(Supabase > Project Settings > API 의 service_role 키), `ALLOWED_ORIGINS`(서버를 부를 수 있는 웹 주소, 쉼표로 구분. 로컬 양조장 웹은 `http://localhost:3001` 을 꼭 넣습니다 — 비워 두면 수업 샘플의 3000 만 허락됩니다). **키 값은 다른 곳에 적거나 올리지 않습니다.**
 
-### 3. 웹 (web)
+확인: <http://localhost:8000/health> 가 `{"status":"ok"}`, <http://localhost:8000/docs> 에서 `GET /liquors` 를 눌러 `"total": 20` 이 오면 성공입니다.
+
+### 5-3. 웹 (brewery) — 터미널 ②
 
 ```bash
-cd web
-npm install
+cd brewery
+npm install                          # 처음 한 번만
+copy .env.local.example .env.local   # 처음 한 번만. 비워 두면 http://localhost:8000 을 부릅니다
 npm run dev
 ```
 
-`http://localhost:3000`
+<http://localhost:3001> 을 엽니다. "19세 이상입니까?" 에 "예" → 첫 화면. 도감에 술 카드가 보이면 서버와 연결된 것입니다.
+서버 없이 배포 서버에 붙이려면 `.env.local` 에 `NEXT_PUBLIC_API_URL=https://tamra-aragil-api.vercel.app` 을 넣습니다(공개 주소라 괜찮습니다).
 
-## VS Code 에서 작업하기
+### 5-4. 앱 (app) — 터미널 ③
 
-1. VS Code 에서 **이 저장소 폴더 하나**를 엽니다. (`파일 > 폴더 열기`) 오른쪽 아래에 뜨는 "권장 확장 설치"를 누릅니다.
-2. `Ctrl+Shift+P` → `Tasks: Run Task` 에서 고릅니다.
+```bash
+cd app
+flutter pub get
+copy env.example.json env.json       # 처음 한 번만
 
-| 작업 | 하는 일 |
+# 크롬으로 (가장 빠름)
+flutter run -d chrome --dart-define=API_URL=http://localhost:8000
+
+# 안드로이드 에뮬레이터로
+flutter emulators                                   # 만들어 둔 에뮬레이터 이름 보기
+flutter emulators --launch Medium_Phone_API_37.0    # 위 목록의 이름으로
+flutter devices                                     # emulator-5554 가 보이면 준비 끝
+flutter run --dart-define-from-file=env.json
+```
+
+`env.json` 의 `API_URL`:
+
+| 어디서 켜나 | `API_URL` |
 |---|---|
-| 서버 + 웹 함께 실행 | 터미널 두 개에 서버(8000)와 웹(3000)을 띄움 |
-| 검사: 서버 테스트 / 웹 | 고친 뒤 깨진 곳이 없는지 확인 |
+| 안드로이드 에뮬레이터 | `http://10.0.2.2:8000` (에뮬레이터 안에서 본 내 PC — 기본값) |
+| 크롬 | `http://localhost:8000` |
+| 진짜 휴대폰 · 서버를 켜지 않을 때 | `https://tamra-aragil-api.vercel.app` (배포 서버) |
 
-3. 로컬에서 확인하는 주소: 웹 `http://localhost:3000` · 서버 `http://localhost:8000/docs`
+실행 중 `r` 다시 그리기 · `R` 처음부터 · `q` 끝내기. 에뮬레이터는 Android Studio > Device Manager 에서 한 번만 만들어 둡니다. 더 자세한 것은 [app/README.md](app/README.md).
 
-## 내 주제로 바꾸기 — 두 가지만
+### 매일 다시 켜는 순서 (요약)
 
-| 바꾸는 것 | 고치는 파일 |
+```bash
+# ① 서버
+cd api && .venv\Scripts\activate && uvicorn main:app --reload --port 8000
+# ② 웹
+cd brewery && npm run dev                 # → http://localhost:3001
+# ③ 앱 (필요할 때)
+cd app && flutter run --dart-define-from-file=env.json
+```
+
+## 6. 고친 뒤 검사 · 배포
+
+| 어디 | 검사 명령 |
 |---|---|
-| ① 데이터 | `api/constants.py`(테마 목록) · `web/src/lib/sample-spots.json`(임시 관광지) · `supabase/seed_step2.sql` |
-| ② 브랜드 | `web/src/lib/brand.ts` · `web/src/app/globals.css`(색) |
+| 서버 `api/` | `pytest` |
+| 웹 `brewery/` | `npm run lint` · `npx tsc --noEmit` · `npm test` · `npm run build` |
+| 앱 `app/` | `flutter analyze` · `flutter test` |
 
-더 많은 "이걸 바꾸려면 어디를"은 [운영과 수정](docs/operations.md)에, 올리는 방법은 [배포 안내](docs/deploy.md)에 있습니다.
+웹 글을 고쳤으면 앱에도 옮깁니다: 저장소 루트에서 `node app/tool/export_dict.mjs` → `flutter test`.
+
+**배포**: `my-jeju` 브랜치에 푸시하면
+
+1. GitHub Actions(`.github/workflows/ci.yml`)가 서버 `pytest` 와 웹 `lint · tsc · test · build` 를 돌리고,
+2. 통과하면 Vercel 이 운영 주소를 새 버전으로 바꿉니다. 실패하면 운영 주소는 이전 버전 그대로입니다.
+
+| Vercel 프로젝트 | 보는 폴더 | 환경변수 (이름만) |
+|---|---|---|
+| `tamra-aragil-brewery` | `brewery/` | `NEXT_PUBLIC_API_URL` |
+| `tamra-aragil-api` | `api/` | `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `ALLOWED_ORIGINS` |
+
+환경변수를 바꾼 뒤에는 Vercel > Deployments > **Redeploy** 를 눌러야 반영됩니다. 자세한 것은 [brewery/README.md](brewery/README.md#배포)와 [배포 안내](docs/deploy.md).
+
+## 7. 막힐 때
+
+| 증상 | 해결 |
+|---|---|
+| 웹 · 앱의 도감 자리에 "다시 시도" | 서버(5-2)가 꺼져 있거나 주소가 틀림. 나머지 화면은 그대로 보이는 게 정상 |
+| 웹에서 서버를 부를 때 CORS 오류 | `api/.env` 의 `ALLOWED_ORIGINS` 에 웹 주소(`http://localhost:3001`)가 있는지 확인 후 서버 다시 켜기 |
+| 포트가 이미 쓰는 중 | 전에 켠 서버 · 웹 터미널을 닫거나 `--port` 를 바꿈 |
+| 앱 첫 빌드에서 NDK 내려받기 실패 | `%LOCALAPPDATA%\Android\Sdk\cmdline-tools\latest\bin\android.exe sdk install ndk/28.2.13676358` 로 직접 설치(한 번만) |
+| 에뮬레이터 창이 떴다가 바로 꺼짐 | 저장된 상태 없이 새로 부팅: `%LOCALAPPDATA%\Android\Sdk\emulator\emulator -avd Medium_Phone_API_37.0 -no-snapshot-load` |
+
+## 8. 문서
+
+| 문서 | 내용 |
+|---|---|
+| [양조장 웹 안내](brewery/README.md) | 구역 순서, 세 언어, 실행 · 배포, "이걸 바꾸려면 어디를" |
+| [양조장 앱 안내](app/README.md) | 실행, `env.json`, 폴더 안내, 웹과 글 맞추기 |
+| [API 명세](docs/api.md) | 서버 주소와 응답 모양 (웹 · 앱이 함께 쓰는 약속) |
+| [구조와 설계](docs/architecture.md) | 층 나누기(routers → services → repo), 자료가 흐르는 길 |
+| [화면 · 디자인 기준](docs/design.md) | 색 · 모서리 · 글꼴 토큰 |
+| [배포 안내](docs/deploy.md) | Supabase + Vercel 무료 등급에 올리는 순서 |
+| [운영과 수정](docs/operations.md) | 올린 뒤 살펴보기, 데이터 바꾸기 |
+| [체크리스트](docs/CHECKLIST.md) | 무엇을 확인했고(✅) 무엇이 남았는지(⏳) |
 
 ## 쓰는 외부 서비스 (모두 무료 등급)
 
-Supabase · Vercel
+Supabase(DB) · Vercel(웹 · 서버 배포) · GitHub Actions(자동 검사).
+도감의 술 정보는 공개 자료에서 확인해 카드마다 출처를 링크했고, 제품 사진 대신 직접 그린 병 그림을 씁니다.
+
+> 학습용 결과물입니다. 회사 내용은 "탐라아라길 양조장 회사소개서(2026)"를 바탕으로 했습니다.
+> 지나친 음주는 건강을 해칩니다. 술은 만 19세부터 살 수 있습니다.

@@ -1,0 +1,24 @@
+# 제출물 — 탐라아라길 양조장
+
+| 파일 | 내용 |
+|---|---|
+| [tamra_portfolio.pptx](tamra_portfolio.pptx) | 포트폴리오 24장 — 주제 · 기획, 만들며 부딪힌 문제와 푼 방법, 구조, 기능, 검사 · 배포, 회고 |
+| [tamra_portfolio.pdf](tamra_portfolio.pdf) | 위 PPT 를 PowerPoint 로 내보낸 PDF (24쪽) |
+| [tamra_demo.mp4](tamra_demo.mp4) | 기능 소개 영상 2분 32초 — 안드로이드 에뮬레이터에서 배포 서버에 붙은 앱을 녹화 (소리 없음) |
+| [qr_web.png](qr_web.png) | 배포한 웹 <https://tamra-aragil-brewery.vercel.app> 으로 가는 QR 코드 |
+
+<img src="qr_web.png" alt="탐라아라길 양조장 웹으로 가는 QR 코드" width="180">
+
+## 영상 순서
+
+1. 앱을 처음 켜면 "19세 이상입니까?" → 예
+2. 첫 화면을 내려 보고, 위 메뉴로 '역사' · '빚는 법' · '도감' 이동
+3. 도감 아래 "나의 도감 보기" → 아직 빈 도감 → "술 빚기 체험하기"
+4. 쌀 고르기 → 꾹 눌러 찌기 → 누룩 세 번 뿌리기 → 발효 → 탁주로 거르기(다섯 번 젓기) → 바로 병에
+5. 완성 화면(도수 · 비슷한 실제 제주 술) → "나의 도감에 담기"
+
+## 다시 만드는 방법
+
+- QR: `python -c "import qrcode; qrcode.make('https://tamra-aragil-brewery.vercel.app').save('portfolio/qr_web.png')"` (`pip install qrcode[pil]`)
+- 영상: 에뮬레이터에 앱을 설치하고 `adb shell screenrecord /sdcard/demo.mp4` 로 녹화한 뒤 `adb pull /sdcard/demo.mp4`
+- PDF: PowerPoint 에서 pptx 를 열고 "다른 이름으로 저장 → PDF"
