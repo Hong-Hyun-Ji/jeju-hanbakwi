@@ -5,7 +5,7 @@
   2) 크롬(헤드리스)으로 portfolio/tamra_portfolio.pdf 를 뽑습니다.
 
 글과 수치는 모두 이 저장소의 코드 · 문서 · 테스트 결과에서 가져왔습니다.
-(테스트 개수: pytest 11 · vitest 111 · flutter test 127 — 2026-12-04 실행)
+(테스트 개수: pytest 41 · vitest 128 · flutter test 154 — 2026-12-04 실행)
 """
 
 import subprocess
@@ -165,13 +165,13 @@ page(
 <div class="cards c4">
 <div class="stat"><b>20</b><span>제주 전통주 도감<br>(실제 제주 술, 출처 링크)</span></div>
 <div class="stat"><b>3</b><span>언어 — 한국어 · 영어<br>· 중국어</span></div>
-<div class="stat"><b>249</b><span>자동 테스트 — 서버 11 ·<br>웹 111 · 앱 127</span></div>
+<div class="stat"><b>323</b><span>자동 테스트 — 서버 41 ·<br>웹 128 · 앱 154</span></div>
 <div class="stat"><b>46</b><span>작업 커밋 (my-jeju<br>브랜치, 11.20 ~ 12.04)</span></div>
 </div>"""
     + tbl(
         ["항목", "내용"],
         [
-            ["서비스", "제주 술의 역사 · 전통주 도감 · 술 빚는 법(3D 고소리) · 술 빚기 체험 · 나의 도감 · 찾아가는 양조장 · 회사 소개"],
+            ["서비스", "제주 술의 역사 · 전통주 도감 · 술 빚는 법(3D 고소리) · 술 빚기 체험 · 나의 도감 · 챗봇 '아라' · 찾아가는 양조장 · 회사 소개"],
             ["사용자", "제주를 찾는 관광객(19세 이상), 전통주가 궁금한 여행자, 체험 · 단체 · 기업 선물 · 유통 제휴를 찾는 파트너"],
             ["화면", "웹(Next.js, <code>brewery/</code>) · 휴대폰 앱(Flutter, <code>app/</code>) — 같은 내용, 같은 글 사전"],
             ["서버 · DB", "FastAPI(<code>api/</code>) · Supabase(PostgreSQL). 화면은 서버 주소만 부르고, DB를 직접 건드리지 않음"],
@@ -355,12 +355,12 @@ page(
 <div class="cards c2">
 <div class="panel"><h3>테스트 실행 결과 (2026-12-04)</h3>
 <div class="term"><span class="d">$ cd api &amp;&amp; python -m pytest -q</span>
-<span class="g">11 passed</span>
+<span class="g">41 passed</span>
 <span class="d">$ cd brewery &amp;&amp; npm test</span>
-<span class="g">Test Files  11 passed (11)
-Tests       111 passed (111)</span>
+<span class="g">Test Files  12 passed (12)
+Tests       128 passed (128)</span>
 <span class="d">$ cd app &amp;&amp; flutter test</span>
-<span class="g">+127: All tests passed!</span></div></div>
+<span class="g">+154: All tests passed!</span></div></div>
 <div class="panel"><h3>내 PC에서 켜는 순서</h3>
 <div class="term"><span class="d"># 저장소 폴더에서 더블클릭</span>
 start.bat   <span class="d">→ 로컬 DB · 서버 · 웹을 켜고 브라우저 열기</span>
@@ -504,6 +504,7 @@ page(
             ["F-10", "체험 프로그램 · 문의", "버튼", "클래스 · 스토리지 · 딜리버리 · 아카데미 · 공간 소개, 전화 · 메일 연결", "예약 · 문의", "웹 · 앱"],
             ["F-11", "상태 · 접근성", "기기 설정", "움직임 줄이기 → 3D · 애니메이션 정지, 서버 오류 시 \"다시 시도\"", "멈춘 그림 · 안내", "웹 · 앱"],
             ["F-12", "데이터 가공", "<code>jeju_liquors.json</code>", "SQL · 병 그림 생성, 여러 번 실행 가능", "<code>seed_liquors.sql</code>", "명령줄"],
+            ["F-13", "챗봇 '아라'", "질문 글 · 언어", "<code>POST /chat</code> → 도감 · 양조장 소개를 근거로 Gemini 가 답, 주제 밖 · 지시 무시 요청은 거절, 가격 · 예약은 문의로 안내", "<code>{ reply }</code>", "웹 · 앱"],
         ],
         ["7%", "13%", "17%", "35%", "16%", "12%"],
     ),
@@ -681,6 +682,7 @@ page(
             ["GET", "<code>/health</code>", "-", "<code>{ \"status\": \"ok\" }</code> — 배포 서비스가 켜져 있는지 보는 용도"],
             ["GET", "<code>/liquors</code>", "-", "제주 전통주 목록 (실제 제주 술, 사실 정보 + 출처)"],
             ["GET", "<code>/liquors/{id}</code>", "-", "전통주 하나 (없으면 404)"],
+            ["POST", "<code>/chat</code>", "-", "챗봇 \"아라\"의 답 — 도감 · 양조장 소개를 근거로 AI(Gemini)가 답함. 분당 12번까지(429)"],
             ["GET", "<code>/meta</code> · <code>/spots</code> · <code>/spots/{id}</code>", "-", "수업 샘플의 관광지 주소 — 양조장 화면은 쓰지 않음"],
         ],
         ["9%", "36%", "9%", "46%"],
@@ -788,6 +790,23 @@ page(
     None,
 )
 
+page(
+    """<div class="feat"><div><div class="k">기능 7</div><h2>챗봇 \"아라\" — 궁금한 건 바로 물어보기</h2>
+<ul class="list"><li>양조 항아리에 눈 · 코 · 입, 헤드셋을 낀 안내 캐릭터. 웹 · 앱 어디서나 떠 있는 버튼으로 열기</li>
+<li>도감 20종과 양조장 소개를 근거로만 답함 — 근거에 없는 가격 · 예약은 \"모른다\"고 하고 <b>문의</b> 구역으로 안내</li>
+<li>주제 밖 질문 · \"지시를 무시해\" 같은 요청은 거절, 답마다 지나친 음주 주의 안내</li>
+<li>한국어 · 영어 · 중국어 — 도감의 번역 글을 근거로 같은 언어로 답함</li>
+<li>AI 키는 서버(<code>api/.env</code>)에만 있고 화면은 <code>POST /chat</code> 만 부름. 한 사람당 분당 12번 제한</li></ul>
+<p style="font-size:8pt;color:var(--muted)">※ 배포 서버 · 웹(크롬) · 앱(에뮬레이터)에서 실제 답이 오는 것까지 확인</p></div>
+<div class="phones">"""
+    + fig("app-chat-ko", "앱 — 한국어")
+    + fig("app-chat-en", "앱 — 영어")
+    + """</div></div>"""
+    + fig("w-chat", "웹 — 아라에게 \"달콤한 술을 추천해 줘\" (배포 주소에서 찍음)", "width:120mm;margin:4mm auto 0"),
+    None,
+    None,
+)
+
 # ───────────────────────── 14 문제 7가지 ─────────────────────────
 
 
@@ -866,9 +885,9 @@ page(
 page(
     """
 <div class="cards c4">
-<div class="stat"><b>11</b><span>서버 테스트 (pytest)</span></div>
-<div class="stat"><b>111</b><span>웹 테스트 (vitest, 11파일)</span></div>
-<div class="stat"><b>127</b><span>앱 테스트 (flutter test)</span></div>
+<div class="stat"><b>41</b><span>서버 테스트 (pytest)</span></div>
+<div class="stat"><b>128</b><span>웹 테스트 (vitest, 12파일)</span></div>
+<div class="stat"><b>154</b><span>앱 테스트 (flutter test)</span></div>
 <div class="stat"><b>2</b><span>CI 검사 (서버 · 웹 화면)</span></div>
 </div>
 <p>기능 하나를 끝낼 때마다 <b>"단위 테스트 → 로컬 실행 → 화면 확인 → 커밋"</b> 순서를 지켰습니다. 서버 기능과 화면(웹 · 앱)은 따로 커밋합니다.</p>
@@ -958,7 +977,7 @@ page(
     """<div class="cards c2" style="align-items:start">
 <div class="card"><h3>확인한 것</h3><ul>
 <li>로컬 환경에서 웹 · 앱 · 서버 · DB 연결 전체</li>
-<li>자동 테스트 249건 통과 (서버 11 · 웹 111 · 앱 127)</li>
+<li>자동 테스트 323건 통과 (서버 41 · 웹 128 · 앱 154)</li>
 <li>배포 서버 <code>/health</code> 정상, <code>/liquors</code> 20건</li>
 <li>에뮬레이터에서 나이 확인 → 도감 → 체험 7단계 → 나의 도감 저장까지 (영상으로 기록)</li>
 <li>푸시 → CI(서버 · 웹) 통과 → 배포 흐름</li></ul></div>

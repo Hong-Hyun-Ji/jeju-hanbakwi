@@ -42,6 +42,7 @@ SCENES = [
     ("brew3", "마지막은 고소리로 내리기입니다. 처음 떨어지는 방울일수록 독하고 갈수록 순해지는 걸, 숫자로 직접 확인할 수 있어요."),
     ("brew4", "내가 빚은 술에 이름을 붙이면 도수와 종류, 그리고 비슷한 실제 제주 술까지 알려 줍니다. 이 술을 나의 도감에 담아 볼게요."),
     ("mine", "담아 둔 술은 나의 도감에 모입니다. 체험이 끝나도 남아서, 다음에 와서 또 빚고 싶어집니다."),
+    ("chat", "궁금한 게 생기면 헤드셋을 쓴 항아리, 아라에게 물어보세요. 제주 술도, 양조장도, 도감에 있는 내용을 바탕으로 바로 대답해 줍니다. 근거 없는 건 지어내지 않고 문의로 안내해요."),
     ("outro", "웹과 앱은 같은 서버를 함께 쓰고, 코드는 모두 깃허브에 공개되어 있습니다. 제주 술, 이제 한 번 빚어 보고 마셔 보세요."),
 ]
 
@@ -100,7 +101,7 @@ def record(lengths):
             page.evaluate("([t, top]) => { try { sessionStorage.setItem('cap', t); sessionStorage.setItem('captop', top ? '1' : '0'); window.__showCap && window.__showCap(); } catch (e) {} }", [text, top])
 
         def begin(name):
-            caption(dict(SCENES)[name], top=name.startswith("brew") or name in ("english", "chinese"))
+            caption(dict(SCENES)[name], top=name.startswith("brew") or name in ("english", "chinese", "chat"))
             marks.append((name, time.time() - t0))
             return time.time() + lengths[name] + 0.7
 
@@ -210,7 +211,20 @@ def record(lengths):
         end = begin("mine")
         page.wait_for_timeout(1200); scroll(400, steps=20, pause=110); hold(end)
 
-        # 12. 마무리
+        # 12. 챗봇 아라 — 진짜 서버 답을 기다립니다
+        go("/", 3000)
+        end = begin("chat")
+        page.wait_for_timeout(1200)
+        page.get_by_role("button", name="아라에게 물어보기").click(); page.wait_for_timeout(1500)
+        page.get_by_role("textbox").last.click()
+        page.keyboard.type("고소리술이 뭐예요? 달콤한 술도 추천해 주세요", delay=110)
+        page.wait_for_timeout(700)
+        page.keyboard.press("Enter")
+        page.wait_for_selector("[role=log] p:has-text('아라가 생각')", state="detached", timeout=40000)
+        page.wait_for_timeout(1500)
+        hold(end)
+
+        # 13. 마무리
         go("/", 3000)
         end = begin("outro")
         page.wait_for_timeout(1500); scroll(600, steps=30, pause=110); hold(end + 1.0)

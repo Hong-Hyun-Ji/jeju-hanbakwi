@@ -2,10 +2,10 @@
 
 | 파일 | 내용 |
 |---|---|
-| [tamra_portfolio.pdf](tamra_portfolio.pdf) | **포트폴리오 문서** A4 24쪽 — 개요 · 목차 · 목적 · 도입 배경 · 아키텍처 · 도구 · 유스케이스 · 흐름도 · 기능/화면 명세 · DB · API · 실측 화면 · 문제 7가지 · 테스트 · 배포 · 한계 |
-| [tamra_portfolio.pptx](tamra_portfolio.pptx) | 발표용 슬라이드 24장 — 주제 · 기획, 만들며 부딪힌 문제와 푼 방법, 구조, 기능, 회고 |
+| [tamra_portfolio.pdf](tamra_portfolio.pdf) | **포트폴리오 문서** A4 25쪽 — 개요 · 목차 · 목적 · 도입 배경 · 아키텍처 · 도구 · 유스케이스 · 흐름도 · 기능/화면 명세 · DB · API · 실측 화면 · 문제 7가지 · 테스트 · 배포 · 한계 |
+| [tamra_portfolio.pptx](tamra_portfolio.pptx) | 발표용 슬라이드 25장 (챗봇 "아라" 포함) — 주제 · 기획, 만들며 부딪힌 문제와 푼 방법, 구조, 기능, 회고 |
 | [tamra_portfolio_slides.pdf](tamra_portfolio_slides.pdf) | 위 PPT 를 PowerPoint 로 내보낸 PDF |
-| [tamra_intro.mp4](tamra_intro.mp4) | **소개 영상** 약 3분 — 배포한 웹을 브라우저로 직접 조작하며 녹화하고 한국어 음성 해설을 붙임 (나이 확인 → 역사 · 도감 → 영어 · 중국어 번역 → 술 빚기 체험 → 나의 도감) |
+| [tamra_intro.mp4](tamra_intro.mp4) | **소개 영상** 약 3분 16초 — 배포한 웹을 브라우저로 직접 조작하며 녹화하고 한국어 음성 해설을 붙임 (나이 확인 → 역사 · 도감 → 영어 · 중국어 번역 → 술 빚기 체험 → 나의 도감 → 챗봇 "아라") |
 | [tamra_demo.mp4](tamra_demo.mp4) | 기능 소개 영상 2분 32초 — 안드로이드 에뮬레이터에서 배포 서버에 붙은 앱을 녹화 (소리 없음) |
 | [qr_web.png](qr_web.png) | 배포한 웹 <https://tamra-aragil-brewery.vercel.app> 으로 가는 QR 코드 |
 
