@@ -15,7 +15,7 @@ import type { Liquor, LiquorFilter } from "@/lib/api";
 import { getDict, type Dict } from "@/lib/dict";
 import { formatPrice, myPath, type Lang } from "@/lib/i18n";
 import { DOT } from "@/lib/dict/glue";
-import { LIQUOR_TYPES, sourceHost } from "@/lib/liquor";
+import { LIQUOR_TYPES, localizedText, sourceHost } from "@/lib/liquor";
 
 const FILTERS: LiquorFilter[] = ["전체", ...LIQUOR_TYPES];
 
@@ -133,13 +133,14 @@ export function LiquorCatalog({ lang }: { lang: Lang }) {
 }
 
 function LiquorCard({ liquor, lang, copy }: { liquor: Liquor; lang: Lang; copy: Dict["liquor"] }) {
+  const text = localizedText(liquor, lang);
   return (
     // 카드 테두리 없이 그림과 글만 둡니다. 도수는 영문 글꼴의 큰 숫자로 눈에 띄게.
     <article className="group">
       {liquor.image ? (
         <img
           src={liquor.image}
-          alt={`${liquor.name} ${copy.imageAlt}`}
+          alt={`${text.name} ${copy.imageAlt}`}
           className="aspect-[4/5] w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
         />
       ) : (
@@ -153,13 +154,19 @@ function LiquorCard({ liquor, lang, copy }: { liquor: Liquor; lang: Lang; copy: 
             <span className="text-base">°</span>
           </p>
         </div>
-        <h3 className="mt-3 font-serif text-lg font-semibold">{liquor.name}</h3>
+        <h3 className="mt-3 font-serif text-lg font-semibold">{text.name}</h3>
+        {/* 번역된 이름 아래에 한국어 이름을 함께 — 가게나 병에서 한글로 찾을 수 있게 */}
+        {text.name !== liquor.name && (
+          <p lang="ko" className="text-xs text-muted">
+            {liquor.name}
+          </p>
+        )}
         <p className="mt-1 text-xs text-muted">
-          {liquor.brewery}{DOT}{liquor.area}{DOT}{liquor.volume_ml}ml
+          {text.brewery}{DOT}{text.area}{DOT}{liquor.volume_ml}ml
         </p>
-        <p className="mt-3 text-sm leading-relaxed text-ink/80">{liquor.tasting_note}</p>
+        <p className="mt-3 text-sm leading-relaxed text-ink/80">{text.tasting_note}</p>
         <p className="mt-3 text-xs text-muted">
-          {copy.pairing}: {liquor.pairing}
+          {copy.pairing}: {text.pairing}
         </p>
         {/* 가격은 확인한 출처가 있을 때만 보여 줍니다(조사 때의 참고 가격). */}
         {liquor.price !== null && (

@@ -1,6 +1,6 @@
 // 서버(api/, FastAPI)를 부르는 곳은 이 파일 하나뿐입니다. 화면 파일에서 fetch 를 직접 쓰지 않습니다.
 // 주소와 응답 모양은 docs/api.md 의 "/liquors" 를 따릅니다.
-import type { LiquorType } from "./liquor";
+import type { LiquorI18n, LiquorType } from "./liquor";
 
 // 서버 주소. 비밀 값이 아니라서 NEXT_PUBLIC_ 으로 둡니다. 없으면 로컬 서버를 씁니다.
 export const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
@@ -22,6 +22,7 @@ export type Liquor = {
   is_sample: boolean;
   source: string; // 사실 정보를 확인한 출처
   source_url: string | null;
+  i18n?: LiquorI18n | null; // 영어 · 중국어 번역. 없으면 null(또는 칸 없음) — 한국어로 대신 보여 줌
 };
 
 export type LiquorList = { items: Liquor[]; total: number; page: number; size: number };

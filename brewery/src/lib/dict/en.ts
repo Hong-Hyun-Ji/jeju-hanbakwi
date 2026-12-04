@@ -528,7 +528,7 @@ export const en: Dict = {
     title: "Jeju Traditional Spirits Collection",
     badge: "Real Jeju spirits · illustrated bottles",
     lead: "These are real spirits brewed on Jeju. Names, breweries, strength, volume and ingredients were checked against public sources (linked on each card); the tasting notes are our own words. Product photos are copyrighted, so we drew simple bottles instead.",
-    dataNote: "Spirit names and tasting notes are shown in Korean.",
+    dataNote: "Names and tasting notes are AI-translated drafts. The original Korean name appears beneath each translated name.",
     tabLabel: "Type of spirit",
     loading: "Loading spirits…",
     empty: "No spirits of this type yet.",
