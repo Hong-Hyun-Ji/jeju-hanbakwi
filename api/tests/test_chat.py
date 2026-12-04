@@ -99,6 +99,21 @@ def test_rate_limiter_window():
     assert limiter.allow("a")
 
 
+def test_liquor_line_uses_translated_fields_for_other_languages():
+    base = LIQUORS[0]
+    en = chat_service.liquor_line(base, "en")
+    assert base["i18n"]["en"]["name"] in en and base["i18n"]["en"]["tasting_note"] in en
+    assert f"({base['name']})" in en  # 한국어 이름은 괄호로 덧붙임
+    assert base["i18n"]["zh"]["area"] in chat_service.liquor_line(base, "zh")
+    ko = chat_service.liquor_line(base, "ko")
+    assert base["tasting_note"] in ko and base["i18n"]["en"]["name"] not in ko
+
+
+def test_liquor_line_falls_back_to_korean_without_translation():
+    line = chat_service.liquor_line({**LIQUORS[0], "i18n": None}, "en")
+    assert LIQUORS[0]["name"] in line and LIQUORS[0]["tasting_note"] in line
+
+
 def test_liquor_line_handles_missing_price():
     line = chat_service.liquor_line({**LIQUORS[0], "price": None})
     assert "가격 미정" in line and LIQUORS[0]["name"] in line

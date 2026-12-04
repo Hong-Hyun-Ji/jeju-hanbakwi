@@ -24,7 +24,7 @@ class Settings:
 
     # Gemini (챗봇). 키가 없으면 /chat 은 503 으로 답합니다.
     gemini_api_key = _env("GEMINI_API_KEY")
-    gemini_model = _env("GEMINI_MODEL", "gemini-2.5-flash")
+    gemini_model = _env("GEMINI_MODEL", "gemini-3.5-flash-lite")
 
     # 이 서버를 불러도 되는 화면 주소들(쉼표로 구분). 배포한 웹·앱 주소를 여기에 추가합니다.
     allowed_origins = [o.strip() for o in _env("ALLOWED_ORIGINS", "http://localhost:3000").split(",") if o.strip()]
