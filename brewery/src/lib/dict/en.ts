@@ -18,7 +18,7 @@ export const en: Dict = {
     heroLink: "Read the history of Jeju spirits",
     heroCta: "See experience programs",
     verticalTitle: false,
-    notice: "A learning project, based on the company's 2026 brochure.",
+    notice: "A learning project (not an official notice), based on the company's 2026 brochure.",
     drinkingWarning:
       "Excessive drinking can cause stroke, memory loss or dementia. Drinking during pregnancy increases the risk of birth defects. In Korea, alcohol may be purchased from age 19.",
   },
