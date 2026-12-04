@@ -247,6 +247,7 @@ cd app && flutter run --dart-define-from-file=env.json
 | [API 명세](docs/api.md) | 서버 주소와 응답 모양 (웹 · 앱이 함께 쓰는 약속) |
 | [구조와 설계](docs/architecture.md) | 층 나누기(routers → services → repo), 자료가 흐르는 길 |
 | [화면 · 디자인 기준](docs/design.md) | 색 · 모서리 · 글꼴 토큰 |
+| [정보 정확성 확인](docs/accuracy.md) | 회사 정보 · 도감 20종을 어디에 맞춰 봤고 무엇이 확인 전인지 |
 | [배포 안내](docs/deploy.md) | Supabase + Vercel 무료 등급에 올리는 순서 |
 | [앱 스토어 배포 안내](docs/store-release.md) | Google Play · App Store 비용 · 조건 비교, 우리 앱의 부족한 점, 올리는 순서 |
 | [운영과 수정](docs/operations.md) | 올린 뒤 살펴보기, 데이터 바꾸기 |
