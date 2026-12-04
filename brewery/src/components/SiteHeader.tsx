@@ -2,9 +2,10 @@
 
 // 위에 고정된 메뉴: 왼쪽 낙관 + 회사 이름, 가운데 구역 이동, 오른쪽 언어 버튼(한국어 · EN · 中文).
 // 흰 바탕에 가는 명조 글씨로 조용하게 두고, 지금 보는 구역은 먹색 글자와 붉은 점으로 표시합니다.
-// 휴대폰에서는 메뉴가 둘째 줄로 내려가 가로로 밀어 볼 수 있습니다.
+// 휴대폰에서는 메뉴가 둘째 줄로 내려가 가로로 밀어 볼 수 있고, 아래로 내리는 동안에는 접어 화면을 덜 가립니다.
 import { useActiveSection } from "@/hooks/useActiveSection";
 import { useKeepHashInView } from "@/hooks/useKeepHashInView";
+import { useScrollState } from "@/hooks/useScrollState";
 import { BRAND } from "@/lib/brand";
 import { getDict } from "@/lib/dict";
 import { LANGS, LANG_LABEL, langPath, type Lang } from "@/lib/i18n";
@@ -18,6 +19,7 @@ export function SiteHeader({ lang }: { lang: Lang }) {
   const active = useActiveSection(NAV_IDS);
   // 언어를 바꾸거나 #구역 주소로 들어왔을 때, 늦게 오는 도감 카드 때문에 자리가 밀리지 않게 합니다.
   useKeepHashInView();
+  const { goingDown } = useScrollState();
 
   return (
     <header className="fixed inset-x-0 top-0 z-30 border-b border-line/70 bg-paper text-ink">
@@ -52,7 +54,9 @@ export function SiteHeader({ lang }: { lang: Lang }) {
 
         <nav
           aria-label={t.ui.navLabel}
-          className="no-scrollbar -mx-5 flex w-[calc(100%+2.5rem)] overflow-x-auto px-3 md:order-2 md:mx-0 md:w-auto md:min-w-0 md:px-0"
+          className={`no-scrollbar -mx-5 flex w-[calc(100%+2.5rem)] overflow-x-auto px-3 transition-[max-height] duration-200 md:order-2 md:mx-0 md:max-h-none md:w-auto md:min-w-0 md:px-0 ${
+            goingDown ? "max-h-0" : "max-h-12"
+          }`}
         >
           {t.nav.map((n) => {
             const on = n.id === active;

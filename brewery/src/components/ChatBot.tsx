@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { ChatMascot } from "@/components/ChatMascot";
 import { useChat } from "@/hooks/useChat";
 import { useChatConsent } from "@/hooks/useChatConsent";
+import { useScrollState } from "@/hooks/useScrollState";
 import { checkInput, MAX_CHARS } from "@/lib/chat";
 import { getDict } from "@/lib/dict";
 import { privacyPath, type Lang } from "@/lib/i18n";
@@ -23,6 +24,7 @@ export function ChatBot({ lang }: { lang: Lang }) {
     setChecked(false);
     setConsentChanged(true);
   });
+  const { moving } = useScrollState();
   const logRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
 
@@ -52,8 +54,10 @@ export function ChatBot({ lang }: { lang: Lang }) {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        // 휴대폰에서는 글자를 빼고 동그란 아라 얼굴만 둬서 화면 아래를 덜 가립니다.
-        className="fixed bottom-4 right-4 z-40 flex items-center gap-2 rounded-full border border-line bg-paper p-1.5 shadow-lg transition-transform hover:-translate-y-0.5 sm:pr-4"
+        // 휴대폰에서는 글자를 빼고 동그란 아라 얼굴만 두며, 스크롤하는 동안에는 흐려져 읽는 글을 가리지 않습니다.
+        className={`fixed bottom-4 right-4 z-40 flex items-center gap-2 rounded-full border border-line bg-paper p-1.5 shadow-lg transition-[transform,opacity] hover:-translate-y-0.5 sm:pr-4 ${
+          moving ? "pointer-events-none opacity-0 sm:pointer-events-auto sm:opacity-100" : "opacity-100"
+        }`}
         aria-label={t.open}
       >
         <span className="grid size-14 place-items-center rounded-full bg-mist">
@@ -195,8 +199,8 @@ export function ChatBot({ lang }: { lang: Lang }) {
               {t.send}
             </button>
           </div>
-          <p className="mt-2 text-[11px] leading-snug text-muted">{t.note}</p>
-        <p className="mt-1 flex gap-3 text-[11px] text-muted">
+          <p className="mt-2 text-xs leading-snug text-muted">{t.note}</p>
+        <p className="mt-1 flex gap-3 text-xs text-muted">
           <a href={privacyPath(lang)} target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-ink">
             {t.consent.policy}
           </a>

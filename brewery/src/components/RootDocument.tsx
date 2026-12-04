@@ -47,6 +47,8 @@ export function RootDocument({ lang, children }: { lang: Lang; children: React.R
       {/* eslint-disable-next-line @next/next/no-head-element */}
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
+        {/* 글꼴 파일 자체는 gstatic 에서 옵니다. 미리 연결해 두면 글자가 바뀌어 보이는 시간이 줄어듭니다. */}
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="stylesheet" href={fonts} />
       </head>
       <body className="antialiased">
