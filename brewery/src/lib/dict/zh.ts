@@ -169,7 +169,7 @@ export const zh: Dict = {
     open: "问问阿拉",
     close: "关闭",
     imageAlt: "戴着耳机的酿酒坛子角色阿拉",
-    greeting: "你好，我是阿拉。关于济州传统酒和耽罗阿拉吉酒坊，有什么想知道的都可以问我。",
+    greeting: "Honjeo opseoye！（济州方言“欢迎”）我是阿拉。关于济州传统酒和耽罗阿拉吉酒坊，有什么想知道的都可以问我。",
     placeholder: "请输入你的问题",
     send: "发送",
     thinking: "阿拉正在思考…",

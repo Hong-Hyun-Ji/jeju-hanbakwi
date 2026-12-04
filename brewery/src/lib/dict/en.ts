@@ -170,7 +170,7 @@ export const en: Dict = {
     open: "Ask Ara",
     close: "Close",
     imageAlt: "Ara, a brewing-jar character wearing a headset",
-    greeting: "Hi, I'm Ara. Ask me anything about Jeju traditional spirits and the Tamna Aragil brewery.",
+    greeting: "Honjeo opseoye! (\"Welcome\" in the Jeju dialect.) I'm Ara. Ask me anything about Jeju traditional spirits and the Tamna Aragil brewery.",
     placeholder: "Type your question",
     send: "Send",
     thinking: "Ara is thinking…",
