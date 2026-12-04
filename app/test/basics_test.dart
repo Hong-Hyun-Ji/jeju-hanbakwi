@@ -89,6 +89,28 @@ void main() {
       expect(l.price, isNull);
       expect(l.ingredients, ['차조', '누룩']);
     });
+    test('i18n: 영어 · 중국어 번역을 읽고, 한국어는 원래 값 그대로', () {
+      final l = Liquor.fromJson(liquorJson(i18n: i18nJson()));
+      expect(l.textFor(Lang.ko).name, '고소리술');
+      expect(l.textFor(Lang.ko).tastingNote, '맛 설명');
+      expect(l.textFor(Lang.en).name, 'Gosori-sul');
+      expect(l.textFor(Lang.en).area, 'Pyoseon-myeon, Seogwipo City');
+      expect(l.textFor(Lang.zh).name, '古所里酒');
+      expect(l.textFor(Lang.zh).pairing, '黑猪肉');
+    });
+    test('i18n: 번역이 없으면(null · 칸 없음) 한국어로 대신', () {
+      final none = Liquor.fromJson(liquorJson());
+      expect(none.i18n, isEmpty);
+      expect(none.textFor(Lang.en).name, '고소리술');
+      expect(none.textFor(Lang.zh).brewery, '제주고소리술익는집');
+    });
+    test('i18n: 번역의 한 칸이 비어 있으면 그 칸만 한국어로 대신', () {
+      final json = i18nJson();
+      (json['en'] as Map<String, dynamic>)['pairing'] = '  ';
+      final l = Liquor.fromJson(liquorJson(i18n: json));
+      expect(l.textFor(Lang.en).name, 'Gosori-sul');
+      expect(l.textFor(Lang.en).pairing, '흑돼지');
+    });
     test('웹 그림 경로를 앱 그림으로 바꿉니다. 앱에 없는 그림은 null', () {
       expect(bottleAsset('/bottles/j01.svg'), 'assets/bottles/j01.svg');
       expect(bottleAsset('/bottles/j20.svg'), 'assets/bottles/j20.svg');

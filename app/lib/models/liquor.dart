@@ -1,3 +1,23 @@
+import '../i18n.dart';
+
+/// 술 이름 · 설명의 한 언어 번역(docs/api.md 의 Liquor.i18n). 도수 · 용량 · 가격 · 출처는 번역하지 않습니다.
+class LiquorText {
+  const LiquorText({required this.name, required this.brewery, required this.area, required this.tastingNote, required this.pairing});
+  final String name;
+  final String brewery;
+  final String area;
+  final String tastingNote;
+  final String pairing;
+
+  factory LiquorText.fromJson(Map<String, dynamic> j) => LiquorText(
+    name: j['name'] as String? ?? '',
+    brewery: j['brewery'] as String? ?? '',
+    area: j['area'] as String? ?? '',
+    tastingNote: j['tasting_note'] as String? ?? '',
+    pairing: j['pairing'] as String? ?? '',
+  );
+}
+
 /// 제주 전통주 하나. docs/api.md 의 Liquor 모양을 그대로 옮겼습니다.
 class Liquor {
   const Liquor({
@@ -17,6 +37,7 @@ class Liquor {
     required this.isSample,
     required this.source,
     required this.sourceUrl,
+    this.i18n = const {},
   });
 
   final int id;
@@ -35,6 +56,7 @@ class Liquor {
   final bool isSample;
   final String source; // 사실 정보를 확인한 출처
   final String? sourceUrl;
+  final Map<String, LiquorText> i18n; // 'en' · 'zh'. 번역이 없는 술은 비어 있어 한국어로 대신 보여 줌
 
   factory Liquor.fromJson(Map<String, dynamic> j) => Liquor(
     id: j['id'] as int,
@@ -53,11 +75,36 @@ class Liquor {
     isSample: j['is_sample'] as bool? ?? false,
     source: j['source'] as String? ?? '',
     sourceUrl: j['source_url'] as String?,
+    i18n: _readI18n(j['i18n']),
   );
+
+  /// 고른 언어에 맞는 이름 · 설명. 한국어면 원래 값 그대로.
+  /// 번역이 없거나 그 칸이 비어 있으면 한국어로 대신 보여 줍니다(서버가 일부만 채워 줘도 화면이 비지 않게).
+  LiquorText textFor(Lang lang) {
+    final tr = lang == Lang.ko ? null : i18n[lang.name];
+    String pick(String? translated, String original) => (translated != null && translated.trim().isNotEmpty) ? translated : original;
+    return LiquorText(
+      name: pick(tr?.name, name),
+      brewery: pick(tr?.brewery, brewery),
+      area: pick(tr?.area, area),
+      tastingNote: pick(tr?.tastingNote, tastingNote),
+      pairing: pick(tr?.pairing, pairing),
+    );
+  }
 
   /// 웹 경로 "/bottles/j01.svg" → 앱에 넣어 둔 "assets/bottles/j01.svg".
   /// 앱에 없는 그림(웹에만 있는 경로)이면 null 이라 화면은 빈 바탕을 그립니다.
   String? get assetImage => bottleAsset(image);
+}
+
+Map<String, LiquorText> _readI18n(Object? raw) {
+  if (raw is! Map) return const {};
+  final result = <String, LiquorText>{};
+  for (final lang in const ['en', 'zh']) {
+    final value = raw[lang];
+    if (value is Map) result[lang] = LiquorText.fromJson(value.cast<String, dynamic>());
+  }
+  return result;
 }
 
 /// 서버 목록 응답 `{ items, total, page, size }`

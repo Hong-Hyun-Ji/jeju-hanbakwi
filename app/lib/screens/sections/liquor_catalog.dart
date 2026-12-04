@@ -295,6 +295,7 @@ class LiquorCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final image = liquor.assetImage;
+    final text = liquor.textFor(t.lang);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -302,7 +303,7 @@ class LiquorCard extends StatelessWidget {
           aspectRatio: 4 / 5,
           child: image == null
               ? Container(color: AppColors.mist)
-              : BottleImage(asset: image, semanticsLabel: '${liquor.name} ${t.text('liquor.imageAlt')}'),
+              : BottleImage(asset: image, semanticsLabel: '${text.name} ${t.text('liquor.imageAlt')}'),
         ),
         const SizedBox(height: 16),
         Container(
@@ -325,13 +326,15 @@ class LiquorCard extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 10),
-        Text(liquor.name, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
+        Text(text.name, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
+        // 번역된 이름 아래에 한국어 이름을 함께 — 가게나 병에서 한글로 찾을 수 있게
+        if (text.name != liquor.name) Text(liquor.name, style: const TextStyle(fontSize: AppText.xsSize, color: AppColors.muted)),
         const SizedBox(height: 4),
-        Text('${liquor.brewery}$dot${liquor.area}$dot${liquor.volumeMl}ml', style: const TextStyle(fontSize: AppText.xsSize, color: AppColors.muted)),
+        Text('${text.brewery}$dot${text.area}$dot${liquor.volumeMl}ml', style: const TextStyle(fontSize: AppText.xsSize, color: AppColors.muted)),
         const SizedBox(height: 10),
-        Text(keepAll(liquor.tastingNote), style: AppText.small.copyWith(color: AppColors.ink.withValues(alpha: 0.8))),
+        Text(keepAll(text.tastingNote), style: AppText.small.copyWith(color: AppColors.ink.withValues(alpha: 0.8))),
         const SizedBox(height: 10),
-        Text('${t.text('liquor.pairing')}: ${liquor.pairing}', style: const TextStyle(fontSize: AppText.xsSize, color: AppColors.muted)),
+        Text('${t.text('liquor.pairing')}: ${text.pairing}', style: const TextStyle(fontSize: AppText.xsSize, color: AppColors.muted)),
         // 가격은 확인한 출처가 있을 때만 보여 줍니다(조사 때의 참고 가격).
         if (liquor.price != null) ...[
           const SizedBox(height: 6),

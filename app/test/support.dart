@@ -7,7 +7,7 @@ import 'package:jeju_hanbakwi/i18n.dart';
 import 'package:jeju_hanbakwi/models/liquor.dart';
 
 /// 테스트에서 쓰는 전통주 JSON (docs/api.md 의 Liquor 모양).
-Map<String, dynamic> liquorJson({int id = 1, String name = '고소리술', String type = '증류주', int? price, String? image = '/bottles/j01.svg'}) =>
+Map<String, dynamic> liquorJson({int id = 1, String name = '고소리술', String type = '증류주', int? price, String? image = '/bottles/j01.svg', Map<String, dynamic>? i18n}) =>
     {
       'id': id,
       'code': 'j${id.toString().padLeft(2, '0')}',
@@ -25,7 +25,14 @@ Map<String, dynamic> liquorJson({int id = 1, String name = '고소리술', Strin
       'is_sample': false,
       'source': '더술닷컴',
       'source_url': 'https://www.thesool.com/front/x',
+      'i18n': i18n,
     };
+
+/// 번역이 든 서버 응답의 i18n 부분(영어 · 중국어 다섯 칸).
+Map<String, dynamic> i18nJson() => {
+  'en': {'name': 'Gosori-sul', 'brewery': 'Jeju Gosori-sul Ikneun Jip', 'area': 'Pyoseon-myeon, Seogwipo City', 'tasting_note': 'A distilled spirit.', 'pairing': 'Black pork'},
+  'zh': {'name': '古所里酒', 'brewery': '济州酒坊', 'area': '西归浦市 表善面', 'tasting_note': '蒸馏酒。', 'pairing': '黑猪肉'},
+};
 
 /// 서버 없이 화면을 시험하기 위한 가짜 ApiClient. 어떤 종류로 불렸는지 기록합니다.
 class FakeApi extends ApiClient {
