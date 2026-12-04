@@ -41,6 +41,47 @@ class HeroSection extends StatelessWidget {
           )
         : Text('${lines[0]}\n${lines[1]}', style: titleStyle.copyWith(fontSize: 34, height: 1.25));
 
+    final body = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          Brand.latin,
+          style: AppText.small.copyWith(color: AppColors.muted, letterSpacing: 5, fontWeight: FontWeight.w400),
+        ),
+        const SizedBox(height: 20),
+        Text(t.text('brand.heroSub'), style: AppText.body.copyWith(color: AppColors.ink.withValues(alpha: 0.75))),
+        const SizedBox(height: 24),
+        // 이 사이트가 바라는 행동이 '체험' 이라 붉은 버튼으로 눈에 띄게 두고, 역사는 글 링크로 둡니다. (웹과 같음)
+        Align(
+          alignment: Alignment.centerLeft,
+          child: FilledButton(
+            onPressed: onProgram,
+            style: FilledButton.styleFrom(
+              backgroundColor: AppColors.red,
+              foregroundColor: Colors.white,
+              shape: const RoundedRectangleBorder(),
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+            ),
+            child: Text(noJoin(t.text('brand.heroCta')), style: const TextStyle(fontSize: 14, letterSpacing: 2)),
+          ),
+        ),
+        const SizedBox(height: 20),
+        Align(
+          alignment: Alignment.centerLeft,
+          child: InkWell(
+            onTap: onHistory,
+            child: Container(
+              padding: const EdgeInsets.only(bottom: 4),
+              decoration: const BoxDecoration(
+                border: Border(bottom: BorderSide(color: AppColors.ink)),
+              ),
+              child: Text(noJoin(t.text('brand.heroLink')), style: const TextStyle(fontSize: 14, letterSpacing: 3)),
+            ),
+          ),
+        ),
+      ],
+    );
+
     return Container(
       color: AppColors.paper,
       width: double.infinity,
@@ -54,56 +95,34 @@ class HeroSection extends StatelessWidget {
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(24, 40, 24, 200),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Row(
-                  mainAxisAlignment: vertical ? MainAxisAlignment.end : MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Flexible(child: title),
-                    const SizedBox(width: 16),
-                    const Padding(padding: EdgeInsets.only(top: 6), child: Seal(vertical: true)),
-                  ],
-                ),
-                const SizedBox(height: 40),
-                Text(
-                  Brand.latin,
-                  style: AppText.small.copyWith(color: AppColors.muted, letterSpacing: 5, fontWeight: FontWeight.w400),
-                ),
-                const SizedBox(height: 20),
-                Text(t.text('brand.heroSub'), style: AppText.body.copyWith(color: AppColors.ink.withValues(alpha: 0.75))),
-                const SizedBox(height: 24),
-                // 이 사이트가 바라는 행동이 '체험' 이라 붉은 버튼으로 눈에 띄게 두고, 역사는 글 링크로 둡니다. (웹과 같음)
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: FilledButton(
-                    onPressed: onProgram,
-                    style: FilledButton.styleFrom(
-                      backgroundColor: AppColors.red,
-                      foregroundColor: Colors.white,
-                      shape: const RoundedRectangleBorder(),
-                      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
-                    ),
-                    child: Text(noJoin(t.text('brand.heroCta')), style: const TextStyle(fontSize: 14, letterSpacing: 2)),
-                  ),
-                ),
-                const SizedBox(height: 20),
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: InkWell(
-                    onTap: onHistory,
-                    child: Container(
-                      padding: const EdgeInsets.only(bottom: 4),
-                      decoration: const BoxDecoration(
-                        border: Border(bottom: BorderSide(color: AppColors.ink)),
+            // 세로쓰기(한국어 · 중국어)는 글을 왼쪽, 제목을 오른쪽에 나란히 두어 빈 자리가 생기지 않게 합니다. (웹과 같음)
+            // 영어는 가로 제목이라 위아래로 쌓습니다.
+            child: vertical
+                ? Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(child: body),
+                      const SizedBox(width: 16),
+                      title,
+                      const SizedBox(width: 12),
+                      const Padding(padding: EdgeInsets.only(top: 6), child: Seal(vertical: true)),
+                    ],
+                  )
+                : Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Flexible(child: title),
+                          const SizedBox(width: 16),
+                          const Padding(padding: EdgeInsets.only(top: 6), child: Seal(vertical: true)),
+                        ],
                       ),
-                      child: Text(noJoin(t.text('brand.heroLink')), style: const TextStyle(fontSize: 14, letterSpacing: 3)),
-                    ),
+                      const SizedBox(height: 40),
+                      body,
+                    ],
                   ),
-                ),
-              ],
-            ),
           ),
         ],
       ),
