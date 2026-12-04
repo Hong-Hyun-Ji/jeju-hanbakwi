@@ -8,7 +8,8 @@
 ```
 [brewery  Next.js] ─┐
                     ├─→ [api  FastAPI] ───→ Supabase (PostgreSQL)
-[app      Flutter] ─┘        └ GET /liquors  실제 제주 술 20가지
+[app      Flutter] ─┘        ├ GET  /liquors  실제 제주 술 20가지
+                             └ POST /chat     챗봇 "아라" ──→ Gemini (AI 키는 서버에만)
 
 [supabase/build_liquors.py]  jeju_liquors.json → seed_liquors.sql (DB 에 넣을 SQL 만들기)
 ```
@@ -52,6 +53,8 @@
 | 3D 고소리 | ✅ 3D | ✅ 단면 그림 | 소줏고리 안에서 술이 내려오는 모습 |
 | 술 빚기 체험 | ✅ `/brew` | ✅ | 곡식 → 찌기 → 누룩 → 발효 → 거르기/떠내기/내리기 → 숙성 → 이름 짓기. 도수 계산은 학습용 대략값 |
 | 나의 도감 | ✅ `/my` | ✅ | 체험에서 빚은 술을 이 기기에만 모아 보기(최대 30병, 로그인 없음) |
+| 챗봇 "아라" | ✅ | ✅ | 헤드셋 낀 항아리 캐릭터. 도감 · 양조장 소개를 근거로 서버(`POST /chat`)가 AI 에 물어 답함. 처음 쓸 때 동의를 받음 |
+| 개인정보 처리방침 | ✅ `/privacy` | ✅ | 챗봇 글이 외부 AI 로 넘어가는 것에 대한 안내 · 동의 · 철회 (초안, 회사 확인 전) |
 
 ## 3. 폴더 구조
 
@@ -59,11 +62,20 @@
 |---|---|
 | `brewery/` | **양조장 웹** (Next.js · 포트 3001) — 이 프로젝트의 웹 화면 |
 | `app/` | **양조장 앱** (Flutter — 안드로이드 · 크롬) |
-| `api/` | 서버 (FastAPI · 포트 8000) — `/health`, `/liquors` 와 수업 샘플의 `/meta`, `/spots` |
+| `api/` | 서버 (FastAPI · 포트 8000) — `/health`, `/liquors`, `/chat` |
 | `supabase/` | DB 테이블 정의(`migrations/`)와 전통주 데이터(`jeju_liquors.json` → `seed_liquors.sql`) |
 | `portfolio/` | 제출물 (PPT · PDF · 영상 · QR) |
 | `docs/` | 문서 (아래 "문서" 표) |
-| `web/`, `dev/` | 수업 샘플 "제주 한 바퀴" 웹과 로컬 DB(Docker). 참고용으로 남겨 둠 |
+
+**수업 샘플에서 남은 것 — 이 서비스는 쓰지 않습니다 (참고용)**
+
+| 위치 | 내용 |
+|---|---|
+| `web/` | 수업 샘플 "제주 한 바퀴" 웹. **탐라아라길 양조장 웹은 `brewery/`** 입니다. |
+| `dev/` | 샘플용 로컬 DB(Docker) 설정 |
+| `api/routers/spots.py` | 샘플의 `/meta` · `/spots` 주소(관광지). 양조장 화면은 부르지 않음 |
+
+헷갈리면 이 표만 기억하세요: **만든 것 = `brewery/` `app/` `api/`(`/liquors` `/chat`) `supabase/`**, 나머지는 샘플.
 
 ## 4. 지키는 규칙
 
