@@ -205,7 +205,7 @@ class _ChatSheetState extends State<_ChatSheet> {
     padding: const EdgeInsets.only(right: 12),
     tapTargetSize: MaterialTapTargetSize.shrinkWrap,
   );
-  static const _linkText = TextStyle(fontSize: 11, decoration: TextDecoration.underline);
+  static const _linkText = TextStyle(fontSize: 12, decoration: TextDecoration.underline);
 
   void _openPolicy() => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const PrivacyScreen()));
 
@@ -426,7 +426,7 @@ class _ChatSheetState extends State<_ChatSheet> {
             ],
           ),
           const SizedBox(height: 8),
-          Text(t.text('chat.note'), style: const TextStyle(fontSize: 11, color: AppColors.muted, height: 1.4)),
+          Text(t.text('chat.note'), style: const TextStyle(fontSize: 12, color: AppColors.muted, height: 1.4)),
           Wrap(
             // 좁은 화면에서 영어 · 중국어 글이 길어도 줄을 바꿔 넘치지 않게 합니다.
             children: [
