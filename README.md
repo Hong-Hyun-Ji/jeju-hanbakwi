@@ -33,13 +33,12 @@
 | 1 | 포트폴리오 (PDF 25쪽, 개요 · 아키텍처 · 유스케이스 · 기능/화면 명세 · DB · API · 테스트 · 배포) | [portfolio/tamra_portfolio.pdf](portfolio/tamra_portfolio.pdf) |
 | 2 | 포트폴리오 PPT (25장, 발표용) | [portfolio/tamra_portfolio.pptx](portfolio/tamra_portfolio.pptx) · PDF로 내보낸 것 [portfolio/tamra_portfolio_slides.pdf](portfolio/tamra_portfolio_slides.pdf) |
 | 3 | 소개 영상 (3분 16초, 배포한 웹을 직접 조작하며 음성 해설 — 번역 · 술 빚기 · 챗봇 "아라" 포함) | [portfolio/tamra_intro.mp4](portfolio/tamra_intro.mp4) |
-| 4 | 기능 소개 영상 (안드로이드 앱 화면 녹화 2분 32초, 소리 없음) | [portfolio/tamra_demo.mp4](portfolio/tamra_demo.mp4) |
-| 5 | Vercel 배포 주소 | 웹 <https://tamra-aragil-brewery.vercel.app> · 서버 <https://tamra-aragil-api.vercel.app/docs> |
-| 6 | 배포 주소 QR 코드 (웹으로 갑니다) | [portfolio/qr_web.png](portfolio/qr_web.png) |
+| 4 | Vercel 배포 주소 | 웹 <https://tamra-aragil-brewery.vercel.app> · 서버 <https://tamra-aragil-api.vercel.app/docs> |
+| 5 | 배포 주소 QR 코드 (웹으로 갑니다) | [portfolio/qr_web.png](portfolio/qr_web.png) |
 
 <img src="portfolio/qr_web.png" alt="탐라아라길 양조장 웹으로 가는 QR 코드" width="180">
 
-영상 순서: 나이 확인 → 첫 화면 → 메뉴로 '역사' · '빚는 법' · '도감' 이동 → 나의 도감(비어 있음) → 술 빚기 체험(쌀 → 꾹 눌러 찌기 → 누룩 세 번 → 발효 → 탁주로 거르기 → 바로 병에) → 이름 짓고 나의 도감에 담기.
+영상 순서: 나이 확인 → 첫 화면 → 역사 → 도감 → 영어 · 중국어 번역 → 술 빚기 체험(곡식 → 찌기 → 누룩 · 발효 → 고소리로 내리기 → 이름 짓고 담기) → 나의 도감 → 챗봇 "아라"에게 질문 → 마무리.
 
 ## 2. 무엇을 만들었나
 

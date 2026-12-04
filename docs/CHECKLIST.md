@@ -422,7 +422,7 @@ VS Code 에서는 `Ctrl+Shift+P` → `Tasks: Run Task` 의 "검사: …" 작업�
 |---|---|
 | `portfolio/tamra_portfolio.pptx` (24장) | ✅ PowerPoint 로 열어 슬라이드 그림으로 내보내 봄(이전 작업) |
 | `portfolio/tamra_portfolio.pdf` | ✅ PowerPoint 로 내보냄, 24쪽 |
-| `portfolio/tamra_demo.mp4` 기능 소개 영상 | ✅ 릴리스 APK(배포 서버 `tamra-aragil-api.vercel.app` 에 붙음)를 에뮬레이터에 설치해 녹화. 같은 순서를 먼저 녹화 없이 돌려 25단계 모두 찾음, 녹화 때도 25단계 모두 찾음, 파일 길이 152초 · 마지막 화면 "나의 도감에 담았어요" |
+| 기능 소개 영상(앱 화면 녹화, 예전 파일 `tamra_demo.mp4` — 최신 소개 영상 `tamra_intro.mp4` 로 대체하며 삭제, git 기록에 남음) | ✅ 릴리스 APK(배포 서버 `tamra-aragil-api.vercel.app` 에 붙음)를 에뮬레이터에 설치해 녹화. 같은 순서를 먼저 녹화 없이 돌려 25단계 모두 찾음, 녹화 때도 25단계 모두 찾음, 파일 길이 152초 · 마지막 화면 "나의 도감에 담았어요" |
 | `portfolio/qr_web.png` | ⏳ `qrcode` 로 웹 주소를 넣어 만들었지만, 이 컴퓨터에 QR 읽는 도구 · 휴대폰이 없어 찍어 보지 못함 |
 | README 의 배포 주소 | ✅ 서버 `/health` → `{"status":"ok"}`, `/liquors` → total 20 |
 | README 의 파일 링크 | ✅ 링크한 파일이 모두 있음(스크립트로 확인) |
