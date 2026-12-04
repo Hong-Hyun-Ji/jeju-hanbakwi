@@ -203,6 +203,32 @@
     "back": "Choose again",
     "note": "If you choose 'Yes', we won't ask again on this device for 30 days. Excessive drinking harms your health."
   },
+  "chat": {
+    "name": "Ara",
+    "title": "Ask Ara",
+    "subtitle": "Jeju spirits & Tamna Aragil guide",
+    "open": "Ask Ara",
+    "close": "Close",
+    "imageAlt": "Ara, a brewing-jar character wearing a headset",
+    "greeting": "Hi, I'm Ara. Ask me anything about Jeju traditional spirits and the Tamna Aragil brewery.",
+    "placeholder": "Type your question",
+    "send": "Send",
+    "thinking": "Ara is thinking…",
+    "suggestions": [
+      "What is Gosori-sul?",
+      "Recommend a sweet spirit",
+      "What experience programs are there?"
+    ],
+    "errors": {
+      "busy": "That was quick! Please wait a moment and ask again.",
+      "notReady": "Ara is still resting. See you soon!",
+      "failed": "I couldn't get an answer just now.",
+      "tooLong": "Please keep it under 500 characters."
+    },
+    "retry": "Try again",
+    "reset": "New chat",
+    "note": "Answers come from an AI and may be wrong. Please check details through the contact section. Excessive drinking harms your health."
+  },
   "ui": {
     "navLabel": "Sections",
     "langLabel": "Language",

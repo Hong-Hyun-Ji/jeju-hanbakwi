@@ -13,6 +13,7 @@ import '../theme.dart';
 import '../widgets/brew_art.dart';
 import '../widgets/hold_button.dart';
 import '../widgets/lang_switch.dart';
+import '../widgets/chat_bot.dart';
 import '../widgets/section.dart';
 import 'my_brews_screen.dart';
 
@@ -59,6 +60,7 @@ class _BrewScreenState extends State<BrewScreen> {
   Widget build(BuildContext context) {
     final t = AppScope.dictOf(context);
     return Scaffold(
+      floatingActionButton: const ChatBotButton(),
       appBar: AppBar(
         titleSpacing: 0,
         leading: IconButton(

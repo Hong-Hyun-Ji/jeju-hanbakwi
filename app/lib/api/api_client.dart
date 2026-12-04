@@ -5,7 +5,9 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 
+import '../chat.dart';
 import '../config.dart';
+import '../i18n.dart';
 import '../models/liquor.dart';
 
 /// 서버가 돌려준 오류(또는 서버에 닿지 못한 상황)를 메시지로 담습니다.
@@ -39,10 +41,27 @@ class ApiClient {
     return LiquorList.fromJson(json as Map<String, dynamic>);
   }
 
-  Future<dynamic> _get(Uri uri) async {
+  /// 안내 챗봇 "아라" 에게 묻습니다. [messages] 는 지금까지의 대화(마지막은 user). 답 글을 돌려줍니다.
+  /// 오류 번호는 [ApiException.statusCode] 로 전해집니다. (docs/api.md 의 POST /chat)
+  Future<String> postChat(List<ChatMessage> messages, Lang lang) async {
+    final json = await _send(
+      () => _client.post(
+        Uri.parse('$baseUrl/chat'),
+        headers: {'Accept': 'application/json', 'Content-Type': 'application/json'},
+        body: jsonEncode({'lang': lang.name, 'messages': messages.map((m) => m.toJson()).toList()}),
+      ),
+    );
+    final reply = (json as Map<String, dynamic>)['reply'];
+    if (reply is! String || reply.isEmpty) throw const ApiException('서버가 빈 답을 보냈습니다.', statusCode: 502);
+    return reply;
+  }
+
+  Future<dynamic> _get(Uri uri) => _send(() => _client.get(uri, headers: {'Accept': 'application/json'}));
+
+  Future<dynamic> _send(Future<http.Response> Function() request) async {
     final http.Response response;
     try {
-      response = await _client.get(uri, headers: {'Accept': 'application/json'}).timeout(const Duration(seconds: 30));
+      response = await request().timeout(const Duration(seconds: 30));
     } catch (_) {
       // 서버가 꺼져 있거나 주소가 틀린 경우. 앱이 죽지 않고 안내 문구를 보여 주게 합니다.
       throw const ApiException('서버에 연결할 수 없습니다.');

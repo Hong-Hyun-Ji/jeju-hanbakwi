@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:jeju_hanbakwi/api/api_client.dart';
+import 'package:jeju_hanbakwi/chat.dart';
 import 'package:jeju_hanbakwi/dict.dart';
 import 'package:jeju_hanbakwi/i18n.dart';
 import 'package:jeju_hanbakwi/models/liquor.dart';
@@ -41,6 +42,22 @@ class FakeApi extends ApiClient {
   final List<Liquor> items;
   bool fail;
   final List<String> calls = [];
+
+  // 챗봇: 정해 둔 답을 주거나 오류 번호로 실패하고, 받은 대화를 기록합니다.
+  String chatReply = '고소리술은 증류주예요.';
+  int? chatStatus; // 값이 있으면 그 번호로 실패(null 이어도 chatOffline 이면 서버에 닿지 못함)
+  bool chatOffline = false;
+  final List<List<ChatMessage>> chatCalls = [];
+  final List<Lang> chatLangs = [];
+
+  @override
+  Future<String> postChat(List<ChatMessage> messages, Lang lang) async {
+    chatCalls.add(messages);
+    chatLangs.add(lang);
+    if (chatOffline) throw const ApiException('서버에 연결할 수 없습니다.');
+    if (chatStatus != null) throw ApiException('서버가 $chatStatus 로 답했습니다.', statusCode: chatStatus);
+    return chatReply;
+  }
 
   @override
   Future<LiquorList> getLiquors(String type) async {

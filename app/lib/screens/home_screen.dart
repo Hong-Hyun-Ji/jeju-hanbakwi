@@ -6,6 +6,7 @@ import '../controllers/liquors_controller.dart';
 import '../i18n.dart';
 import '../theme.dart';
 import '../widgets/lang_switch.dart';
+import '../widgets/chat_bot.dart';
 import '../widgets/section.dart';
 import 'brew_screen.dart';
 import 'sections/company_sections.dart';
@@ -128,6 +129,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     final t = AppScope.dictOf(context);
     return Scaffold(
+      floatingActionButton: const ChatBotButton(),
       appBar: AppBar(
         titleSpacing: 16,
         title: InkWell(

@@ -30,6 +30,16 @@ class AppColors {
 /// 술 빚기 체험 그림(widgets/brew_art.dart)의 색. 웹 BrewArt.tsx · BrewSimulator.tsx 의 그림 색과 같습니다.
 /// 화면 꾸밈 색(위 AppColors)과 섞이지 않게 그림 색만 따로 모았습니다.
 class ArtColors {
+  // 안내 챗봇 아라(widgets/chat_mascot.dart)
+  static const mascotClay = Color(0xFF8A4B2D);
+  static const mascotClayDark = Color(0xFF5E3019);
+  static const mascotRim = Color(0xFFA45D38);
+  static const mascotShine = Color(0xFFC98A5E);
+  static const mascotHeadset = Color(0xFF1D1D1D);
+  static const mascotCheek = Color(0xFFE8806F);
+  static const mascotMouthInk = Color(0xFF3B1D0E);
+  static const mascotMouthIn = Color(0xFF7A1F25);
+
   static const ink = Color(0xFF23201C);
   static const jarInside = Color(0xFF2B2622);
   static const jarClay = Color(0xFF5B3A24);

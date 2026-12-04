@@ -10,6 +10,7 @@ import '../my_brews.dart';
 import '../theme.dart';
 import '../widgets/brew_art.dart';
 import '../widgets/lang_switch.dart';
+import '../widgets/chat_bot.dart';
 import '../widgets/section.dart';
 import 'brew_screen.dart';
 
@@ -37,6 +38,7 @@ class MyBrewsScreen extends StatelessWidget {
     final t = AppScope.dictOf(context);
     final controller = AppScope.of(context).myBrews;
     return Scaffold(
+      floatingActionButton: const ChatBotButton(),
       appBar: AppBar(
         titleSpacing: 0,
         leading: IconButton(
