@@ -52,13 +52,14 @@ export function ChatBot({ lang }: { lang: Lang }) {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="fixed bottom-4 right-4 z-40 flex items-center gap-2 rounded-full border border-line bg-paper py-1.5 pl-1.5 pr-4 shadow-lg transition-transform hover:-translate-y-0.5"
+        // 휴대폰에서는 글자를 빼고 동그란 아라 얼굴만 둬서 화면 아래를 덜 가립니다.
+        className="fixed bottom-4 right-4 z-40 flex items-center gap-2 rounded-full border border-line bg-paper p-1.5 shadow-lg transition-transform hover:-translate-y-0.5 sm:pr-4"
         aria-label={t.open}
       >
         <span className="grid size-14 place-items-center rounded-full bg-mist">
           <ChatMascot size={44} />
         </span>
-        <span className="font-serif text-sm text-ink">{t.open}</span>
+        <span className="hidden font-serif text-sm text-ink sm:inline">{t.open}</span>
       </button>
     );
   }

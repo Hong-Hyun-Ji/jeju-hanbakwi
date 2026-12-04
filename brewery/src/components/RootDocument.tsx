@@ -11,11 +11,26 @@ import { HTML_LANG, LANGS, langPath, type Lang } from "@/lib/i18n";
 const FONTS = "family=Cormorant+Garamond:wght@300;400&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400;600;700";
 const FONTS_ZH = "&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;600;700";
 
+// 링크를 공유할 때 미리보기 그림의 주소를 완전한 주소로 만들 기준. 다른 주소로 배포하면 환경변수로 바꿉니다.
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://tamra-aragil-brewery.vercel.app";
+const OG_LOCALE: Record<Lang, string> = { ko: "ko_KR", en: "en_US", zh: "zh_CN" };
+
 export function pageMetadata(lang: Lang): Metadata {
   const t = getDict(lang);
   return {
+    metadataBase: new URL(SITE_URL),
     title: t.meta.title,
     description: t.meta.description,
+    // 카카오톡 · 메신저 · SNS 에 링크를 붙였을 때 보이는 미리보기 (public/og.png, 1200×630)
+    openGraph: {
+      type: "website",
+      siteName: t.brand.full,
+      title: t.meta.title,
+      description: t.meta.description,
+      locale: OG_LOCALE[lang],
+      images: [{ url: "/og.png", width: 1200, height: 630, alt: t.brand.full }],
+    },
+    twitter: { card: "summary_large_image", title: t.meta.title, description: t.meta.description, images: ["/og.png"] },
     // 검색 엔진에 "같은 내용의 다른 언어 주소" 를 알려 줍니다.
     alternates: {
       canonical: langPath(lang),
