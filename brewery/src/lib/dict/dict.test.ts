@@ -32,6 +32,17 @@ describe.each(LANGS)("글 사전 (%s)", (lang) => {
     expect(Object.keys(t.chat.errors)).toEqual(Object.keys(ko.chat.errors));
   });
 
+  it("동의 안내와 개인정보 처리방침의 항목 수가 한국어와 같습니다", () => {
+    expect(t.chat.consent.rows).toHaveLength(ko.chat.consent.rows.length);
+    expect(t.privacy.sections.map((s) => s.items.length)).toEqual(ko.privacy.sections.map((s) => s.items.length));
+  });
+
+  it("처리방침의 연락처 자리({phone} · {email})가 세 언어에 모두 있습니다", () => {
+    const all = t.privacy.sections.flatMap((s) => s.items).join(" ");
+    expect(all).toContain("{phone}");
+    expect(all).toContain("{email}");
+  });
+
   it("예시(확정 전) 표시가 한국어와 같은 자리에 붙습니다", () => {
     expect(t.story.chapters.map((c) => c.draft)).toEqual(ko.story.chapters.map((c) => c.draft));
   });

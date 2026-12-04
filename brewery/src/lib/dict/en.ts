@@ -184,6 +184,113 @@ export const en: Dict = {
     retry: "Try again",
     reset: "New chat",
     note: "Answers come from an AI and may be wrong. Please check details through the contact section. Excessive drinking harms your health.",
+    consent: {
+      "title": "Before you use the chatbot",
+      "intro": "When you ask Ara a question, what you type is sent to an external AI (Google Gemini) to write the answer. You can use every other feature without agreeing.",
+      "rows": [
+        {
+          "k": "What we collect",
+          "v": "The questions and conversation you type into the chatbot (no name or contact details)"
+        },
+        {
+          "k": "Purpose",
+          "v": "To write an answer to your question"
+        },
+        {
+          "k": "Retention",
+          "v": "Our server does not store it. The recipient may keep it for a while under its own policy."
+        },
+        {
+          "k": "Recipient",
+          "v": "Google LLC (Gemini API) — sent to servers abroad, including the United States"
+        },
+        {
+          "k": "Your right to refuse",
+          "v": "If you refuse, everything except the chatbot still works"
+        }
+      ],
+      "readMore": "Read the full privacy policy",
+      "agree": "(Required) I have read the above and agree to the collection, use and overseas transfer of my personal information.",
+      "start": "Agree and start",
+      "decline": "Do not agree",
+      "withdraw": "Withdraw consent",
+      "policy": "Privacy policy"
+    },
+  },
+  privacy: {
+    "metaTitle": "Privacy Policy - Tamna Aragil Brewery",
+    "back": "Back to the brewery",
+    "title": "Privacy Policy",
+    "effective": "Effective 2026-12-04",
+    "draftNote": "* This is a draft notice for a learning project. Before real operation it needs review by the company (privacy officer) and legal counsel.",
+    "sections": [
+      {
+        "heading": "1. What we receive and why",
+        "items": [
+          "The questions and earlier messages (up to 20) you type into the chatbot \"Ara\" — used only to write answers.",
+          "Your connection address (IP) — counted in server memory for one minute to block excessive requests, and not stored. (It may remain in the hosting service's access logs.)",
+          "We do not receive your name, contact details, email, location or photos. There is no sign-up."
+        ]
+      },
+      {
+        "heading": "2. What stays on your device",
+        "items": [
+          "The age-check record (30 days), My Collection and the chatbot consent record stay on your device (browser or app) and are not sent to our server.",
+          "Clearing the browser or app data removes them."
+        ]
+      },
+      {
+        "heading": "3. Retention",
+        "items": [
+          "Our server does not store conversations; nothing remains after the answer is sent.",
+          "The recipients in section 4 may keep data for a while under their own policies."
+        ]
+      },
+      {
+        "heading": "4. Recipients and overseas transfer",
+        "items": [
+          "Google LLC (Gemini API): your question and conversation are sent to Google servers, including in the United States, each time you ask, to generate an answer.",
+          "Vercel (server hosting) and Supabase (catalog data): no user information is sent."
+        ]
+      },
+      {
+        "heading": "5. Your right to refuse",
+        "items": [
+          "We ask for consent only when you first use the chatbot. If you refuse, every other feature works as usual."
+        ]
+      },
+      {
+        "heading": "6. Withdrawing consent",
+        "items": [
+          "Press \"Withdraw consent\" under the chat window or the button on this page. Your consent record is erased, and you must agree again to use the chatbot."
+        ]
+      },
+      {
+        "heading": "7. Please be careful",
+        "items": [
+          "Do not type personal or sensitive information such as your name, phone number or ID number into the chatbot.",
+          "This service is for people aged 19 and over."
+        ]
+      },
+      {
+        "heading": "8. Contact",
+        "items": [
+          "Privacy officer: Tamna Aragil Agricultural Corporation (person in charge not yet decided)",
+          "Phone {phone} · Email {email}"
+        ]
+      },
+      {
+        "heading": "9. Changes to this policy",
+        "items": [
+          "If it changes, we update the effective date and ask for consent again when you next use the chatbot."
+        ]
+      }
+    ],
+    "withdrawTitle": "Withdraw consent",
+    "withdrawBody": "Withdrawing consent erases the consent record on this device.",
+    "withdrawButton": "Withdraw consent",
+    "withdrawDone": "Your consent record has been erased.",
+    "withdrawNone": "There is no saved consent record."
   },
   ui: {
     navLabel: "Sections",
