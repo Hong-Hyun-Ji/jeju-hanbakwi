@@ -1,5 +1,7 @@
 // 서버(api/, FastAPI)를 부르는 곳은 이 파일 하나뿐입니다. 화면 파일에서 fetch 를 직접 쓰지 않습니다.
 // 주소와 응답 모양은 docs/api.md 의 "/liquors" 를 따릅니다.
+import type { ChatMessage } from "./chat";
+import type { Lang } from "./i18n";
 import type { LiquorI18n, LiquorType } from "./liquor";
 
 // 서버 주소. 비밀 값이 아니라서 NEXT_PUBLIC_ 으로 둡니다. 없으면 로컬 서버를 씁니다.
@@ -40,4 +42,31 @@ export async function fetchLiquors(type: LiquorFilter, signal?: AbortSignal): Pr
   const res = await fetch(liquorsUrl(type), { signal });
   if (!res.ok) throw new Error(`서버가 ${res.status} 로 답했습니다.`);
   return res.json();
+}
+
+// ---------- 챗봇 (docs/api.md 의 POST /chat) ----------
+/** 서버가 오류 번호로 답했을 때. status 가 null 이면 서버에 닿지도 못한 것(꺼져 있음 · 인터넷 끊김). */
+export class ChatError extends Error {
+  constructor(public status: number | null) {
+    super(status ? `서버가 ${status} 로 답했습니다.` : "서버에 연결하지 못했습니다.");
+  }
+}
+
+export async function postChat(messages: ChatMessage[], lang: Lang, signal?: AbortSignal): Promise<string> {
+  let res: Response;
+  try {
+    res = await fetch(`${API_BASE}/chat`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ lang, messages }),
+      signal,
+    });
+  } catch (error) {
+    if (signal?.aborted) throw error; // 닫기 · 새 대화로 취소한 것은 오류가 아님
+    throw new ChatError(null);
+  }
+  if (!res.ok) throw new ChatError(res.status);
+  const body = (await res.json()) as { reply?: string };
+  if (!body.reply) throw new ChatError(502);
+  return body.reply;
 }

@@ -12,3 +12,37 @@ describe("liquorsUrl", () => {
     expect(url.searchParams.get("size")).toBe("50");
   });
 });
+
+import { afterEach, vi } from "vitest";
+import { ChatError, postChat } from "./api";
+
+describe("postChat", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("언어와 대화를 POST /chat 으로 보내고 reply 를 돌려줍니다", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(new Response(JSON.stringify({ reply: "안녕" }), { status: 200 }));
+    vi.stubGlobal("fetch", fetchMock);
+    await expect(postChat([{ role: "user", content: "q" }], "en")).resolves.toBe("안녕");
+    const [url, init] = fetchMock.mock.calls[0];
+    expect(String(url)).toMatch(/\/chat$/);
+    expect(init.method).toBe("POST");
+    expect(JSON.parse(init.body)).toEqual({ lang: "en", messages: [{ role: "user", content: "q" }] });
+  });
+
+  it("오류 번호는 ChatError 의 status 로 전해집니다", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response("{}", { status: 429 })));
+    await expect(postChat([{ role: "user", content: "q" }], "ko")).rejects.toMatchObject({ status: 429 });
+  });
+
+  it("서버가 꺼져 있으면 status 가 null 인 ChatError", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new TypeError("Failed to fetch")));
+    const error = await postChat([{ role: "user", content: "q" }], "ko").catch((e) => e);
+    expect(error).toBeInstanceOf(ChatError);
+    expect(error.status).toBeNull();
+  });
+
+  it("답 글이 비어 있으면 실패로 봅니다", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response("{}", { status: 200 })));
+    await expect(postChat([{ role: "user", content: "q" }], "ko")).rejects.toMatchObject({ status: 502 });
+  });
+});

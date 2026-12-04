@@ -27,6 +27,11 @@ describe.each(LANGS)("글 사전 (%s)", (lang) => {
     expect(t.milestones.items).toHaveLength(ko.milestones.items.length);
   });
 
+  it("챗봇의 추천 질문 개수와 오류 문구 종류가 한국어와 같습니다", () => {
+    expect(t.chat.suggestions).toHaveLength(ko.chat.suggestions.length);
+    expect(Object.keys(t.chat.errors)).toEqual(Object.keys(ko.chat.errors));
+  });
+
   it("예시(확정 전) 표시가 한국어와 같은 자리에 붙습니다", () => {
     expect(t.story.chapters.map((c) => c.draft)).toEqual(ko.story.chapters.map((c) => c.draft));
   });
