@@ -10,6 +10,7 @@
 | [tamra_portfolio(new1).pptx](tamra_portfolio%28new1%29.pptx) | **(new1) 슬라이드** — 챗봇 슬라이드에 개인정보 동의를 더함 |
 | [tamra_portfolio_slides(new1).pdf](tamra_portfolio_slides%28new1%29.pdf) | 위 (new1) PPT 를 PowerPoint 로 내보낸 PDF |
 | [tamra_intro(new1).mp4](tamra_intro%28new1%29.mp4) | **(new1) 소개 영상** 약 3분 31초 — 챗봇 앞에 개인정보 동의 화면(체크 → 동의하고 시작)을 넣고 해설을 고침 |
+| [tamra_intro(new2).mp4](tamra_intro%28new2%29.mp4) | **(new2) 3분 발표용 짧은 소개 영상 1분 50초** — 과제 안내(3분 발표)에 맞춰 나이 확인 · 역사 · 도감 · 번역 · 술 빚기 체험 · 개인정보 동의 · 챗봇 · 마무리로 줄임 |
 | [qr_web.png](qr_web.png) | 배포한 웹 <https://tamra-aragil-brewery.vercel.app> 으로 가는 QR 코드 |
 
 <img src="qr_web.png" alt="탐라아라길 양조장 웹으로 가는 QR 코드" width="180">
