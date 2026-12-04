@@ -6,6 +6,10 @@
 | [tamra_portfolio.pptx](tamra_portfolio.pptx) | 발표용 슬라이드 25장 (챗봇 "아라" 포함) — 주제 · 기획, 만들며 부딪힌 문제와 푼 방법, 구조, 기능, 회고 |
 | [tamra_portfolio_slides.pdf](tamra_portfolio_slides.pdf) | 위 PPT 를 PowerPoint 로 내보낸 PDF |
 | [tamra_intro.mp4](tamra_intro.mp4) | **소개 영상** 약 3분 16초 — 배포한 웹을 브라우저로 직접 조작하며 녹화하고 한국어 음성 해설을 붙임 (나이 확인 → 역사 · 도감 → 영어 · 중국어 번역 → 술 빚기 체험 → 나의 도감 → 챗봇 "아라") |
+| [tamra_portfolio(new1).pdf](tamra_portfolio%28new1%29.pdf) | **(new1) 포트폴리오 문서 다시 만듦** — 테스트 359건(서버 52 · 웹 139 · 앱 168), 개인정보 동의 · 처리방침(F-14), 챗봇 한글 섞임 보강, 커밋 95개로 고침. 옛 파일과 비교용으로 남겨 둠 |
+| [tamra_portfolio(new1).pptx](tamra_portfolio%28new1%29.pptx) | **(new1) 슬라이드** — 챗봇 슬라이드에 개인정보 동의를 더함 |
+| [tamra_portfolio_slides(new1).pdf](tamra_portfolio_slides%28new1%29.pdf) | 위 (new1) PPT 를 PowerPoint 로 내보낸 PDF |
+| [tamra_intro(new1).mp4](tamra_intro%28new1%29.mp4) | **(new1) 소개 영상** 약 3분 31초 — 챗봇 앞에 개인정보 동의 화면(체크 → 동의하고 시작)을 넣고 해설을 고침 |
 | [qr_web.png](qr_web.png) | 배포한 웹 <https://tamra-aragil-brewery.vercel.app> 으로 가는 QR 코드 |
 
 <img src="qr_web.png" alt="탐라아라길 양조장 웹으로 가는 QR 코드" width="180">
@@ -17,6 +21,6 @@
 ## 다시 만드는 방법
 
 - QR: `python -c "import qrcode; qrcode.make('https://tamra-aragil-brewery.vercel.app').save('portfolio/qr_web.png')"` (`pip install qrcode[pil]`)
-- 소개 영상: `pip install playwright edge-tts imageio-ffmpeg` 후 `python portfolio/src/make_intro_video.py` — 장면별 해설을 음성으로 만들고 크롬으로 웹을 조작하며 녹화해 합침. 결과는 `tmp_video/tamra_intro.mp4` 이므로 `portfolio/` 로 옮김
+- 소개 영상: `pip install playwright edge-tts imageio-ffmpeg` 후 `python portfolio/src/make_intro_video.py` — 장면별 해설을 음성으로 만들고 크롬으로 웹을 조작하며 녹화해 합침. 결과는 `tmp_video/tamra_intro(new1).mp4` 이므로 `portfolio/` 로 옮김
 - 포트폴리오 문서(PDF): `python portfolio/src/build_portfolio.py` — 글은 이 파일 안에 있고, 크롬(헤드리스)으로 PDF 를 뽑으며 쪽마다 내용이 넘치지 않는지도 재 줍니다. 캡처 그림은 `portfolio/src/img/`
 - 슬라이드 PDF: PowerPoint 에서 pptx 를 열고 "다른 이름으로 저장 → PDF"

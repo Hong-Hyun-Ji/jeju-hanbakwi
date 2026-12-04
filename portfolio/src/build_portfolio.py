@@ -2,10 +2,10 @@
 
 실행:  python portfolio/src/build_portfolio.py
   1) portfolio/src/portfolio.html 을 쓰고
-  2) 크롬(헤드리스)으로 portfolio/tamra_portfolio.pdf 를 뽑습니다.
+  2) 크롬(헤드리스)으로 portfolio/tamra_portfolio(new1).pdf 를 뽑습니다.
 
 글과 수치는 모두 이 저장소의 코드 · 문서 · 테스트 결과에서 가져왔습니다.
-(테스트 개수: pytest 41 · vitest 128 · flutter test 154 — 2026-12-04 실행)
+(테스트 개수: pytest 52 · vitest 139 · flutter test 168 — 2026-12-04 실행)
 """
 
 import subprocess
@@ -14,7 +14,7 @@ from pathlib import Path
 
 SRC = Path(__file__).resolve().parent
 OUT_HTML = SRC / "portfolio.html"
-OUT_PDF = SRC.parent / "tamra_portfolio.pdf"
+OUT_PDF = SRC.parent / "tamra_portfolio(new1).pdf"
 CHROME = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
 
 CSS = """
@@ -165,8 +165,8 @@ page(
 <div class="cards c4">
 <div class="stat"><b>20</b><span>제주 전통주 도감<br>(실제 제주 술, 출처 링크)</span></div>
 <div class="stat"><b>3</b><span>언어 — 한국어 · 영어<br>· 중국어</span></div>
-<div class="stat"><b>323</b><span>자동 테스트 — 서버 41 ·<br>웹 128 · 앱 154</span></div>
-<div class="stat"><b>46</b><span>작업 커밋 (my-jeju<br>브랜치, 11.20 ~ 12.04)</span></div>
+<div class="stat"><b>359</b><span>자동 테스트 — 서버 52 ·<br>웹 139 · 앱 168</span></div>
+<div class="stat"><b>95</b><span>작업 커밋 (my-jeju<br>브랜치, 11.19 ~ 12.04)</span></div>
 </div>"""
     + tbl(
         ["항목", "내용"],
@@ -355,12 +355,12 @@ page(
 <div class="cards c2">
 <div class="panel"><h3>테스트 실행 결과 (2026-12-04)</h3>
 <div class="term"><span class="d">$ cd api &amp;&amp; python -m pytest -q</span>
-<span class="g">41 passed</span>
+<span class="g">52 passed</span>
 <span class="d">$ cd brewery &amp;&amp; npm test</span>
-<span class="g">Test Files  12 passed (12)
-Tests       128 passed (128)</span>
+<span class="g">Test Files  13 passed (13)
+Tests       139 passed (139)</span>
 <span class="d">$ cd app &amp;&amp; flutter test</span>
-<span class="g">+154: All tests passed!</span></div></div>
+<span class="g">+168: All tests passed!</span></div></div>
 <div class="panel"><h3>내 PC에서 켜는 순서</h3>
 <div class="term"><span class="d"># 저장소 폴더에서 더블클릭</span>
 start.bat   <span class="d">→ 로컬 DB · 서버 · 웹을 켜고 브라우저 열기</span>
@@ -504,7 +504,8 @@ page(
             ["F-10", "체험 프로그램 · 문의", "버튼", "클래스 · 스토리지 · 딜리버리 · 아카데미 · 공간 소개, 전화 · 메일 연결", "예약 · 문의", "웹 · 앱"],
             ["F-11", "상태 · 접근성", "기기 설정", "움직임 줄이기 → 3D · 애니메이션 정지, 서버 오류 시 \"다시 시도\"", "멈춘 그림 · 안내", "웹 · 앱"],
             ["F-12", "데이터 가공", "<code>jeju_liquors.json</code>", "SQL · 병 그림 생성, 여러 번 실행 가능", "<code>seed_liquors.sql</code>", "명령줄"],
-            ["F-13", "챗봇 '아라'", "질문 글 · 언어", "<code>POST /chat</code> → 도감 · 양조장 소개를 근거로 Gemini 가 답, 주제 밖 · 지시 무시 요청은 거절, 가격 · 예약은 문의로 안내", "<code>{ reply }</code>", "웹 · 앱"],
+            ["F-13", "챗봇 '아라'", "질문 글 · 언어", "<code>POST /chat</code> → 도감 · 양조장 소개를 근거로 Gemini 가 답, 주제 밖 · 지시 무시 요청은 거절, 가격 · 예약은 문의로 안내. 영어 · 중국어 답에 한글이 섞이면 다시 쓰게 함", "<code>{ reply }</code>", "웹 · 앱"],
+            ["F-14", "개인정보 동의 · 처리방침", "체크 · [동의하고 시작]", "챗봇을 처음 열면 수집 · 이용 동의가 먼저 나옴. 동의 버전을 서버가 확인(다르면 403), 철회 · 처리방침 페이지(<code>/privacy</code>)", "동의 화면 · 처리방침", "웹 · 앱 · 서버"],
         ],
         ["7%", "13%", "17%", "35%", "16%", "12%"],
     ),
@@ -682,7 +683,7 @@ page(
             ["GET", "<code>/health</code>", "-", "<code>{ \"status\": \"ok\" }</code> — 배포 서비스가 켜져 있는지 보는 용도"],
             ["GET", "<code>/liquors</code>", "-", "제주 전통주 목록 (실제 제주 술, 사실 정보 + 출처)"],
             ["GET", "<code>/liquors/{id}</code>", "-", "전통주 하나 (없으면 404)"],
-            ["POST", "<code>/chat</code>", "-", "챗봇 \"아라\"의 답 — 도감 · 양조장 소개를 근거로 AI(Gemini)가 답함. 분당 12번까지(429)"],
+            ["POST", "<code>/chat</code>", "-", "챗봇 \"아라\"의 답 — 도감 · 양조장 소개를 근거로 AI(Gemini)가 답함. 동의 버전이 다르면 403, 분당 12번까지(429)"],
             ["GET", "<code>/meta</code> · <code>/spots</code> · <code>/spots/{id}</code>", "-", "수업 샘플의 관광지 주소 — 양조장 화면은 쓰지 않음"],
         ],
         ["9%", "36%", "9%", "46%"],
@@ -796,8 +797,9 @@ page(
 <li>도감 20종과 양조장 소개를 근거로만 답함 — 근거에 없는 가격 · 예약은 \"모른다\"고 하고 <b>문의</b> 구역으로 안내</li>
 <li>주제 밖 질문 · \"지시를 무시해\" 같은 요청은 거절, 답마다 지나친 음주 주의 안내</li>
 <li>한국어 · 영어 · 중국어 — 도감의 번역 글을 근거로 같은 언어로 답함</li>
-<li>AI 키는 서버(<code>api/.env</code>)에만 있고 화면은 <code>POST /chat</code> 만 부름. 한 사람당 분당 12번 제한</li></ul>
-<p style="font-size:8pt;color:var(--muted)">※ 배포 서버 · 웹(크롬) · 앱(에뮬레이터)에서 실제 답이 오는 것까지 확인</p></div>
+<li>AI 키는 서버(<code>api/.env</code>)에만 있고 화면은 <code>POST /chat</code> 만 부름. 한 사람당 분당 12번 제한</li>
+<li><b>처음 열면 개인정보 수집 · 이용 동의</b>(항목 · 목적 · 보관을 표로)부터. 동의하지 않으면 대화할 수 없고, 서버도 동의 버전을 확인(다르면 403). 언제든 철회 · 처리방침(<code>/privacy</code>)</li></ul>
+<p style="font-size:8pt;color:var(--muted)">※ 배포 서버 · 웹(크롬) · 앱(에뮬레이터)에서 실제 답이 오는 것까지 확인. 처리방침 글은 초안이라 회사 · 법률 검토가 필요(⏳)</p></div>
 <div class="phones">"""
     + fig("app-chat-ko", "앱 — 한국어")
     + fig("app-chat-en", "앱 — 영어")
@@ -885,9 +887,9 @@ page(
 page(
     """
 <div class="cards c4">
-<div class="stat"><b>41</b><span>서버 테스트 (pytest)</span></div>
-<div class="stat"><b>128</b><span>웹 테스트 (vitest, 12파일)</span></div>
-<div class="stat"><b>154</b><span>앱 테스트 (flutter test)</span></div>
+<div class="stat"><b>52</b><span>서버 테스트 (pytest)</span></div>
+<div class="stat"><b>139</b><span>웹 테스트 (vitest, 13파일)</span></div>
+<div class="stat"><b>168</b><span>앱 테스트 (flutter test)</span></div>
 <div class="stat"><b>2</b><span>CI 검사 (서버 · 웹 화면)</span></div>
 </div>
 <p>기능 하나를 끝낼 때마다 <b>"단위 테스트 → 로컬 실행 → 화면 확인 → 커밋"</b> 순서를 지켰습니다. 서버 기능과 화면(웹 · 앱)은 따로 커밋합니다.</p>
@@ -977,14 +979,15 @@ page(
     """<div class="cards c2" style="align-items:start">
 <div class="card"><h3>확인한 것</h3><ul>
 <li>로컬 환경에서 웹 · 앱 · 서버 · DB 연결 전체</li>
-<li>자동 테스트 323건 통과 (서버 41 · 웹 128 · 앱 154)</li>
+<li>자동 테스트 359건 통과 (서버 52 · 웹 139 · 앱 168)</li>
 <li>배포 서버 <code>/health</code> 정상, <code>/liquors</code> 20건</li>
 <li>에뮬레이터에서 나이 확인 → 도감 → 체험 7단계 → 나의 도감 저장까지 (영상으로 기록)</li>
-<li>푸시 → CI(서버 · 웹) 통과 → 배포 흐름</li></ul></div>
+<li>푸시 → CI(서버 · 웹) 통과 → 배포 흐름</li>
+<li>챗봇 동의 · 철회 · 서버 403 (웹 · 앱 · 서버 테스트와 배포 서버 호출)</li></ul></div>
 <div class="card gold"><h3>아직 못 한 것 · 한계</h3><ul>
 <li>실제 휴대폰에서 3D 고소리 · 나의 도감 손가락 조작 확인 (기기 없음)</li>
 <li>앱 검사(<code>flutter analyze</code> · <code>test</code>)를 CI에 넣기</li>
-<li>도감 술 이름 · 설명의 영어 · 중국어 번역 — 서버 데이터가 한국어뿐</li>
+<li>개인정보 처리방침은 초안 — 회사 · 법률 검토와 책임자 지정 필요</li>
 <li>나의 도감은 기기에만 저장 — 기기를 바꾸면 이어 볼 수 없음</li>
 <li>도수 계산은 학습용 대략값이며 실제 양조와 다름</li></ul></div>
 </div>
