@@ -4,6 +4,8 @@ import 'package:jeju_hanbakwi/age_gate.dart';
 import 'package:jeju_hanbakwi/app.dart';
 import 'package:jeju_hanbakwi/app_scope.dart';
 import 'package:jeju_hanbakwi/brew_sim.dart';
+import 'package:jeju_hanbakwi/consent.dart';
+import 'package:jeju_hanbakwi/controllers/consent_controller.dart';
 import 'package:jeju_hanbakwi/controllers/my_brews_controller.dart';
 import 'package:jeju_hanbakwi/i18n.dart';
 import 'package:jeju_hanbakwi/models/liquor.dart';
@@ -41,6 +43,7 @@ void main() {
         dicts: dicts,
         ageStore: store ?? MemoryAgeStore(confirmed),
         myBrewsStore: MemoryMyBrewsStore(),
+        consentStore: MemoryConsentStore(),
         initialLang: lang,
       ),
     );
@@ -197,11 +200,14 @@ void main() {
       phone(tester);
       final myBrews = MyBrewsController(store ?? MemoryMyBrewsStore())..load();
       addTearDown(myBrews.dispose);
+      final consent = ChatConsentController(MemoryConsentStore());
+      addTearDown(consent.dispose);
       await tester.pumpWidget(
         AppScope(
           api: FakeApi(),
           dicts: dicts,
           myBrews: myBrews,
+          consent: consent,
           lang: ValueNotifier(Lang.ko),
           child: MaterialApp(theme: buildTheme(), home: home),
         ),

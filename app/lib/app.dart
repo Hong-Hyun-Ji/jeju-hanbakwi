@@ -4,6 +4,8 @@ import 'age_gate.dart';
 import 'api/api_client.dart';
 import 'app_scope.dart';
 import 'brand.dart';
+import 'consent.dart';
+import 'controllers/consent_controller.dart';
 import 'controllers/my_brews_controller.dart';
 import 'dict.dart';
 import 'i18n.dart';
@@ -13,7 +15,7 @@ import 'screens/home_screen.dart';
 import 'theme.dart';
 import 'widgets/tap_gosori.dart';
 
-/// 앱의 뿌리. api · 글 사전 · 기기 저장소(나이 확인, 나의 도감)를 밖에서 받으므로 테스트에서 가짜를 넣을 수 있습니다.
+/// 앱의 뿌리. api · 글 사전 · 기기 저장소(나이 확인, 나의 도감, 챗봇 동의)를 밖에서 받으므로 테스트에서 가짜를 넣을 수 있습니다.
 class BreweryApp extends StatefulWidget {
   const BreweryApp({
     super.key,
@@ -21,6 +23,7 @@ class BreweryApp extends StatefulWidget {
     required this.dicts,
     required this.ageStore,
     required this.myBrewsStore,
+    required this.consentStore,
     this.initialLang = Lang.ko,
   });
 
@@ -28,6 +31,7 @@ class BreweryApp extends StatefulWidget {
   final Map<Lang, Dict> dicts;
   final AgeStore ageStore;
   final MyBrewsStore myBrewsStore;
+  final ConsentStore consentStore;
   final Lang initialLang;
 
   @override
@@ -37,11 +41,13 @@ class BreweryApp extends StatefulWidget {
 class _BreweryAppState extends State<BreweryApp> {
   late final ValueNotifier<Lang> _lang = ValueNotifier(widget.initialLang);
   late final MyBrewsController _myBrews = MyBrewsController(widget.myBrewsStore)..load();
+  late final ChatConsentController _consent = ChatConsentController(widget.consentStore)..load();
 
   @override
   void dispose() {
     _lang.dispose();
     _myBrews.dispose();
+    _consent.dispose();
     super.dispose();
   }
 
@@ -51,6 +57,7 @@ class _BreweryAppState extends State<BreweryApp> {
       api: widget.api,
       dicts: widget.dicts,
       myBrews: _myBrews,
+      consent: _consent,
       lang: _lang,
       child: MaterialApp(
         title: Brand.appName,

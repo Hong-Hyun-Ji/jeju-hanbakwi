@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 
 import 'api/api_client.dart';
+import 'controllers/consent_controller.dart';
 import 'controllers/my_brews_controller.dart';
 import 'dict.dart';
 import 'i18n.dart';
@@ -17,6 +18,7 @@ class AppScope extends InheritedNotifier<ValueNotifier<Lang>> {
     required this.api,
     required this.dicts,
     required this.myBrews,
+    required this.consent,
     required ValueNotifier<Lang> lang,
     required super.child,
   }) : super(notifier: lang);
@@ -26,6 +28,9 @@ class AppScope extends InheritedNotifier<ValueNotifier<Lang>> {
 
   /// 술 빚기 체험에서 담은 술 (이 휴대폰에 저장)
   final MyBrewsController myBrews;
+
+  /// 챗봇 이용 동의 (이 휴대폰에 저장)
+  final ChatConsentController consent;
 
   ValueNotifier<Lang> get lang => notifier!;
 

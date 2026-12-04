@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 
 import '../app_scope.dart';
 import '../chat.dart';
+import '../controllers/consent_controller.dart';
 import '../controllers/chat_controller.dart';
 import '../dict.dart';
 import '../i18n.dart';
+import '../screens/privacy_screen.dart';
 import '../theme.dart';
 import 'chat_mascot.dart';
 
@@ -90,6 +92,7 @@ class _ChatSheetState extends State<_ChatSheet> {
   final _input = TextEditingController();
   final _scroll = ScrollController();
   bool _tooLong = false;
+  bool _checked = false; // 동의 체크칸
 
   ChatController get chat => widget.chat;
 
@@ -117,7 +120,7 @@ class _ChatSheetState extends State<_ChatSheet> {
   }
 
   void _submit(String raw) {
-    if (chat.phase == ChatPhase.sending) return;
+    if (!AppScope.of(context).consent.agreed || chat.phase == ChatPhase.sending) return;
     final checked = checkInput(raw);
     if (!checked.ok) {
       setState(() => _tooLong = checked.reason == 'tooLong');
@@ -132,6 +135,7 @@ class _ChatSheetState extends State<_ChatSheet> {
   Widget build(BuildContext context) {
     final t = AppScope.dictOf(context);
     final lang = AppScope.of(context).lang.value;
+    final consent = AppScope.of(context).consent;
     final keyboard = MediaQuery.of(context).viewInsets.bottom;
     return AnimatedPadding(
       duration: const Duration(milliseconds: 100),
@@ -139,12 +143,15 @@ class _ChatSheetState extends State<_ChatSheet> {
       child: SizedBox(
         height: MediaQuery.of(context).size.height * 0.88,
         child: ListenableBuilder(
-          listenable: chat,
+          listenable: Listenable.merge([chat, consent]),
           builder: (context, _) {
             final asked = chat.messages.any((m) => m.role == 'user');
             return Column(
               children: [
                 _header(t, asked),
+                if (!consent.agreed)
+                  Expanded(child: _consentPanel(t, consent))
+                else ...[
                 Expanded(
                   child: ListView(
                     controller: _scroll,
@@ -181,12 +188,110 @@ class _ChatSheetState extends State<_ChatSheet> {
                     ],
                   ),
                 ),
-                _footer(t),
+                _footer(t, consent),
+                ],
               ],
             );
           },
         ),
       ),
+    );
+  }
+
+  static final _linkStyle = TextButton.styleFrom(
+    foregroundColor: AppColors.muted,
+    minimumSize: const Size(48, 40),
+    padding: const EdgeInsets.only(right: 12),
+    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+  );
+  static const _linkText = TextStyle(fontSize: 11, decoration: TextDecoration.underline);
+
+  void _openPolicy() => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const PrivacyScreen()));
+
+  /// 처음 쓸 때 보이는 동의 안내. 체크해야 [동의하고 시작하기] 가 켜집니다. (웹 ChatBot.tsx 의 동의 화면)
+  Widget _consentPanel(Dict t, ChatConsentController consent) {
+    // 안내는 스크롤, 체크칸과 버튼은 아래에 고정해서 작은 화면에서도 바로 눌러지게 합니다.
+    return Column(
+      children: [
+        Expanded(
+          child: ListView(
+            padding: const EdgeInsets.all(16),
+            children: [
+              Text(t.text('chat.consent.title'), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
+              const SizedBox(height: 8),
+              Text(t.text('chat.consent.intro'), style: const TextStyle(fontSize: 14, height: 1.5)),
+              const SizedBox(height: 12),
+              Container(
+                decoration: BoxDecoration(border: Border.all(color: AppColors.line)),
+                child: Column(
+                  children: [
+                    for (final (i, row) in t.items('chat.consent.rows').indexed)
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                        decoration: BoxDecoration(border: i == 0 ? null : const Border(top: BorderSide(color: AppColors.line))),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            SizedBox(width: 84, child: Text(row['k'] as String, style: const TextStyle(fontSize: 13, color: AppColors.muted))),
+                            Expanded(child: Text(row['v'] as String, style: const TextStyle(fontSize: 13, height: 1.5))),
+                          ],
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: TextButton(
+                  onPressed: _openPolicy,
+                  style: TextButton.styleFrom(foregroundColor: AppColors.ink, padding: EdgeInsets.zero, minimumSize: const Size(48, 44)),
+                  child: Text(t.text('chat.consent.readMore'), style: const TextStyle(fontSize: 14, decoration: TextDecoration.underline)),
+                ),
+              ),
+            ],
+          ),
+        ),
+        Container(
+          decoration: const BoxDecoration(border: Border(top: BorderSide(color: AppColors.line))),
+          padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
+          child: Column(
+            children: [
+              CheckboxListTile(
+                value: _checked,
+                onChanged: (v) => setState(() => _checked = v ?? false),
+                controlAffinity: ListTileControlAffinity.leading,
+                contentPadding: EdgeInsets.zero,
+                activeColor: AppColors.red,
+                title: Text(t.text('chat.consent.agree'), style: const TextStyle(fontSize: 13, height: 1.5)),
+              ),
+              Row(
+                children: [
+                  Expanded(
+                    child: FilledButton(
+                      onPressed: _checked ? consent.agree : null,
+                      style: FilledButton.styleFrom(backgroundColor: AppColors.red, shape: const RoundedRectangleBorder(), minimumSize: const Size(0, 48)),
+                      child: Text(t.text('chat.consent.start')),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: OutlinedButton(
+                      onPressed: () => Navigator.of(context).pop(),
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: AppColors.ink,
+                        side: const BorderSide(color: AppColors.dark),
+                        shape: const RoundedRectangleBorder(),
+                        minimumSize: const Size(0, 48),
+                      ),
+                      child: Text(t.text('chat.consent.decline')),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 
@@ -263,7 +368,7 @@ class _ChatSheetState extends State<_ChatSheet> {
     );
   }
 
-  Widget _footer(Dict t) {
+  Widget _footer(Dict t, ChatConsentController consent) {
     return Container(
       decoration: const BoxDecoration(border: Border(top: BorderSide(color: AppColors.line))),
       padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
@@ -309,6 +414,25 @@ class _ChatSheetState extends State<_ChatSheet> {
           ),
           const SizedBox(height: 8),
           Text(t.text('chat.note'), style: const TextStyle(fontSize: 11, color: AppColors.muted, height: 1.4)),
+          Wrap(
+            // 좁은 화면에서 영어 · 중국어 글이 길어도 줄을 바꿔 넘치지 않게 합니다.
+            children: [
+              TextButton(
+                onPressed: _openPolicy,
+                style: _linkStyle,
+                child: Text(t.text('chat.consent.policy'), style: _linkText),
+              ),
+              TextButton(
+                onPressed: () {
+                  chat.reset(); // 철회하면 지금 대화도 지웁니다
+                  consent.withdraw();
+                  setState(() => _checked = false);
+                },
+                style: _linkStyle,
+                child: Text(t.text('chat.consent.withdraw'), style: _linkText),
+              ),
+            ],
+          ),
         ],
       ),
     );

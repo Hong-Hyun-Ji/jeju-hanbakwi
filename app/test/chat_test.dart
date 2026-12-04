@@ -9,8 +9,8 @@ import 'package:http/testing.dart';
 import 'package:jeju_hanbakwi/api/api_client.dart';
 import 'package:jeju_hanbakwi/app.dart';
 import 'package:jeju_hanbakwi/chat.dart';
+import 'package:jeju_hanbakwi/consent.dart';
 import 'package:jeju_hanbakwi/controllers/chat_controller.dart';
-import 'package:jeju_hanbakwi/controllers/my_brews_controller.dart';
 import 'package:jeju_hanbakwi/i18n.dart';
 import 'package:jeju_hanbakwi/my_brews.dart';
 import 'package:jeju_hanbakwi/age_gate.dart';
@@ -175,6 +175,7 @@ void main() {
   group('채팅창 화면', () {
     final dicts = loadTestDicts();
     final confirmed = '${DateTime.now().millisecondsSinceEpoch - 1000}';
+    final agreedRecord = makeConsent(DateTime.now().millisecondsSinceEpoch); // 이미 동의한 기기
 
     Future<void> pumpApp(WidgetTester tester, FakeApi api, {Lang lang = Lang.ko}) async {
       tester.view.physicalSize = const Size(1080, 2340);
@@ -186,6 +187,7 @@ void main() {
           dicts: dicts,
           ageStore: MemoryAgeStore(confirmed),
           myBrewsStore: MemoryMyBrewsStore(),
+          consentStore: MemoryConsentStore(agreedRecord),
           initialLang: lang,
         ),
       );
