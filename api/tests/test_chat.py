@@ -4,6 +4,7 @@ import httpx
 import pytest
 
 import main
+from config import CONSENT_VERSION
 from deps import get_chat_limiter
 from services import chat as chat_service
 from services.gemini import GeminiClient, GeminiError, GeminiUnavailable
@@ -11,9 +12,9 @@ from services.ratelimit import RateLimiter
 from tests.fakes import LIQUORS
 
 
-def ask(client, text="고소리술이 뭐예요?", lang="ko", extra=None, headers=None):
+def ask(client, text="고소리술이 뭐예요?", lang="ko", extra=None, headers=None, consent=CONSENT_VERSION):
     messages = (extra or []) + [{"role": "user", "content": text}]
-    return client.post("/chat", json={"lang": lang, "messages": messages}, headers=headers or {})
+    return client.post("/chat", json={"lang": lang, "consent": consent, "messages": messages}, headers=headers or {})
 
 
 def test_chat_returns_reply(client, gemini):
@@ -60,6 +61,26 @@ def test_language_is_passed_to_prompt(client, gemini):
 def test_bad_requests_are_rejected(client, gemini, body):
     assert client.post("/chat", json=body).status_code == 422
     assert gemini.calls == []  # AI 는 부르지 않음
+
+
+@pytest.mark.parametrize("consent", ["", "1999-01-01", "2026-12-04 "])
+def test_without_valid_consent_is_403(client, gemini, consent):
+    response = ask(client, consent=consent)
+    assert response.status_code == 403
+    assert gemini.calls == []  # 동의 없이는 AI 를 부르지 않음
+
+
+def test_missing_consent_field_is_403(client, gemini):
+    body = {"messages": [{"role": "user", "content": "안녕"}]}
+    assert client.post("/chat", json=body).status_code == 403
+    assert gemini.calls == []
+
+
+def test_consent_is_checked_before_rate_limit(client, gemini):
+    limiter = RateLimiter(limit=1)
+    main.app.dependency_overrides[get_chat_limiter] = lambda: limiter
+    assert ask(client, consent="").status_code == 403
+    assert ask(client).status_code == 200  # 동의 없는 시도는 한도를 쓰지 않음
 
 
 def test_no_key_is_503(client, gemini):

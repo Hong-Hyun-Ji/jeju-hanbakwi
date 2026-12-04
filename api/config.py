@@ -30,4 +30,7 @@ class Settings:
     allowed_origins = [o.strip() for o in _env("ALLOWED_ORIGINS", "http://localhost:3000").split(",") if o.strip()]
 
 
+# 챗봇 이용 동의의 기준 버전 = 개인정보 처리방침 시행일. 방침을 고치면 웹 · 앱의 같은 상수와 함께 올립니다.
+CONSENT_VERSION = "2026-12-04"
+
 settings = Settings()

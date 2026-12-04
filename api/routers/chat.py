@@ -2,6 +2,7 @@
 
 from fastapi import APIRouter, Depends, HTTPException, Request
 
+from config import CONSENT_VERSION
 from deps import get_chat_limiter, get_gemini
 from repo import get_repo
 from schemas import ChatReply, ChatRequest
@@ -13,6 +14,9 @@ router = APIRouter(tags=["챗봇"])
 
 @router.post("/chat", response_model=ChatReply)
 def chat(body: ChatRequest, request: Request, repo=Depends(get_repo), gemini=Depends(get_gemini), limiter=Depends(get_chat_limiter)):
+    # 동의 없이는 AI 를 부르지 않습니다. (글이 외부 AI 로 넘어가기 때문)
+    if body.consent != CONSENT_VERSION:
+        raise HTTPException(status_code=403, detail="개인정보 수집 · 이용 동의가 필요해요.")
     # 배포 서버(Vercel) 뒤에서는 진짜 접속자 주소가 x-forwarded-for 첫 칸에 있습니다.
     forwarded = request.headers.get("x-forwarded-for", "")
     who = forwarded.split(",")[0].strip() or (request.client.host if request.client else "unknown")

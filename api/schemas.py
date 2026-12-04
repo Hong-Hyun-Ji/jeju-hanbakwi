@@ -90,6 +90,8 @@ class ChatMessage(BaseModel):
 
 class ChatRequest(BaseModel):
     lang: Literal["ko", "en", "zh"] = "ko"
+    # 사용자가 동의한 개인정보 처리방침 버전. 맞는지는 routers/chat.py 가 확인합니다(없으면 403).
+    consent: str = ""
     messages: list[ChatMessage] = Field(min_length=1, max_length=20)
 
     def model_post_init(self, _):
