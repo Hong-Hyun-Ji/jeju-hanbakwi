@@ -82,9 +82,14 @@ class HeroSection extends StatelessWidget {
       ],
     );
 
+    // 웹처럼 첫 화면이 한 화면 높이를 채우게 해서, 수묵 풍경이 화면 맨 아래에 놓이게 합니다.
+    // (위 줄 · 구역 메뉴가 차지하는 높이를 뺍니다)
+    final media = MediaQuery.of(context);
+    final minHeight = media.size.height - media.padding.vertical - kToolbarHeight - 44;
     return Container(
       color: AppColors.paper,
       width: double.infinity,
+      constraints: BoxConstraints(minHeight: minHeight),
       child: Stack(
         children: [
           Positioned(
