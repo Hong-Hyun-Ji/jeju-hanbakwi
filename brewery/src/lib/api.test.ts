@@ -15,6 +15,7 @@ describe("liquorsUrl", () => {
 
 import { afterEach, vi } from "vitest";
 import { ChatError, postChat } from "./api";
+import { CONSENT_VERSION } from "./consent";
 
 describe("postChat", () => {
   afterEach(() => vi.unstubAllGlobals());
@@ -26,7 +27,7 @@ describe("postChat", () => {
     const [url, init] = fetchMock.mock.calls[0];
     expect(String(url)).toMatch(/\/chat$/);
     expect(init.method).toBe("POST");
-    expect(JSON.parse(init.body)).toEqual({ lang: "en", messages: [{ role: "user", content: "q" }] });
+    expect(JSON.parse(init.body)).toEqual({ lang: "en", consent: CONSENT_VERSION, messages: [{ role: "user", content: "q" }] }); // 동의한 방침 버전도 함께
   });
 
   it("오류 번호는 ChatError 의 status 로 전해집니다", async () => {

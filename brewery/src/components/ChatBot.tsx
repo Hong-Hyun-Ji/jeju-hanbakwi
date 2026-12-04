@@ -14,9 +14,15 @@ export function ChatBot({ lang }: { lang: Lang }) {
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState("");
   const [inputError, setInputError] = useState(false);
-  const { messages, status, send, retry, reset } = useChat(lang);
-  const { agreed, agree, withdraw } = useChatConsent();
   const [checked, setChecked] = useState(false);
+  const [consentChanged, setConsentChanged] = useState(false);
+  const { agreed, agree, withdraw } = useChatConsent();
+  // 서버가 "동의한 방침 버전이 달라요(403)" 라고 하면 동의를 지우고 안내를 다시 보여 줍니다.
+  const { messages, status, send, retry, reset } = useChat(lang, () => {
+    withdraw();
+    setChecked(false);
+    setConsentChanged(true);
+  });
   const logRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
 
@@ -87,6 +93,11 @@ export function ChatBot({ lang }: { lang: Lang }) {
         <div className="flex min-h-0 flex-1 flex-col text-sm leading-relaxed">
           {/* 안내는 스크롤, 체크칸과 버튼은 아래에 고정해서 작은 화면에서도 바로 눌러지게 합니다. */}
           <div className="flex-1 overflow-y-auto px-4 py-4">
+              {consentChanged && (
+              <p role="alert" className="mb-3 border border-red/40 bg-mist p-2 text-red">
+                {t.errors.consent}
+              </p>
+            )}
             <h3 className="font-serif text-base font-semibold">{t.consent.title}</h3>
             <p className="mt-2">{t.consent.intro}</p>
             <dl className="mt-3 divide-y divide-line border border-line">
@@ -107,7 +118,10 @@ export function ChatBot({ lang }: { lang: Lang }) {
               <span>{t.consent.agree}</span>
             </label>
             <div className="mt-3 grid grid-cols-2 gap-2">
-              <button type="button" disabled={!checked} onClick={agree} className="bg-red px-3 py-2.5 font-serif text-white hover:bg-dark disabled:opacity-40">
+              <button type="button" disabled={!checked} onClick={() => {
+                  agree();
+                  setConsentChanged(false);
+                }} className="bg-red px-3 py-2.5 font-serif text-white hover:bg-dark disabled:opacity-40">
                 {t.consent.start}
               </button>
               <button type="button" onClick={() => setOpen(false)} className="border border-dark px-3 py-2.5 font-serif hover:bg-dark hover:text-white">

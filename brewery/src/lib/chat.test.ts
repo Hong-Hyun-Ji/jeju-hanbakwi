@@ -3,6 +3,7 @@ import { checkInput, errorKind, MAX_CHARS, MAX_MESSAGES, withQuestion, type Chat
 
 describe("errorKind", () => {
   it("429 는 너무 빠름, 503 은 준비 안 됨, 나머지는 실패", () => {
+    expect(errorKind(403)).toBe("consent");
     expect(errorKind(429)).toBe("busy");
     expect(errorKind(503)).toBe("notReady");
     expect(errorKind(502)).toBe("failed");

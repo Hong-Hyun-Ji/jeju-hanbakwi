@@ -179,6 +179,7 @@ export const zh: Dict = {
       notReady: "阿拉还在休息，很快见面！",
       failed: "现在没能取得回答。",
       tooLong: "请控制在500字以内。",
+      consent: "同意内容已更新，请重新确认并同意。",
     },
     retry: "重试",
     reset: "新对话",

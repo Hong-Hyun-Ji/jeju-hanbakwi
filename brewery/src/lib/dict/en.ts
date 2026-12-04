@@ -180,6 +180,7 @@ export const en: Dict = {
       notReady: "Ara is still resting. See you soon!",
       failed: "I couldn't get an answer just now.",
       tooLong: "Please keep it under 500 characters.",
+      consent: "The consent terms have changed. Please review and agree again.",
     },
     retry: "Try again",
     reset: "New chat",

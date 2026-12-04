@@ -8,9 +8,10 @@ export const MAX_CHARS = 500;
 export const MAX_MESSAGES = 20;
 
 /** 서버가 돌려준 상태 번호를 화면의 오류 종류로 바꿉니다. 문구는 글 사전의 chat.errors 에 있습니다. */
-export type ChatErrorKind = "busy" | "notReady" | "failed";
+export type ChatErrorKind = "busy" | "notReady" | "failed" | "consent";
 
 export function errorKind(status: number | null): ChatErrorKind {
+  if (status === 403) return "consent"; // 서버가 요구하는 처리방침 버전과 다름 → 동의를 다시 받음
   if (status === 429) return "busy";
   if (status === 503) return "notReady";
   return "failed"; // 502 · 네트워크 끊김(status 없음) · 그 밖의 값

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { ChatError, postChat } from "@/lib/api";
 import { errorKind, withQuestion, type ChatErrorKind, type ChatMessage } from "@/lib/chat";
 import type { Lang } from "@/lib/i18n";
@@ -9,10 +9,14 @@ import type { Lang } from "@/lib/i18n";
 export type ChatStatus = { kind: "idle" } | { kind: "sending" } | { kind: "error"; error: ChatErrorKind };
 
 /** 아라와의 대화. 서버는 대화를 저장하지 않으므로 이전 대화를 매번 함께 보냅니다. */
-export function useChat(lang: Lang) {
+export function useChat(lang: Lang, onConsentRequired?: () => void) {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [status, setStatus] = useState<ChatStatus>({ kind: "idle" });
   const controller = useRef<AbortController | null>(null);
+  const consentCallback = useRef(onConsentRequired);
+  useEffect(() => {
+    consentCallback.current = onConsentRequired;
+  });
 
   const request = useCallback(
     async (conversation: ChatMessage[]) => {
@@ -28,7 +32,15 @@ export function useChat(lang: Lang) {
         setStatus({ kind: "idle" });
       } catch (error) {
         if (mine.signal.aborted) return; // 새 대화로 바꾸거나 창을 닫아 취소한 것
-        setStatus({ kind: "error", error: errorKind(error instanceof ChatError ? error.status : null) });
+        const kind = errorKind(error instanceof ChatError ? error.status : null);
+        if (kind === "consent") {
+          // 동의한 처리방침 버전이 서버와 다름: 대화를 비우고 화면이 동의를 다시 받게 알립니다.
+          setMessages([]);
+          setStatus({ kind: "idle" });
+          consentCallback.current?.();
+          return;
+        }
+        setStatus({ kind: "error", error: kind });
       }
     },
     [lang],

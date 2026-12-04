@@ -1,6 +1,7 @@
 // 서버(api/, FastAPI)를 부르는 곳은 이 파일 하나뿐입니다. 화면 파일에서 fetch 를 직접 쓰지 않습니다.
 // 주소와 응답 모양은 docs/api.md 의 "/liquors" 를 따릅니다.
 import type { ChatMessage } from "./chat";
+import { CONSENT_VERSION } from "./consent";
 import type { Lang } from "./i18n";
 import type { LiquorI18n, LiquorType } from "./liquor";
 
@@ -58,7 +59,8 @@ export async function postChat(messages: ChatMessage[], lang: Lang, signal?: Abo
     res = await fetch(`${API_BASE}/chat`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ lang, messages }),
+      // consent: 사용자가 동의한 처리방침 버전. 서버가 같은지 확인합니다(다르면 403).
+      body: JSON.stringify({ lang, consent: CONSENT_VERSION, messages }),
       signal,
     });
   } catch (error) {
