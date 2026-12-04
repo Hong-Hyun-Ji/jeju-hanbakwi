@@ -65,3 +65,17 @@
 | `S065.jpg` | 성산일출축제 | Sukkim1996 | CC BY-SA 4.0 | [보기](https://commons.wikimedia.org/wiki/File:Sunrise_with_Seongsan_Ilchulbong.jpg) |
 | `S066.jpg` | 서귀포유채꽃축제 | Joycekim77 | CC BY-SA 3.0 | [보기](https://commons.wikimedia.org/wiki/File:Canola_Flowers_Jeju_Island-_%EC%A0%9C%EC%A3%BC%EB%8F%84_%EC%9C%A0%EC%B1%84%EA%BD%83.jpg) |
 | `S067.jpg` | 제주레일바이크 | ProjectManhattan | CC BY-SA 3.0 | [보기](https://commons.wikimedia.org/wiki/File:Jeju_Rail_Bike.jpg) |
+
+## 양조장 화면(`brewery/`, `app/`)의 제품 · 회사 사진
+
+위의 위키미디어 사진과는 별개입니다. 도감의 병 그림(`public/bottles/*.svg`)과 첫 화면 수묵 풍경(`public/art/ink-jeju.svg`)은 직접 그린 것입니다.
+
+| 파일 (`brewery/public/products/`, 앱은 `app/assets/products/` 복사본) | 쓰는 곳 | 출처 | 이용 조건 |
+|---|---|---|---|
+| `camellia.jpg` · `canola.jpg` · `buckwheat.jpg` | 꽃술 3종 | 탐라아라길 양조장이 과제용으로 준 제품 사진(병 + 상자) | 과제 안내: 로고 · 제품 사진은 **과제용으로만** 사용 |
+| `craft-nuruk.jpg` · `craft-barley.jpg` · `craft-onggi.jpg` · `experience-cellar.jpg` | 제품 · 체험 구역 | 회사소개서(PDF)에서 잘라 낸 사진 | 같은 조건. ⏳ 원본 · 촬영자 · 사진별 허락은 회사에 확인 필요 |
+
+- ⏳ 꽃술 3장이 회사가 준 파일 그대로인지는 전달받은 원본과 대조하지 못했습니다(커밋 기록 "받은 제품 사진"이 근거).
+- 과제용 사진이므로 발표가 끝나면 공개 웹 · 저장소에서 내리거나 직접 그린 그림으로 바꿀지 정해야 합니다.
+- 회사에서 사진 사용을 따로 허락하면 이 표에 날짜와 범위를 적습니다.
+
