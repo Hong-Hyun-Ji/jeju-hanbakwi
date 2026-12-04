@@ -65,6 +65,7 @@
 | `api/` | 서버 (FastAPI · 포트 8000) — `/health`, `/liquors`, `/chat` |
 | `supabase/` | DB 테이블 정의(`migrations/`)와 전통주 데이터(`jeju_liquors.json` → `seed_liquors.sql`) |
 | `portfolio/` | 제출물 (PPT · PDF · 영상 · QR) |
+| `tools/` | `sync_readme.py` — README 의 서버 주소 표 · 테스트 개수를 코드에서 다시 만듦 |
 | `docs/` | 문서 (아래 "문서" 표) |
 
 **수업 샘플에서 남은 것 — 이 서비스는 쓰지 않습니다 (참고용)**
@@ -76,6 +77,22 @@
 | `api/routers/spots.py` | 샘플의 `/meta` · `/spots` 주소(관광지). 양조장 화면은 부르지 않음 |
 
 헷갈리면 이 표만 기억하세요: **만든 것 = `brewery/` `app/` `api/`(`/liquors` `/chat`) `supabase/`**, 나머지는 샘플.
+
+**서버 주소 (자동으로 맞춰지는 표)**
+
+<!-- AUTO:api -->
+| 방법 | 주소 | 무엇 |
+|---|---|---|
+| GET | `/health` | 서버가 켜져 있는지 확인 |
+| GET | `/liquors` | 전통주 도감 (양조장 화면이 씀) |
+| GET | `/liquors/{liquor_id}` | 전통주 도감 (양조장 화면이 씀) |
+| POST | `/chat` | 챗봇 "아라" (양조장 화면이 씀) |
+| GET | `/meta` | 수업 샘플의 관광지 (양조장 화면은 안 씀) |
+| GET | `/spots` | 수업 샘플의 관광지 (양조장 화면은 안 씀) |
+| GET | `/spots/{spot_id}` | 수업 샘플의 관광지 (양조장 화면은 안 씀) |
+
+*(이 표는 `tools/sync_readme.py` 가 서버 코드에서 만듭니다. 요청 · 응답 모양은 [docs/api.md](docs/api.md).)*
+<!-- /AUTO:api -->
 
 ## 4. 지키는 규칙
 
@@ -186,6 +203,16 @@ cd app && flutter run --dart-define-from-file=env.json
 | 서버 `api/` | `pytest` |
 | 웹 `brewery/` | `npm run lint` · `npx tsc --noEmit` · `npm test` · `npm run build` |
 | 앱 `app/` | `flutter analyze` · `flutter test` |
+
+<!-- AUTO:tests -->
+| 어디 | 검사 | 자동 테스트 |
+|---|---|---|
+| 서버 `api/` | `pytest` | 52건 |
+| 웹 `brewery/` | `vitest` | 139건 |
+| 앱 `app/` | `flutter test` | 168건 |
+
+*(마지막으로 돌린 날 2026-12-04. `tools/sync_readme.py` 가 직접 돌려서 적습니다.)*
+<!-- /AUTO:tests -->
 
 웹 글을 고쳤으면 앱에도 옮깁니다: 저장소 루트에서 `node app/tool/export_dict.mjs` → `flutter test`.
 

@@ -27,6 +27,8 @@ jobs:
           cache-dependency-path: api/requirements*.txt
       - run: pip install -r requirements-dev.txt
       - run: pytest -q
+      # README 의 서버 주소 표가 서버 코드와 같은지 확인(다르면 tools/sync_readme.py 로 고쳐서 함께 커밋)
+      - run: python ../tools/sync_readme.py --check
 
   # 양조장 화면(brewery): 린트 → 타입 → 테스트 → 빌드. AGENTS.md 의 "통과해야 하는 검사" 와 같습니다.
   brewery:
