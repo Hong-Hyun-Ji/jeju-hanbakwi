@@ -84,31 +84,36 @@ export function ChatBot({ lang }: { lang: Lang }) {
       </header>
 
       {!agreed ? (
-        <div className="flex-1 overflow-y-auto px-4 py-4 text-sm leading-relaxed">
-          <h3 className="font-serif text-base font-semibold">{t.consent.title}</h3>
-          <p className="mt-2">{t.consent.intro}</p>
-          <dl className="mt-3 divide-y divide-line border border-line">
-            {t.consent.rows.map((r) => (
-              <div key={r.k} className="grid grid-cols-[5.5rem_1fr] gap-2 px-3 py-2">
-                <dt className="text-muted">{r.k}</dt>
-                <dd>{r.v}</dd>
-              </div>
-            ))}
-          </dl>
-          <a href={privacyPath(lang)} target="_blank" rel="noreferrer" className="mt-3 inline-block border-b border-ink pb-0.5 font-serif hover:text-red">
-            {t.consent.readMore}
-          </a>
-          <label className="mt-4 flex cursor-pointer items-start gap-2">
-            <input type="checkbox" checked={checked} onChange={(e) => setChecked(e.target.checked)} className="mt-1 size-4 accent-red" />
-            <span>{t.consent.agree}</span>
-          </label>
-          <div className="mt-4 grid grid-cols-2 gap-2">
-            <button type="button" disabled={!checked} onClick={agree} className="bg-red px-3 py-2.5 font-serif text-white hover:bg-dark disabled:opacity-40">
-              {t.consent.start}
-            </button>
-            <button type="button" onClick={() => setOpen(false)} className="border border-dark px-3 py-2.5 font-serif hover:bg-dark hover:text-white">
-              {t.consent.decline}
-            </button>
+        <div className="flex min-h-0 flex-1 flex-col text-sm leading-relaxed">
+          {/* 안내는 스크롤, 체크칸과 버튼은 아래에 고정해서 작은 화면에서도 바로 눌러지게 합니다. */}
+          <div className="flex-1 overflow-y-auto px-4 py-4">
+            <h3 className="font-serif text-base font-semibold">{t.consent.title}</h3>
+            <p className="mt-2">{t.consent.intro}</p>
+            <dl className="mt-3 divide-y divide-line border border-line">
+              {t.consent.rows.map((r) => (
+                <div key={r.k} className="grid grid-cols-[5.5rem_1fr] gap-2 px-3 py-2">
+                  <dt className="text-muted">{r.k}</dt>
+                  <dd>{r.v}</dd>
+                </div>
+              ))}
+            </dl>
+            <a href={privacyPath(lang)} target="_blank" rel="noreferrer" className="mt-3 inline-block border-b border-ink pb-0.5 font-serif hover:text-red">
+              {t.consent.readMore}
+            </a>
+          </div>
+          <div className="border-t border-line px-4 pb-3 pt-3">
+            <label className="flex cursor-pointer items-start gap-2">
+              <input type="checkbox" checked={checked} onChange={(e) => setChecked(e.target.checked)} className="mt-1 size-4 accent-red" />
+              <span>{t.consent.agree}</span>
+            </label>
+            <div className="mt-3 grid grid-cols-2 gap-2">
+              <button type="button" disabled={!checked} onClick={agree} className="bg-red px-3 py-2.5 font-serif text-white hover:bg-dark disabled:opacity-40">
+                {t.consent.start}
+              </button>
+              <button type="button" onClick={() => setOpen(false)} className="border border-dark px-3 py-2.5 font-serif hover:bg-dark hover:text-white">
+                {t.consent.decline}
+              </button>
+            </div>
           </div>
         </div>
       ) : (
