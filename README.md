@@ -31,9 +31,9 @@
 
 | 번호 | 무엇 | 어디 |
 |---|---|---|
-| 1 | 포트폴리오 (PDF 25쪽, 개요 · 아키텍처 · 유스케이스 · 기능/화면 명세 · DB · API · 테스트 · 배포) | [portfolio/tamra_portfolio.pdf](portfolio/tamra_portfolio.pdf) |
-| 2 | 포트폴리오 PPT (25장, 발표용) | [portfolio/tamra_portfolio.pptx](portfolio/tamra_portfolio.pptx) · PDF로 내보낸 것 [portfolio/tamra_portfolio_slides.pdf](portfolio/tamra_portfolio_slides.pdf) |
-| 3 | 소개 영상 (3분 16초, 배포한 웹을 직접 조작하며 음성 해설 — 번역 · 술 빚기 · 챗봇 "아라" 포함) | [portfolio/tamra_intro.mp4](portfolio/tamra_intro.mp4) |
+| 1 | 포트폴리오 (PDF 25쪽, 개요 · 아키텍처 · 유스케이스 · 기능/화면 명세 · DB · API · 테스트 · 배포) | [portfolio/tamra_portfolio(new2).pdf](portfolio/tamra_portfolio%28new2%29.pdf) |
+| 2 | 포트폴리오 PPT (25장, 발표용) | [portfolio/tamra_portfolio(new2).pptx](portfolio/tamra_portfolio%28new2%29.pptx) · PDF로 내보낸 것 [portfolio/tamra_portfolio_slides(new2).pdf](portfolio/tamra_portfolio_slides%28new2%29.pdf) |
+| 3 | 소개 영상 (1분 54초, 배포한 웹을 직접 조작하며 음성 해설 — 번역 · 술 빚기 · 개인정보 동의 · 챗봇 "아라" 포함) | [portfolio/tamra_intro(new2).mp4](portfolio/tamra_intro%28new2%29.mp4) |
 | 4 | Vercel 배포 주소 | 웹 <https://tamra-aragil-brewery.vercel.app> · 서버 <https://tamra-aragil-api.vercel.app/docs> |
 | 5 | 배포 주소 QR 코드 (웹으로 갑니다) | [portfolio/qr_web.png](portfolio/qr_web.png) |
 
