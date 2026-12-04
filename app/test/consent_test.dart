@@ -121,6 +121,28 @@ void main() {
       expect(find.text(ko.text('chat.consent.title')), findsNothing);
     });
 
+    testWidgets('서버가 403 이면 동의 기록을 지우고 "동의 내용이 바뀌었어요" 와 함께 안내를 다시 보여 줍니다', (tester) async {
+      final api = FakeApi();
+      final store = await pumpApp(tester, api, record: makeConsent(1));
+      await openChat(tester);
+      api.chatStatus = 403;
+      await tester.tap(find.text(ko.texts('chat.suggestions').first));
+      await tester.pump(const Duration(milliseconds: 600));
+      await tester.pumpAndSettle();
+      expect(store.value, isNull);
+      expect(find.text(ko.text('chat.errors.consent')), findsOneWidget);
+      expect(find.text(ko.text('chat.consent.title')), findsOneWidget);
+      expect(find.byType(TextField), findsNothing);
+
+      // 다시 동의하면 문구가 사라지고 입력칸이 열립니다.
+      await tester.tap(find.byType(Checkbox));
+      await tester.pump();
+      await tester.tap(find.text(ko.text('chat.consent.start')));
+      await tester.pumpAndSettle();
+      expect(find.text(ko.text('chat.errors.consent')), findsNothing);
+      expect(find.byType(TextField), findsOneWidget);
+    });
+
     testWidgets('[동의하지 않음] 은 창만 닫습니다', (tester) async {
       await pumpApp(tester, FakeApi());
       await openChat(tester);

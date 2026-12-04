@@ -18,9 +18,10 @@ class ChatMessage {
 }
 
 /// 서버가 돌려준 상태 번호를 화면의 오류 종류로 바꿉니다. 문구는 글 사전의 chat.errors 에 있습니다.
-enum ChatErrorKind { busy, notReady, failed }
+enum ChatErrorKind { busy, notReady, failed, consent }
 
 ChatErrorKind errorKind(int? status) {
+  if (status == 403) return ChatErrorKind.consent; // 서버가 요구하는 처리방침 버전과 다름 → 동의를 다시 받음
   if (status == 429) return ChatErrorKind.busy;
   if (status == 503) return ChatErrorKind.notReady;
   return ChatErrorKind.failed; // 502 · 네트워크 끊김(status 없음) · 그 밖의 값

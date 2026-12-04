@@ -33,6 +33,7 @@ class SlowChatApi extends FakeApi {
 void main() {
   group('순수 계산 (lib/chat.dart)', () {
     test('errorKind: 429 너무 빠름, 503 준비 안 됨, 나머지는 실패', () {
+      expect(errorKind(403), ChatErrorKind.consent);
       expect(errorKind(429), ChatErrorKind.busy);
       expect(errorKind(503), ChatErrorKind.notReady);
       expect(errorKind(502), ChatErrorKind.failed);
@@ -79,6 +80,7 @@ void main() {
       expect(seen.url.toString(), 'http://x/chat');
       expect(jsonDecode(seen.body), {
         'lang': 'en',
+        'consent': consentVersion, // 동의한 방침 버전도 함께
         'messages': [
           {'role': 'user', 'content': '고소리술이 뭐예요?'},
         ],
@@ -148,6 +150,21 @@ void main() {
       final chat = ChatController(api: FakeApi()..chatOffline = true);
       await chat.send('q', Lang.ko);
       expect(chat.error, ChatErrorKind.failed);
+    });
+
+    test('서버가 403(동의 버전이 달라요)이면 대화를 비우고 동의를 다시 받게 알립니다', () async {
+      final api = FakeApi();
+      var asked = 0;
+      final chat = ChatController(api: api, onConsentRequired: () => asked++);
+      await chat.send('안녕', Lang.ko);
+      api.chatStatus = 403;
+      await chat.send('둘째', Lang.ko);
+      expect(asked, 1);
+      expect(chat.consentChanged, isTrue);
+      expect(chat.messages, isEmpty);
+      expect(chat.phase, ChatPhase.idle); // 오류 상자는 띄우지 않음
+      chat.clearConsentChanged();
+      expect(chat.consentChanged, isFalse);
     });
 
     test('새 대화로 바꾼 뒤 늦게 온 옛 답은 버립니다', () async {

@@ -1,6 +1,7 @@
 // 서버와 통하는 유일한 문: 화면과 컨트롤러는 http 를 직접 부르지 않고 여기 메서드만 씁니다.
 // 주소와 응답 모양은 docs/api.md 의 "/liquors" 를 따릅니다. (웹 brewery/src/lib/api.ts 와 같은 주소)
 
+import '../consent.dart';
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
@@ -48,7 +49,8 @@ class ApiClient {
       () => _client.post(
         Uri.parse('$baseUrl/chat'),
         headers: {'Accept': 'application/json', 'Content-Type': 'application/json'},
-        body: jsonEncode({'lang': lang.name, 'messages': messages.map((m) => m.toJson()).toList()}),
+        // consent: 사용자가 동의한 처리방침 버전. 서버가 같은지 확인합니다(다르면 403).
+        body: jsonEncode({'lang': lang.name, 'consent': consentVersion, 'messages': messages.map((m) => m.toJson()).toList()}),
       ),
     );
     final reply = (json as Map<String, dynamic>)['reply'];

@@ -31,7 +31,8 @@ class _ChatBotButtonState extends State<ChatBotButton> {
 
   void _open() {
     // 서버(api)는 AppScope 에서 꺼내므로 initState 가 아닌 여기서 한 번만 만듭니다.
-    final chat = _chat ??= ChatController(api: AppScope.of(context).api);
+    final scope = AppScope.of(context);
+    final chat = _chat ??= ChatController(api: scope.api, onConsentRequired: scope.consent.withdraw);
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
@@ -217,6 +218,13 @@ class _ChatSheetState extends State<_ChatSheet> {
           child: ListView(
             padding: const EdgeInsets.all(16),
             children: [
+              if (chat.consentChanged)
+                Container(
+                  margin: const EdgeInsets.only(bottom: 12),
+                  padding: const EdgeInsets.all(8),
+                  decoration: BoxDecoration(color: AppColors.mist, border: Border.all(color: AppColors.red.withValues(alpha: 0.4))),
+                  child: Text(t.text('chat.errors.consent'), style: const TextStyle(fontSize: 13, color: AppColors.red)),
+                ),
               Text(t.text('chat.consent.title'), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
               const SizedBox(height: 8),
               Text(t.text('chat.consent.intro'), style: const TextStyle(fontSize: 14, height: 1.5)),
@@ -268,7 +276,12 @@ class _ChatSheetState extends State<_ChatSheet> {
                 children: [
                   Expanded(
                     child: FilledButton(
-                      onPressed: _checked ? consent.agree : null,
+                      onPressed: _checked
+                          ? () {
+                              consent.agree();
+                              chat.clearConsentChanged();
+                            }
+                          : null,
                       style: FilledButton.styleFrom(backgroundColor: AppColors.red, shape: const RoundedRectangleBorder(), minimumSize: const Size(0, 48)),
                       child: Text(t.text('chat.consent.start')),
                     ),
