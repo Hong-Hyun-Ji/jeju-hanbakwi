@@ -1,0 +1,58 @@
+"""Gemini(Google AI)에 글을 보내고 답을 받아 오는 곳. (어댑터)
+
+바깥 서비스의 요청·응답 모양은 여기에서만 다룹니다. 챗봇 서비스(chat.py)는 "system 글과 대화를
+주면 답 글이 온다" 는 것만 압니다. 새 패키지 없이 이미 쓰는 httpx 로 REST 를 직접 부릅니다.
+키는 api/.env 의 GEMINI_API_KEY 에서만 읽습니다.
+"""
+
+import httpx
+
+from config import settings
+
+ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+
+
+class GeminiUnavailable(Exception):
+    """키가 없어서 AI 를 쓸 수 없음 → 주소는 503"""
+
+
+class GeminiError(Exception):
+    """AI 서비스가 응답하지 않거나 오류를 돌려줌 → 주소는 502"""
+
+
+class GeminiClient:
+    def __init__(self, api_key: str | None = None, model: str | None = None):
+        self.api_key = settings.gemini_api_key if api_key is None else api_key
+        self.model = model or settings.gemini_model
+
+    def generate(self, system: str, messages: list[dict]) -> str:
+        """messages 는 [{role: 'user'|'assistant', content}]. 답 글을 돌려줍니다."""
+        if not self.api_key:
+            raise GeminiUnavailable("GEMINI_API_KEY 가 없습니다.")
+        body = {
+            "systemInstruction": {"parts": [{"text": system}]},
+            "contents": [
+                {"role": "model" if m["role"] == "assistant" else "user", "parts": [{"text": m["content"]}]}
+                for m in messages
+            ],
+            # 사실을 지키는 챗봇이라 온도를 낮게, 답은 짧게(화면이 작음).
+            "generationConfig": {"temperature": 0.3, "maxOutputTokens": 700},
+        }
+        if "2.5-flash" in self.model:
+            body["generationConfig"]["thinkingConfig"] = {"thinkingBudget": 0}  # 생각 시간을 줄여 빠르게
+        try:
+            response = httpx.post(
+                ENDPOINT.format(model=self.model),
+                json=body,
+                headers={"x-goog-api-key": self.api_key},
+                timeout=25,
+            )
+            response.raise_for_status()
+            parts = response.json()["candidates"][0]["content"]["parts"]
+            text = "".join(p.get("text", "") for p in parts).strip()
+        except (httpx.HTTPError, KeyError, IndexError, ValueError) as error:
+            # 키가 주소에 섞이지 않는 헤더 방식이지만, 오류 글에 요청 내용을 싣지 않습니다.
+            raise GeminiError(type(error).__name__) from error
+        if not text:
+            raise GeminiError("empty")
+        return text

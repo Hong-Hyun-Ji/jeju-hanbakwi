@@ -80,3 +80,23 @@ class LiquorList(BaseModel):
     total: int
     page: int
     size: int
+
+
+# ---------- 챗봇 ----------
+class ChatMessage(BaseModel):
+    role: Literal["user", "assistant"]
+    content: str = Field(min_length=1, max_length=500)
+
+
+class ChatRequest(BaseModel):
+    lang: Literal["ko", "en", "zh"] = "ko"
+    messages: list[ChatMessage] = Field(min_length=1, max_length=20)
+
+    def model_post_init(self, _):
+        # AI 가 답할 차례이므로 마지막 글은 사용자의 질문이어야 합니다.
+        if self.messages[-1].role != "user":
+            raise ValueError("마지막 messages 는 user 여야 합니다.")
+
+
+class ChatReply(BaseModel):
+    reply: str
