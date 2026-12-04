@@ -138,6 +138,7 @@ def test_non_korean_answer_with_hangul_is_rewritten_once(client, gemini):
     assert response.json() == {"reply": "I recommend a sweet fruit wine."}
     assert len(gemini.calls) == 2
     assert "한글을 한 글자도" in gemini.calls[1]["system"]  # 두 번째에는 다시 쓰라는 말이 붙음
+    assert "달콤한" in gemini.calls[1]["system"]  # 남은 한글 낱말을 짚어 줌
     assert "한글을 한 글자도" not in gemini.calls[0]["system"]
 
 
@@ -152,10 +153,16 @@ def test_korean_answer_is_never_retried(client, gemini):
     assert len(gemini.calls) == 1
 
 
-def test_still_hangul_after_retry_returns_second_reply(client, gemini):
-    gemini.replies = ["제주", "제주 again"]
-    assert ask(client, lang="zh").json() == {"reply": "제주 again"}
-    assert len(gemini.calls) == 2  # 두 번까지만(무한 반복 없음)
+def test_second_retry_can_still_fix_it(client, gemini):
+    gemini.replies = ["제주", "차조 millet", "all clean"]
+    assert ask(client, lang="zh").json() == {"reply": "all clean"}
+    assert len(gemini.calls) == 3
+
+
+def test_still_hangul_after_retries_returns_last_reply(client, gemini):
+    gemini.replies = ["제주", "제주 again", "제주 yet again", "never used"]
+    assert ask(client, lang="zh").json() == {"reply": "제주 yet again"}
+    assert len(gemini.calls) == 3  # 다시 쓰기는 두 번까지만(무한 반복 없음)
 
 
 def test_address_is_given_in_the_answer_language_only(client, gemini):

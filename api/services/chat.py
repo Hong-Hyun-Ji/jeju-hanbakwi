@@ -17,6 +17,8 @@ TYPE_NAMES = {
 
 # 한국어가 아닌 답에 한글이 섞였는지 보는 검사(완성형 · 자모)
 HANGUL = re.compile(r"[\u3131-\u318e\uac00-\ud7a3]")
+HANGUL_WORDS = re.compile(r"[\u3131-\u318e\uac00-\ud7a3]+")
+RETRIES = 2  # 다시 쓰기 최대 횟수(첫 답까지 하면 AI 는 최대 3번 불림)
 
 # 양조장 주소는 한글 그대로 두면 답에 한글이 섞이므로, 언어별로 정해 준 표기를 쓰게 합니다.
 ADDRESS_NOTE = {
@@ -72,8 +74,16 @@ def answer(repo, gemini, messages: list[dict], lang: str) -> str:
     liquors, _ = repo.list_liquors(size=50)
     system = build_system_prompt(liquors, lang)
     reply = gemini.generate(system, messages)
-    # 한국어가 아닌 답에 한글이 섞였으면, 한글 없이 다시 쓰게 한 번만 더 시킵니다. (프롬프트만으로는 가끔 새어 나옴)
-    if lang != "ko" and HANGUL.search(reply):
-        note = f"\n\n방금 답에 한글이 섞여 있었어. 한글을 한 글자도 쓰지 말고, 같은 내용을 {LANG_NAMES[lang]} 로 다시 써. 한국어 낱말은 번역하거나 로마자로 옮겨."
+    # 한국어가 아닌 답에 한글이 섞였으면, 남은 낱말을 짚어 주며 한글 없이 다시 쓰게 합니다.
+    # (프롬프트만으로는 가끔 새어 나옴) 비용을 아끼려고 다시 쓰기는 최대 RETRIES 번까지만 합니다.
+    for _ in range(RETRIES):
+        leaked = HANGUL_WORDS.findall(reply) if lang != "ko" else []
+        if not leaked:
+            break
+        words = ", ".join(dict.fromkeys(leaked))
+        note = (
+            f"\n\n방금 답에 한글이 섞여 있었어({words}). 한글을 한 글자도 쓰지 말고, 같은 내용을 "
+            f"{LANG_NAMES[lang]} 로 다시 써. 한국어 낱말은 번역하거나 로마자로 옮겨."
+        )
         reply = gemini.generate(system + note, messages)
     return reply
