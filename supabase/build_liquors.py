@@ -109,6 +109,13 @@ def sql_text(value) -> str:
     return "'" + str(value).replace("'", "''") + "'"
 
 
+def sql_json(value) -> str:
+    """jsonb 값. 번역(i18n)이 없으면 null. 작은따옴표는 sql_text 와 같은 방식으로 막습니다."""
+    if value is None:
+        return "null"
+    return sql_text(json.dumps(value, ensure_ascii=False)) + "::jsonb"
+
+
 def sql_row(item: dict) -> str:
     ingredients = "array[" + ",".join(sql_text(x) for x in item["ingredients"]) + "]::text[]"
     price = "null" if item["price"] is None else str(int(item["price"]))
@@ -116,7 +123,7 @@ def sql_row(item: dict) -> str:
         sql_text(item["code"]), sql_text(item["name"]), sql_text(item["brewery"]), sql_text(item["type"]),
         f"{item['abv']:g}", str(item["volume_ml"]), ingredients, sql_text(item["area"]), price,
         sql_text(item["tasting_note"]), sql_text(item["pairing"]), sql_text(f"/bottles/{item['code']}.svg"),
-        "false", sql_text(item["source"]), sql_text(item["source_url"]),
+        "false", sql_text(item["source"]), sql_text(item["source_url"]), sql_json(item.get("i18n")),
     ]
     return "  (" + ", ".join(values) + ")"
 
@@ -125,14 +132,14 @@ def build_seed(items: list[dict]) -> str:
     rows = ",\n".join(sql_row(x) for x in items)
     return f"""-- seed_liquors.sql — 제주 전통주 {len(items)}건 (실제로 제주에서 빚는 술)
 -- 이 파일은 supabase/build_liquors.py 가 supabase/jeju_liquors.json 에서 만듭니다. 직접 고치지 말고 JSON 을 고치세요.
--- 이름 · 양조장 · 도수 · 용량 · 원료는 공개 자료(source_url)에서 확인했고, 설명 글은 직접 썼습니다.
--- 003 · 004 다음에 실행합니다. 같은 code 는 덮어쓰므로 여러 번 실행해도 안전합니다.
+-- 이름 · 양조장 · 도수 · 용량 · 원료는 공개 자료(source_url)에서 확인했고, 설명 글은 직접 썼습니다. 영어 · 중국어는 i18n 칸(AI 번역 초안).
+-- 003 · 004 · 005 다음에 실행합니다. 같은 code 는 덮어쓰므로 여러 번 실행해도 안전합니다.
 
 -- 예전 가상 샘플(s01~s40)은 지웁니다.
 delete from public.liquors where is_sample;
 
 insert into public.liquors
-  (code, name, brewery, type, abv, volume_ml, ingredients, area, price, tasting_note, pairing, image, is_sample, source, source_url)
+  (code, name, brewery, type, abv, volume_ml, ingredients, area, price, tasting_note, pairing, image, is_sample, source, source_url, i18n)
 values
 {rows}
 on conflict (code) do update set
@@ -140,7 +147,7 @@ on conflict (code) do update set
   volume_ml = excluded.volume_ml, ingredients = excluded.ingredients, area = excluded.area,
   price = excluded.price, tasting_note = excluded.tasting_note, pairing = excluded.pairing,
   image = excluded.image, is_sample = excluded.is_sample, source = excluded.source,
-  source_url = excluded.source_url, updated_at = now();
+  source_url = excluded.source_url, i18n = excluded.i18n, updated_at = now();
 """
 
 

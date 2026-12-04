@@ -57,6 +57,7 @@ def make_liquor(liquor_id: int, name: str, type: str, abv: float, price: int | N
         "is_sample": False,
         "source": "테스트 출처",
         "source_url": "https://example.com/liquor",
+        "i18n": None,  # 번역이 없는 술. 아래에서 1번 술에만 번역을 붙입니다.
     }
 
 
@@ -68,6 +69,19 @@ LIQUORS = [
     make_liquor(4, "테스트 한라봉 와인", "과실주", 11, None),  # 가격을 확인하지 못한 술
     make_liquor(5, "테스트 메밀소주", "증류주", 25, 28000),
 ]
+
+# 1번 술에만 번역이 있고 나머지는 None — 화면이 한국어로 대신 보여 주는 경우를 함께 확인하려고
+LIQUORS[0]["i18n"] = {
+    lang: {
+        "name": f"Test Omegi-sul ({lang})",
+        "brewery": f"Test Brewery ({lang})",
+        "area": f"Gujwa-eup ({lang})",
+        "tasting_note": f"Tasting note ({lang}).",
+        "pairing": f"Bingtteok ({lang})",
+    }
+    for lang in ("en", "zh")
+}
+
 
 
 class FakeRepo:

@@ -54,7 +54,11 @@
   "image": "/bottles/j08.svg",
   "is_sample": false,
   "source": "더술닷컴",
-  "source_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00000573"
+  "source_url": "https://thesool.com/front/find/M000000082/view.do?productId=PR00000573",
+  "i18n": {
+    "en": { "name": "Gosori-sul", "brewery": "Jeju Saem Agricultural Association Corp.", "area": "Aewol-eup, Jeju City", "tasting_note": "A distilled spirit made by …", "pairing": "Dombe-gogi (sliced boiled pork)" },
+    "zh": { "name": "古所里酒", "brewery": "…", "area": "济州市 涯月邑", "tasting_note": "…", "pairing": "…" }
+  }
 }
 ```
 
@@ -65,6 +69,8 @@
 - `abv` 는 도수(%)입니다.
 - `image` 는 양조장 페이지(`brewery/`, 포트 3001)의 `public/` 안 경로입니다. 제품 사진은 저작권이 있어 쓰지 않고, 종류별 병 모양에 이름 · 도수만 적은 **직접 그린 그림**을 씁니다.
 - `is_sample` 이 `true` 면 가상의 연습용 데이터입니다(예전 샘플 s01~s40 은 지웠습니다).
+- `i18n`: 영어(`en`) · 중국어 간체(`zh`) 번역. 각각 `name` · `brewery` · `area` · `tasting_note` · `pairing` 다섯 칸이 모두 있습니다. **번역이 아직 없는 술은 `null`** 이라, 화면은 `null` 이거나 칸이 비어 있으면 한국어 값으로 대신 보여 줍니다. 도수 · 용량 · 가격 · 출처는 언어와 상관없어 번역하지 않습니다.
+- 번역은 AI 가 쓴 초안이라 사람의 검수가 필요합니다. 고유명사(양조장 · 상품 이름)는 뜻풀이보다 발음 표기를 앞세우고, 사이트 글 사전(`brewery/src/lib/dict`)의 용어를 따릅니다.
 - 데이터 원본은 `supabase/jeju_liquors.json` 하나입니다. `python supabase/build_liquors.py` 로 `seed_liquors.sql` 과 술병 그림을 함께 만듭니다.
 
 ### Itinerary (일정)

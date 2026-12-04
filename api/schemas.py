@@ -40,6 +40,21 @@ class Meta(BaseModel):
 LiquorType = Literal["탁주", "약주", "증류주", "과실주"]
 
 
+class LiquorText(BaseModel):
+    """술 이름 · 설명의 한 언어 번역. 다섯 칸이 모두 있어야 합니다. (도수 · 용량 · 가격 · 출처는 번역하지 않음)"""
+
+    name: str
+    brewery: str
+    area: str
+    tasting_note: str
+    pairing: str
+
+
+class LiquorI18n(BaseModel):
+    en: LiquorText
+    zh: LiquorText
+
+
 class Liquor(BaseModel):
     id: int
     code: str
@@ -57,6 +72,7 @@ class Liquor(BaseModel):
     is_sample: bool = True
     source: str = ""           # 사실 정보를 확인한 출처 이름
     source_url: str | None = None
+    i18n: LiquorI18n | None = None  # 영어 · 중국어 번역. 없으면 None 이라 화면은 한국어로 대신 보여 줌
 
 
 class LiquorList(BaseModel):

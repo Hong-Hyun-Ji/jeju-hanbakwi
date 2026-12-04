@@ -8,7 +8,7 @@ def test_liquors_default_page(client):
     first = body["items"][0]
     assert set(first) == {
         "id", "code", "name", "brewery", "type", "abv", "volume_ml", "ingredients",
-        "area", "price", "tasting_note", "pairing", "image", "is_sample", "source", "source_url",
+        "area", "price", "tasting_note", "pairing", "image", "is_sample", "source", "source_url", "i18n",
     }
     assert first["is_sample"] is False
     assert first["source"]
@@ -42,3 +42,16 @@ def test_liquor_detail_and_404(client):
 def test_liquor_price_can_be_unknown(client):
     # 가격을 확인한 출처가 없는 술은 price 가 null 로 나갑니다 (지어낸 값을 넣지 않음).
     assert client.get("/liquors/4").json()["price"] is None
+
+
+def test_liquor_translations_are_returned(client):
+    # 번역이 있는 술은 영어 · 중국어 다섯 칸이 모두 나갑니다.
+    i18n = client.get("/liquors/1").json()["i18n"]
+    assert set(i18n) == {"en", "zh"}
+    for text in i18n.values():
+        assert set(text) == {"name", "brewery", "area", "tasting_note", "pairing"}
+
+
+def test_liquor_without_translation_has_null_i18n(client):
+    # 번역이 없는 술은 i18n 이 null — 화면이 한국어로 대신 보여 줍니다.
+    assert client.get("/liquors/2").json()["i18n"] is None
