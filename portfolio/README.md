@@ -13,7 +13,7 @@
 | [tamra_portfolio(new2).pdf](tamra_portfolio%28new2%29.pdf) | **(new2) 포트폴리오 문서 최신판** — (new1) 에 더해 "공식 안내 아님" 표시 · 사진 출처 · 정보 확인 문서(`docs/accuracy.md`) · 제주어 인사 · 새 앱 첫 화면 캡처 · 커밋 106개 반영, 낡은 "번역 없음" 문장 정리 |
 | [tamra_portfolio(new2).pptx](tamra_portfolio%28new2%29.pptx) | **(new2) 슬라이드 최신판** — 문제 5 · 챗봇 · 다음 단계 슬라이드 글 갱신 |
 | [tamra_portfolio_slides(new2).pdf](tamra_portfolio_slides%28new2%29.pdf) | 위 (new2) PPT 를 PowerPoint 로 내보낸 PDF |
-| [tamra_intro(new2).mp4](tamra_intro%28new2%29.mp4) | **(new2) 3분 발표용 짧은 소개 영상 1분 50초** — 과제 안내(3분 발표)에 맞춰 나이 확인 · 역사 · 도감 · 번역 · 술 빚기 체험 · 개인정보 동의 · 챗봇 · 마무리로 줄임 |
+| [tamra_intro(new2).mp4](tamra_intro%28new2%29.mp4) | **(new2) 3분 발표용 짧은 소개 영상 1분 54초** (제주어 인사 포함) — 과제 안내(3분 발표)에 맞춰 나이 확인 · 역사 · 도감 · 번역 · 술 빚기 체험 · 개인정보 동의 · 챗봇 · 마무리로 줄임 |
 | [qr_web.png](qr_web.png) | 배포한 웹 <https://tamra-aragil-brewery.vercel.app> 으로 가는 QR 코드 |
 
 <img src="qr_web.png" alt="탐라아라길 양조장 웹으로 가는 QR 코드" width="180">
