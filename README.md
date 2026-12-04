@@ -30,10 +30,11 @@
 
 | 번호 | 무엇 | 어디 |
 |---|---|---|
-| 1 | 포트폴리오 PPT (24장) | [portfolio/tamra_portfolio.pptx](portfolio/tamra_portfolio.pptx) · 같은 내용 PDF [portfolio/tamra_portfolio.pdf](portfolio/tamra_portfolio.pdf) |
-| 2 | 기능 소개 영상 (안드로이드 앱 화면 녹화 2분 32초, 소리 없음) | [portfolio/tamra_demo.mp4](portfolio/tamra_demo.mp4) |
-| 3 | Vercel 배포 주소 | 웹 <https://tamra-aragil-brewery.vercel.app> · 서버 <https://tamra-aragil-api.vercel.app/docs> |
-| 4 | 배포 주소 QR 코드 (웹으로 갑니다) | [portfolio/qr_web.png](portfolio/qr_web.png) |
+| 1 | 포트폴리오 (PDF 24쪽, 개요 · 아키텍처 · 유스케이스 · 기능/화면 명세 · DB · API · 테스트 · 배포) | [portfolio/tamra_portfolio.pdf](portfolio/tamra_portfolio.pdf) |
+| 2 | 포트폴리오 PPT (24장, 발표용) | [portfolio/tamra_portfolio.pptx](portfolio/tamra_portfolio.pptx) · PDF로 내보낸 것 [portfolio/tamra_portfolio_slides.pdf](portfolio/tamra_portfolio_slides.pdf) |
+| 3 | 기능 소개 영상 (안드로이드 앱 화면 녹화 2분 32초, 소리 없음) | [portfolio/tamra_demo.mp4](portfolio/tamra_demo.mp4) |
+| 4 | Vercel 배포 주소 | 웹 <https://tamra-aragil-brewery.vercel.app> · 서버 <https://tamra-aragil-api.vercel.app/docs> |
+| 5 | 배포 주소 QR 코드 (웹으로 갑니다) | [portfolio/qr_web.png](portfolio/qr_web.png) |
 
 <img src="portfolio/qr_web.png" alt="탐라아라길 양조장 웹으로 가는 QR 코드" width="180">
 
@@ -79,6 +80,8 @@
 준비물: Git · Node.js 22 이상 · Python 3.12 · Flutter 3.35 이상(앱을 켤 때만) · Android Studio(에뮬레이터를 쓸 때만)
 
 > **가장 빠르게 보기만 하려면**: 설치 없이 <https://tamra-aragil-brewery.vercel.app> 을 열거나 위 QR 을 휴대폰으로 찍습니다.
+
+> **Windows 에서 한 번에 켜고 끄기** (이미 설치돼 있을 때): 저장소 폴더의 `start.bat` 을 더블클릭하면 로컬 DB(Docker) · 서버(8000) · 웹(3001)이 켜지고 브라우저가 열립니다. 끌 때는 `stop.bat` 을 더블클릭합니다. 앱(Flutter)은 아래 5-4 로 따로 켭니다.
 
 ### 5-0. 코드 받기
 
