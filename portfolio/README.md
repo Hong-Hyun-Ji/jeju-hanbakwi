@@ -3,7 +3,7 @@
 | 파일 | 내용 |
 |---|---|
 | [tamra_portfolio(new3).pdf](tamra_portfolio%28new3%29.pdf) | 포트폴리오 문서 25쪽 — 도감 검색 · 커서 방식 API · 관리자 주소 · 관리자 AI 글 추가 |
-| [tamra_portfolio(new3).pptx](tamra_portfolio%28new3%29.pptx) | **발표용 슬라이드 최신판 26장** — 도감 검색 한 줄, **새 슬라이드 16번 "관리자 — AI 에게 시킨다"**, 목차 · 배운 점 글 갱신 |
+| [tamra_portfolio(new3).pptx](tamra_portfolio%28new3%29.pptx) | **발표용 슬라이드 최신판 28장** — 도감 검색 한 줄, 관리자 슬라이드(18번 "관리자 — AI 에게 시킨다"), **새 슬라이드 4번 "기능 한눈에" · 16번 "제주 술 이야기 · 퀴즈"**, 마지막 장 QR 코드, 발표자 노트(3분 대본) |
 | [tamra_portfolio_slides(new3).pdf](tamra_portfolio_slides%28new3%29.pdf) | 위 PPT 를 PowerPoint 로 내보낸 PDF |
 | [tamra_intro(new3).mp4](tamra_intro%28new3%29.mp4) | **소개 영상(3분 발표용) 2분 21초** (제주어 인사 포함) — 나이 확인 · 역사 · 도감 · **도감 검색** · 번역 · 술 빚기 체험 · 개인정보 동의 · 챗봇 · **관리자 AI** · 마무리 |
 | [qr_web.png](qr_web.png) | 배포한 웹 <https://tamra-aragil-brewery.vercel.app> 으로 가는 QR 코드 |
