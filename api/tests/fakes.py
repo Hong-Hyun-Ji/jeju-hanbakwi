@@ -96,7 +96,15 @@ class FakeRepo:
         word = (q or "").strip().lower()
         if word:  # 이름 · 양조장 · 지역 · 맛 · 음식에 글자가 들어 있는 것 (대소문자 무시)
             fields = ("name", "brewery", "area", "tasting_note", "pairing")
-            found = [x for x in found if any(word in (x[f] or "").lower() for f in fields)]
+
+            def texts(x):  # 한국어 칸 + 영어 · 중국어 번역의 이름 · 양조장 · 지역
+                found_texts = [x[f] or "" for f in fields]
+                for lang in ("en", "zh"):
+                    tr = (x.get("i18n") or {}).get(lang) or {}
+                    found_texts += [tr.get(f, "") for f in ("name", "brewery", "area")]
+                return found_texts
+
+            found = [x for x in found if any(word in text.lower() for text in texts(x))]
         start = (page - 1) * size
         return found[start : start + size], len(found)
 

@@ -34,6 +34,11 @@ def test_search_matches_other_fields(client):
     assert client.get("/liquors", params={"q": "구좌읍"}).json()["total"] == 5  # 지역
 
 
+def test_search_finds_english_and_chinese_translations(client):
+    assert client.get("/liquors", params={"q": "omegi"}).json()["total"] == 1  # 1번 술의 영어 이름(대소문자 무시)
+    assert client.get("/liquors", params={"q": "gujwa"}).json()["total"] == 1  # 영어 지역 이름
+
+
 def test_search_with_type_needs_both(client):
     body = client.get("/liquors", params={"q": "테스트", "type": "증류주"}).json()
     assert body["total"] == 2

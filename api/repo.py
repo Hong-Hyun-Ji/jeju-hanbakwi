@@ -65,7 +65,9 @@ class SupabaseRepo:
             query = query.eq("type", type)
         word = search_pattern(q or "")
         if word:
-            fields = ("name", "brewery", "area", "tasting_note", "pairing")
+            # 한국어 칸과 영어 · 중국어 번역(i18n)의 이름 · 양조장 · 지역에서 찾습니다. (영어로 검색해도 나오게)
+            fields = ["name", "brewery", "area", "tasting_note", "pairing"]
+            fields += [f"i18n->{lang}->>{f}" for lang in ("en", "zh") for f in ("name", "brewery", "area")]
             query = query.or_(",".join(f"{f}.ilike.%{word}%" for f in fields))
         start = (page - 1) * size
         result = query.order("id").range(start, start + size - 1).execute()
