@@ -53,11 +53,13 @@ describe("liquorsUrl 검색 · 쪽", () => {
     expect(new URL(liquorsUrl("전체", "http://x", "  오메기 ")).searchParams.get("q")).toBe("오메기");
     expect(new URL(liquorsUrl("전체", "http://x", "   ")).searchParams.has("q")).toBe(false);
   });
-  it("검색어는 서버 한도(50자)로 자르고, 2쪽부터 page 를 붙입니다", () => {
-    const url = new URL(liquorsUrl("탁주", "http://x", "가".repeat(80), 2, 20));
+  it("검색어는 서버 한도(50자)로 자르고, 이어 받을 때만 cursor 를 붙입니다 (0 도 붙임)", () => {
+    const url = new URL(liquorsUrl("탁주", "http://x", "가".repeat(80), 44, 20));
     expect(url.searchParams.get("q")).toHaveLength(50);
-    expect(url.searchParams.get("page")).toBe("2");
+    expect(url.searchParams.get("cursor")).toBe("44");
     expect(url.searchParams.get("size")).toBe("20");
+    expect(new URL(liquorsUrl("탁주", "http://x", "", 0)).searchParams.get("cursor")).toBe("0");
+    expect(new URL(liquorsUrl("탁주", "http://x")).searchParams.has("cursor")).toBe(false);
     expect(new URL(liquorsUrl("탁주", "http://x")).searchParams.has("page")).toBe(false);
   });
 });

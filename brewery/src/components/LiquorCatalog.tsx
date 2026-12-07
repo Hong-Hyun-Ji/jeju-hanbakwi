@@ -33,7 +33,7 @@ export function LiquorCatalog({ lang }: { lang: Lang }) {
     clearTimeout(timer.current);
     timer.current = setTimeout(() => setQ(value.trim()), 300);
   }
-  const { state, retry } = useLiquors(type, q);
+  const { state, retry, loadMore, loadingMore } = useLiquors(type, q);
   const { brews } = useMyBrews();
   // 카드가 많아 세로로 길어지지 않도록 한 줄로 두고 옆으로 넘겨 봅니다. 종류가 바뀌면 맨 앞으로.
   const { attach, atStart, atEnd, progress, scrollPage } = useHorizontalScroll<HTMLDivElement>(state.status === "ok" ? `${type}:${q}:${state.items.length}` : "");
@@ -148,6 +148,14 @@ export function LiquorCatalog({ lang }: { lang: Lang }) {
             <div className="mt-6 h-px w-full bg-line" aria-hidden>
               <div className="h-px bg-red transition-[width] duration-300" style={{ width: `${Math.max(8, progress * 100)}%` }} />
             </div>
+            {/* 커서 방식: 서버가 "더 있다"(next_cursor)고 한 때만 보여 줍니다. */}
+            {state.nextCursor !== null && (
+              <div className="mt-6 text-center">
+                <button type="button" onClick={loadMore} disabled={loadingMore} className="border border-ink/70 px-6 py-2 font-serif text-sm hover:bg-dark hover:text-white disabled:opacity-50">
+                  {loadingMore ? copy.loadingMore : copy.loadMore}
+                </button>
+              </div>
+            )}
           </>
         )}
       </div>

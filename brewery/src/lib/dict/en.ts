@@ -663,6 +663,8 @@ export const en: Dict = {
     loading: "Loading spirits…",
     empty: "No spirits of this type yet.",
     searchLabel: "Search spirits",
+    loadMore: "Show more",
+    loadingMore: "Loading…",
     searchPlaceholder: "Search by name, brewery, area or taste",
     noResult: "No spirits match '{q}'. Try another word.",
     errorTitle: "Could not load the spirits.",

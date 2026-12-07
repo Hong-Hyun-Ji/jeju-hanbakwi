@@ -684,6 +684,8 @@ export const ko = {
     loading: "전통주를 불러오는 중입니다…",
     empty: "이 종류의 술이 아직 없습니다.",
     searchLabel: "술 찾기",
+    loadMore: "더 보기",
+    loadingMore: "불러오는 중…",
     searchPlaceholder: "이름 · 양조장 · 지역 · 맛으로 찾기",
     noResult: "'{q}' 에 맞는 술이 없습니다. 다른 낱말로 찾아 보세요.",
     errorTitle: "전통주를 불러오지 못했습니다.",

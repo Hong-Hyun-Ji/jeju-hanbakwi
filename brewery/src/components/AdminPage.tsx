@@ -3,7 +3,7 @@
 // 관리자 화면(/admin): 도감의 술을 찾고 · 추가하고 · 고치고 · 지웁니다. 공개 메뉴에는 연결하지 않습니다.
 // 비밀번호는 서버가 확인하고(ADMIN_TOKEN), 이 화면은 메모리에만 들고 있습니다. 안내 글은 관리자용이라 한국어뿐입니다.
 import { useState } from "react";
-import { ADMIN_PAGE_SIZE, useAdmin } from "@/hooks/useAdmin";
+import { useAdmin } from "@/hooks/useAdmin";
 import { emptyForm, TEXT_FIELDS, toForm, toInput, type FormErrors, type LiquorForm, type TextField } from "@/lib/adminForm";
 import type { Liquor, LiquorFilter, LiquorInput } from "@/lib/api";
 import { LIQUOR_TYPES } from "@/lib/liquor";
@@ -21,7 +21,7 @@ export function AdminPage() {
   if (!admin.loggedIn) return <Login onLogin={admin.login} error={admin.loginError} />;
 
   const total = admin.list.status === "ok" ? admin.list.total : 0;
-  const pages = Math.max(1, Math.ceil(total / ADMIN_PAGE_SIZE));
+  const nextCursor = admin.list.status === "ok" ? admin.list.nextCursor : null;
 
   async function onDelete(liquor: Liquor) {
     setNotice((await admin.remove(liquor.id)) ?? `'${liquor.name}' 을(를) 지웠어요.`);
@@ -78,7 +78,7 @@ export function AdminPage() {
       )}
       {admin.list.status === "ok" && admin.list.items.length > 0 && (
         <>
-          <p className="mt-4 text-xs text-muted">모두 {total}개 · {admin.page}/{pages} 쪽</p>
+          <p className="mt-4 text-xs text-muted">모두 {total}개 · {admin.pageNo}쪽</p>
           <ul className="mt-2 divide-y divide-line border-y border-line">
             {admin.list.items.map((l) => (
               <LiquorRow
@@ -90,8 +90,8 @@ export function AdminPage() {
             ))}
           </ul>
           <div className="mt-4 flex items-center justify-center gap-3 text-sm">
-            <button disabled={admin.page <= 1} onClick={() => admin.setPage(admin.page - 1)} className="border border-ink/70 px-3 py-1 disabled:border-line disabled:text-line">이전</button>
-            <button disabled={admin.page >= pages} onClick={() => admin.setPage(admin.page + 1)} className="border border-ink/70 px-3 py-1 disabled:border-line disabled:text-line">다음</button>
+            <button disabled={!admin.hasPrev} onClick={admin.prev} className="border border-ink/70 px-3 py-1 disabled:border-line disabled:text-line">이전</button>
+            <button disabled={nextCursor === null} onClick={() => nextCursor !== null && admin.next(nextCursor)} className="border border-ink/70 px-3 py-1 disabled:border-line disabled:text-line">다음</button>
           </div>
         </>
       )}

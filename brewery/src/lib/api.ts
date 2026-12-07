@@ -28,22 +28,23 @@ export type Liquor = {
   i18n?: LiquorI18n | null; // 영어 · 중국어 번역. 없으면 null(또는 칸 없음) — 한국어로 대신 보여 줌
 };
 
-export type LiquorList = { items: Liquor[]; total: number; page: number; size: number };
+// next_cursor: 더 있으면 마지막 술의 id(다음에 cursor 로 보냄), 끝이면 null
+export type LiquorList = { items: Liquor[]; total: number; size: number; next_cursor: number | null };
 
 export type LiquorFilter = LiquorType | "전체";
 
-// 고른 종류 · 검색어 · 쪽에 맞는 주소를 만듭니다. "전체" 면 type 을, 빈 검색어면 q 를, 1쪽이면 page 를 붙이지 않습니다.
+// 고른 종류 · 검색어 · 커서에 맞는 주소를 만듭니다. "전체" 면 type 을, 빈 검색어면 q 를, 처음 받을 때(cursor 없음)는 cursor 를 붙이지 않습니다.
 // (화면 없이 테스트하려고 따로 뺌)
-export function liquorsUrl(type: LiquorFilter, base = API_BASE, q = "", page = 1, size = 50): string {
+export function liquorsUrl(type: LiquorFilter, base = API_BASE, q = "", cursor: number | null = null, size = 50): string {
   const params = new URLSearchParams({ size: String(size) });
   if (type !== "전체") params.set("type", type);
   if (q.trim()) params.set("q", q.trim().slice(0, 50)); // 서버 한도 50자
-  if (page > 1) params.set("page", String(page));
+  if (cursor !== null) params.set("cursor", String(cursor));
   return `${base}/liquors?${params}`;
 }
 
-export async function fetchLiquors(type: LiquorFilter, signal?: AbortSignal, q = "", page = 1, size = 50): Promise<LiquorList> {
-  const res = await fetch(liquorsUrl(type, API_BASE, q, page, size), { signal });
+export async function fetchLiquors(type: LiquorFilter, signal?: AbortSignal, q = "", cursor: number | null = null, size = 50): Promise<LiquorList> {
+  const res = await fetch(liquorsUrl(type, API_BASE, q, cursor, size), { signal });
   if (!res.ok) throw new Error(`서버가 ${res.status} 로 답했습니다.`);
   return res.json();
 }
