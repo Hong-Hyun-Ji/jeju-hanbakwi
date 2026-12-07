@@ -661,3 +661,4 @@ VS Code 에서는 `Ctrl+Shift+P` → `Tasks: Run Task` 의 "검사: …" 작업�
 | `GeminiError` 에 Google 이 돌려준 오류 상태·설명(앞 150자)도 담음 — 400 의 이유를 보려고 | ✅ pytest 1건 추가(전체 98건) · 키가 오류 글에 안 섞임 확인 | ⏳ 배포 후 Vercel 로그로 실제 이유 확인 전 |
 | Google 오류 본문이 목록이거나 다른 모양이어도 `reason=` 에 이유(또는 본문 앞 200자)를 남김 — 배포 로그에 이유가 비어 있었음 | ✅ pytest 2건 추가(전체 100건) · 키가 안 섞임 확인 | ⏳ 배포 후 Vercel 로그로 실제 이유 확인 전
 | Gemini 실패 로그에 키 길이·앞 3글자(key_len, key_head)를 남김 — Vercel 에 저장된 키가 잘렸는지 보려고. 배포 로그로 `API key not valid`(400) 원인이 키 값임을 확인함 | ✅ pytest 통과(100건) · 키 값은 오류 글에 안 섞임 | ⏳ 배포 후 key_len 이 로컬(53)과 같은지 확인 전 · 챗봇 502 아직 안 고쳐짐
+| Vercel 배포를 커밋 메시지의 배포 표시가 있을 때만 하도록 `api/vercel.json` · `brewery/vercel.json` 에 `ignoreCommand` 추가(한도 "Deployment rate limited" 에 걸려서), `docs/deploy.md` 에 규칙 기록 | ✅ 로컬에서 표시 있음→빌드(1) · 없음/빈 메시지→건너뜀(0) 확인, JSON 문법 확인 | ⏳ 실제 Vercel 이 건너뛰는지는 한도가 풀린 뒤 확인 전 · 나머지 프로젝트 `jeju-hanbakwi` 는 루트 설정을 몰라 대시보드 Ignored Build Step 에서 같은 명령을 넣어야 함

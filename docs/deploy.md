@@ -148,6 +148,9 @@ python -m tools.check_live --api https://<서버 주소>
 
 ## 다시 배포하기
 
-`main` 브랜치에 푸시하면 Vercel 이 서버와 웹을 자동으로 다시 배포합니다.
+푸시한다고 모두 배포하지는 않습니다. 무료 등급은 하루 배포 횟수 한도가 있어(푸시 한 번에 프로젝트 여러 개가 같이 배포됨),
+`api/vercel.json` · `brewery/vercel.json` 의 `ignoreCommand` 로 **커밋 메시지에 `[deploy]` 가 들어 있을 때만** 빌드합니다.
+평소에는 로컬에서 확인하고 푸시만 하고, 10번에 1번쯤 또는 최종 확정 때만 메시지에 `[deploy]` 를 붙입니다.
+대시보드의 Redeploy 는 이 규칙과 상관없이 동작합니다.
 환경변수만 바꿨을 때는 Vercel 의 Deployments 에서 **Redeploy** 를 눌러야 반영됩니다.
 앱의 웹 빌드는 5단계의 두 명령을 다시 실행합니다.
