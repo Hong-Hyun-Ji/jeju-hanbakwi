@@ -47,3 +47,53 @@ describe("postChat", () => {
     await expect(postChat([{ role: "user", content: "q" }], "ko")).rejects.toMatchObject({ status: 502 });
   });
 });
+
+describe("liquorsUrl 검색 · 쪽", () => {
+  it("검색어는 공백을 다듬어 q 로 붙이고, 빈 검색어는 붙이지 않습니다", () => {
+    expect(new URL(liquorsUrl("전체", "http://x", "  오메기 ")).searchParams.get("q")).toBe("오메기");
+    expect(new URL(liquorsUrl("전체", "http://x", "   ")).searchParams.has("q")).toBe(false);
+  });
+  it("검색어는 서버 한도(50자)로 자르고, 2쪽부터 page 를 붙입니다", () => {
+    const url = new URL(liquorsUrl("탁주", "http://x", "가".repeat(80), 2, 20));
+    expect(url.searchParams.get("q")).toHaveLength(50);
+    expect(url.searchParams.get("page")).toBe("2");
+    expect(url.searchParams.get("size")).toBe("20");
+    expect(new URL(liquorsUrl("탁주", "http://x")).searchParams.has("page")).toBe(false);
+  });
+});
+
+import { AdminError, adminCheck, adminDeleteLiquor, adminSaveLiquor, type LiquorInput } from "./api";
+
+describe("관리자 호출", () => {
+  afterEach(() => vi.unstubAllGlobals());
+  const input = { name: "n", brewery: "b", type: "탁주", abv: 6, volume_ml: 750, ingredients: [], area: "", price: null, tasting_note: "", pairing: "", image: null, is_sample: false, source: "", source_url: null } as LiquorInput;
+
+  it("비밀번호는 Authorization 머리글로만 보냅니다 (주소에 넣지 않음)", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(new Response("{}", { status: 200 }));
+    vi.stubGlobal("fetch", fetchMock);
+    await adminCheck("pw");
+    const [url, init] = fetchMock.mock.calls[0];
+    expect(String(url)).not.toContain("pw");
+    expect(init.headers.Authorization).toBe("Bearer pw");
+  });
+
+  it("id 가 없으면 POST, 있으면 PUT, 지우기는 DELETE", async () => {
+    const fetchMock = vi.fn().mockImplementation(() => Promise.resolve(new Response("{}", { status: 200 })));
+    vi.stubGlobal("fetch", fetchMock);
+    await adminSaveLiquor("t", input);
+    await adminSaveLiquor("t", input, 5);
+    await adminDeleteLiquor("t", 5);
+    const calls = fetchMock.mock.calls.map(([u, i]) => `${i.method} ${new URL(String(u)).pathname}`);
+    expect(calls).toEqual(["POST /admin/liquors", "PUT /admin/liquors/5", "DELETE /admin/liquors/5"]);
+    expect(fetchMock.mock.calls[2][1].headers["Content-Type"]).toBeUndefined(); // 본문 없으면 붙이지 않음
+  });
+
+  it("오류 번호를 AdminError.status 에 담고, 서버가 꺼져 있으면 null 입니다", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response("", { status: 401 })));
+    await expect(adminCheck("x")).rejects.toMatchObject({ status: 401 });
+    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new TypeError("fail")));
+    const err = await adminCheck("x").catch((e) => e);
+    expect(err).toBeInstanceOf(AdminError);
+    expect(err.status).toBeNull();
+  });
+});

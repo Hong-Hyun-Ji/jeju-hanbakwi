@@ -32,17 +32,63 @@ export type LiquorList = { items: Liquor[]; total: number; page: number; size: n
 
 export type LiquorFilter = LiquorType | "전체";
 
-// 고른 종류에 맞는 주소를 만듭니다. "전체" 면 type 을 붙이지 않습니다. (화면 없이 테스트하려고 따로 뺌)
-export function liquorsUrl(type: LiquorFilter, base = API_BASE): string {
-  const params = new URLSearchParams({ size: "50" });
+// 고른 종류 · 검색어 · 쪽에 맞는 주소를 만듭니다. "전체" 면 type 을, 빈 검색어면 q 를, 1쪽이면 page 를 붙이지 않습니다.
+// (화면 없이 테스트하려고 따로 뺌)
+export function liquorsUrl(type: LiquorFilter, base = API_BASE, q = "", page = 1, size = 50): string {
+  const params = new URLSearchParams({ size: String(size) });
   if (type !== "전체") params.set("type", type);
+  if (q.trim()) params.set("q", q.trim().slice(0, 50)); // 서버 한도 50자
+  if (page > 1) params.set("page", String(page));
   return `${base}/liquors?${params}`;
 }
 
-export async function fetchLiquors(type: LiquorFilter, signal?: AbortSignal): Promise<LiquorList> {
-  const res = await fetch(liquorsUrl(type), { signal });
+export async function fetchLiquors(type: LiquorFilter, signal?: AbortSignal, q = "", page = 1, size = 50): Promise<LiquorList> {
+  const res = await fetch(liquorsUrl(type, API_BASE, q, page, size), { signal });
   if (!res.ok) throw new Error(`서버가 ${res.status} 로 답했습니다.`);
   return res.json();
+}
+
+// ---------- 관리자 (docs/api.md 의 "관리자 주소") ----------
+/** 관리자 주소가 오류로 답했을 때. status 가 null 이면 서버에 닿지도 못한 것. */
+export class AdminError extends Error {
+  constructor(public status: number | null) {
+    super(status ? `서버가 ${status} 로 답했습니다.` : "서버에 연결하지 못했습니다.");
+  }
+}
+
+/** 술을 추가 · 고칠 때 보내는 값 (서버 LiquorInput). code 를 비우면 서버가 만듭니다. */
+export type LiquorInput = Omit<Liquor, "id" | "code" | "i18n"> & { code?: string | null; i18n?: LiquorI18n | null };
+
+async function adminCall(token: string, path: string, init: RequestInit = {}): Promise<Response> {
+  let res: Response;
+  try {
+    // 비밀번호는 요청 머리글로만 보냅니다. 주소나 글에 넣지 않습니다.
+    res = await fetch(`${API_BASE}${path}`, {
+      ...init,
+      headers: { ...init.headers, Authorization: `Bearer ${token}`, ...(init.body ? { "Content-Type": "application/json" } : {}) },
+    });
+  } catch {
+    throw new AdminError(null);
+  }
+  if (!res.ok) throw new AdminError(res.status);
+  return res;
+}
+
+export async function adminCheck(token: string): Promise<void> {
+  await adminCall(token, "/admin/check");
+}
+
+/** id 가 없으면 추가(POST), 있으면 고치기(PUT). 저장된 술을 돌려줍니다. */
+export async function adminSaveLiquor(token: string, input: LiquorInput, id?: number): Promise<Liquor> {
+  const res = await adminCall(token, id ? `/admin/liquors/${id}` : "/admin/liquors", {
+    method: id ? "PUT" : "POST",
+    body: JSON.stringify(input),
+  });
+  return res.json();
+}
+
+export async function adminDeleteLiquor(token: string, id: number): Promise<void> {
+  await adminCall(token, `/admin/liquors/${id}`, { method: "DELETE" });
 }
 
 // ---------- 챗봇 (docs/api.md 의 POST /chat) ----------

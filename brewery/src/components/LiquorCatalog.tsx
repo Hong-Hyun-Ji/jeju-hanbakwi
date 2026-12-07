@@ -5,7 +5,7 @@
 // 불러오는 중 · 결과 없음 · 오류(서버 꺼짐) 세 상태를 모두 그립니다.
 // 탭 · 안내 글은 언어를 따르지만, 술 이름 · 맛 설명은 서버 데이터가 한국어뿐이라 그대로 보여 줍니다.
 // 실제 제주 술의 사실 정보만 쓰고, 사진 대신 직접 그린 병 그림을 씁니다. 출처는 카드마다 링크로 밝힙니다.
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Heading, Section } from "@/components/Section";
 import { SoolStory } from "@/components/SoolStory";
 import { useHorizontalScroll } from "@/hooks/useHorizontalScroll";
@@ -23,10 +23,20 @@ export function LiquorCatalog({ lang }: { lang: Lang }) {
   const t = getDict(lang);
   const copy = t.liquor;
   const [type, setType] = useState<LiquorFilter>("전체");
-  const { state, retry } = useLiquors(type);
+  // 입력 칸의 글자(text)와 서버에 보내는 검색어(q)를 나눕니다. 글자를 칠 때마다 요청하지 않도록 0.3초 쉬고 보냅니다.
+  const [text, setText] = useState("");
+  const [q, setQ] = useState("");
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(timer.current), []);
+  function onSearch(value: string) {
+    setText(value);
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setQ(value.trim()), 300);
+  }
+  const { state, retry } = useLiquors(type, q);
   const { brews } = useMyBrews();
   // 카드가 많아 세로로 길어지지 않도록 한 줄로 두고 옆으로 넘겨 봅니다. 종류가 바뀌면 맨 앞으로.
-  const { attach, atStart, atEnd, progress, scrollPage } = useHorizontalScroll<HTMLDivElement>(state.status === "ok" ? `${type}:${state.items.length}` : "");
+  const { attach, atStart, atEnd, progress, scrollPage } = useHorizontalScroll<HTMLDivElement>(state.status === "ok" ? `${type}:${q}:${state.items.length}` : "");
 
   function explore(next: LiquorFilter) {
     setType(next);
@@ -69,6 +79,19 @@ export function LiquorCatalog({ lang }: { lang: Lang }) {
         ))}
       </div>
 
+      {/* 검색: 이름 · 양조장 · 지역 · 맛 · 음식에서 찾습니다(서버 /liquors?q=). */}
+      <form role="search" onSubmit={(e) => { e.preventDefault(); clearTimeout(timer.current); setQ(text.trim()); }} className="mx-auto mt-8 max-w-xl">
+        <input
+          type="search"
+          value={text}
+          maxLength={50}
+          onChange={(e) => onSearch(e.target.value)}
+          aria-label={copy.searchLabel}
+          placeholder={copy.searchPlaceholder}
+          className="w-full border border-line bg-card px-4 py-3 text-sm outline-none focus:border-ink"
+        />
+      </form>
+
       {/* 고른 종류의 내력. 술을 고르기 전에 "어디서 온 술인지" 를 먼저 읽게 합니다. */}
       <div className="mt-10 grid gap-4 bg-mist p-6 md:grid-cols-[16rem_1fr] md:gap-10 md:p-10">
         <h3 className="font-serif text-lg font-semibold md:text-xl">{copy.stories[type].title}</h3>
@@ -90,7 +113,7 @@ export function LiquorCatalog({ lang }: { lang: Lang }) {
         )}
 
         {state.status === "ok" && state.items.length === 0 && (
-          <p className="border border-line bg-card p-6 text-sm text-muted">{copy.empty}</p>
+          <p className="border border-line bg-card p-6 text-sm text-muted">{q ? copy.noResult.replace("{q}", q) : copy.empty}</p>
         )}
 
         {state.status === "ok" && state.items.length > 0 && (
