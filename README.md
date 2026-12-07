@@ -213,7 +213,7 @@ cd app && flutter run --dart-define-from-file=env.json
 |---|---|---|
 | 서버 `api/` | `pytest` | 81건 |
 | 웹 `brewery/` | `vitest` | 152건 |
-| 앱 `app/` | `flutter test` | 171건 |
+| 앱 `app/` | `flutter test` | 174건 |
 
 *(마지막으로 돌린 날 2026-12-07. `tools/sync_readme.py` 가 직접 돌려서 적습니다.)*
 <!-- /AUTO:tests -->

@@ -136,9 +136,13 @@ class LiquorCatalog extends StatelessWidget {
           ),
           LoadStatus.ok => _LiquorRail(
             // 종류가 바뀌면 새 목록이라 맨 앞부터 보여 줍니다.
-            key: ValueKey('$type:${controller.q}:${controller.items.length}'),
+            // (이어 받을 때는 키가 같아야 보던 자리가 유지됩니다.)
+            key: ValueKey('$type:${controller.q}'),
             items: controller.items,
             total: controller.total,
+            hasMore: controller.nextCursor != null,
+            loadingMore: controller.loadingMore,
+            onLoadMore: controller.loadMore,
             t: t,
           ),
         },
@@ -224,9 +228,12 @@ class _TypeTab extends StatelessWidget {
 
 /// 카드가 많아 세로로 길어지지 않도록 한 줄로 두고 옆으로 넘겨 봅니다. 앞 · 뒤 버튼과 진행 막대.
 class _LiquorRail extends StatefulWidget {
-  const _LiquorRail({super.key, required this.items, required this.total, required this.t});
+  const _LiquorRail({super.key, required this.items, required this.total, required this.hasMore, required this.loadingMore, required this.onLoadMore, required this.t});
   final List<Liquor> items;
   final int total;
+  final bool hasMore;
+  final bool loadingMore;
+  final VoidCallback onLoadMore;
   final Dict t;
 
   @override
@@ -244,6 +251,17 @@ class _LiquorRailState extends State<_LiquorRail> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) setState(() {});
     });
+  }
+
+  @override
+  void didUpdateWidget(_LiquorRail old) {
+    super.didUpdateWidget(old);
+    // 이어 받아 목록이 길어지면 새 길이에 맞춰 버튼 · 막대를 다시 계산합니다.
+    if (old.items.length != widget.items.length) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) setState(() {});
+      });
+    }
   }
 
   @override
@@ -317,6 +335,22 @@ class _LiquorRailState extends State<_LiquorRail> {
             ],
           ),
         ),
+        // 커서 방식: 서버가 "더 있다"(next_cursor)고 한 때만 보여 줍니다.
+        if (widget.hasMore)
+          Padding(
+            padding: const EdgeInsets.only(top: 20),
+            child: Center(
+              child: OutlinedButton(
+                onPressed: widget.loadingMore ? null : widget.onLoadMore,
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: AppColors.ink,
+                  side: const BorderSide(color: AppColors.ink),
+                  shape: const RoundedRectangleBorder(),
+                ),
+                child: Text(widget.loadingMore ? t.text('liquor.loadingMore') : t.text('liquor.loadMore')),
+              ),
+            ),
+          ),
       ],
     );
   }

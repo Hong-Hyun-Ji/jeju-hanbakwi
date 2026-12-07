@@ -107,15 +107,19 @@ Map<String, LiquorText> _readI18n(Object? raw) {
   return result;
 }
 
-/// 서버 목록 응답 `{ items, total, page, size }`
+/// 서버 목록 응답 `{ items, total, size, next_cursor }` (커서 방식: 더 있으면 next_cursor 로 이어 받음)
 class LiquorList {
-  const LiquorList({required this.items, required this.total});
+  const LiquorList({required this.items, required this.total, this.nextCursor});
   final List<Liquor> items;
   final int total;
+
+  /// 더 있으면 마지막 술의 id, 끝이면 null.
+  final int? nextCursor;
 
   factory LiquorList.fromJson(Map<String, dynamic> j) => LiquorList(
     items: (j['items'] as List).map((e) => Liquor.fromJson(e as Map<String, dynamic>)).toList(),
     total: (j['total'] as num?)?.toInt() ?? 0,
+    nextCursor: (j['next_cursor'] as num?)?.toInt(),
   );
 }
 

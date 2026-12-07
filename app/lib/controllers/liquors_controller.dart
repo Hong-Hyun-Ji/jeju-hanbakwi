@@ -21,6 +21,8 @@ class LiquorsController extends ChangeNotifier with SafeNotifier {
   LoadStatus status = LoadStatus.loading;
   List<Liquor> items = const [];
   int total = 0;
+  int? nextCursor; // 더 있으면 이어 받을 커서, 끝이면 null
+  bool loadingMore = false;
   String? message;
 
   // 종류를 빨리 바꾸면 늦게 온 옛 답이 화면을 덮을 수 있습니다. 몇 번째 요청인지 세어 마지막 답만 씁니다.
@@ -37,6 +39,8 @@ class LiquorsController extends ChangeNotifier with SafeNotifier {
       if (isDisposed || mine != _request) return;
       items = list.items;
       total = list.total;
+      nextCursor = list.nextCursor;
+      loadingMore = false;
       status = LoadStatus.ok;
     } on ApiException catch (e) {
       if (isDisposed || mine != _request) return;
@@ -44,6 +48,27 @@ class LiquorsController extends ChangeNotifier with SafeNotifier {
       message = e.message;
       status = LoadStatus.error;
     }
+    notifyListeners();
+  }
+
+  /// 커서 방식: 서버가 준 next_cursor 부터 이어서 받아 뒤에 붙입니다.
+  /// 그 사이 종류나 검색어를 바꿨다면(_request 가 달라짐) 옛 답은 버립니다. 실패해도 받은 목록은 그대로 둡니다.
+  Future<void> loadMore() async {
+    final cursor = nextCursor;
+    if (cursor == null || loadingMore || status != LoadStatus.ok) return;
+    final mine = _request;
+    loadingMore = true;
+    notifyListeners();
+    try {
+      final list = await api.getLiquors(type, q: q, cursor: cursor);
+      if (isDisposed || mine != _request) return;
+      items = [...items, ...list.items];
+      total = list.total;
+      nextCursor = list.nextCursor;
+    } on ApiException {
+      if (isDisposed || mine != _request) return;
+    }
+    loadingMore = false;
     notifyListeners();
   }
 

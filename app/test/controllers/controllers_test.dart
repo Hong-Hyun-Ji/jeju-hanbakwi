@@ -17,7 +17,7 @@ class SlowApi extends ApiClient {
   final Map<String, Completer<LiquorList>> pending = {};
 
   @override
-  Future<LiquorList> getLiquors(String type, {String q = ''}) => (pending[type] = Completer<LiquorList>()).future;
+  Future<LiquorList> getLiquors(String type, {String q = '', int? cursor}) => (pending[type] = Completer<LiquorList>()).future;
 }
 
 void main() {
@@ -66,6 +66,37 @@ void main() {
       await Future<void>.delayed(const Duration(milliseconds: 450));
       expect(api.queries, ['', '고소']);
       c.dispose();
+    });
+
+    test('커서로 이어 받아 뒤에 붙이고, 끝나면 더 받지 않습니다', () async {
+      final api = FakeApi(items: items)..pageSize = 1;
+      final c = LiquorsController(api: api);
+      await c.load();
+      expect(c.items.map((l) => l.id), [1]);
+      expect(c.nextCursor, 1);
+      await c.loadMore();
+      expect(c.items.map((l) => l.id), [1, 2]);
+      expect(c.nextCursor, isNull);
+      expect(api.cursors, [null, 1]);
+      await c.loadMore(); // 끝이라 아무 일도 없음
+      expect(api.cursors, [null, 1]);
+      expect(c.total, 2);
+    });
+
+    test('이어 받는 중에 종류를 바꾸면 늦게 온 옛 답은 버립니다', () async {
+      final api = SlowApi();
+      final c = LiquorsController(api: api);
+      final first = c.load();
+      api.pending['전체']!.complete(LiquorList(items: [Liquor.fromJson(liquorJson(id: 1))], total: 2, nextCursor: 1));
+      await first;
+      final more = c.loadMore();
+      final old = api.pending['전체']!;
+      final next = c.select('약주');
+      api.pending['약주']!.complete(LiquorList(items: [Liquor.fromJson(liquorJson(id: 9, type: '약주'))], total: 1));
+      await next;
+      old.complete(LiquorList(items: [Liquor.fromJson(liquorJson(id: 2))], total: 2));
+      await more;
+      expect(c.items.map((l) => l.id), [9]);
     });
 
     test('서버가 꺼져 있으면 error 와 메시지, 다시 시도로 회복', () async {

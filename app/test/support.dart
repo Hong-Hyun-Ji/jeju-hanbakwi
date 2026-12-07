@@ -46,6 +46,8 @@ class FakeApi extends ApiClient {
   bool fail;
   final List<String> calls = [];
   final List<String> queries = [];
+  final List<int?> cursors = [];
+  int pageSize = 50; // 한 번에 주는 개수(커서 시험에서 작게 바꿈)
 
   // 챗봇: 정해 둔 답을 주거나 오류 번호로 실패하고, 받은 대화를 기록합니다.
   String chatReply = '고소리술은 증류주예요.';
@@ -64,13 +66,17 @@ class FakeApi extends ApiClient {
   }
 
   @override
-  Future<LiquorList> getLiquors(String type, {String q = ''}) async {
+  Future<LiquorList> getLiquors(String type, {String q = '', int? cursor}) async {
     calls.add(type);
     queries.add(q);
+    cursors.add(cursor);
     if (fail) throw const ApiException('서버에 연결할 수 없습니다.');
     var list = type == allTypes ? items : items.where((l) => l.type == type).toList();
     if (q.isNotEmpty) list = list.where((l) => l.name.contains(q) || l.brewery.contains(q)).toList();
-    return LiquorList(items: list, total: list.length);
+    final total = list.length;
+    list = list.where((l) => cursor == null || l.id > cursor).toList();
+    final page = list.take(pageSize).toList();
+    return LiquorList(items: page, total: total, nextCursor: list.length > pageSize ? page.last.id : null);
   }
 }
 

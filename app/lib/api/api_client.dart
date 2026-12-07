@@ -24,12 +24,13 @@ class ApiException implements Exception {
 
 /// 고른 종류에 맞는 주소를 만듭니다. "전체" 면 type 을 붙이지 않습니다. (화면 없이 테스트하려고 따로 뺌)
 /// [q] 는 검색어 — 공백을 다듬고 서버 한도(50자)로 자르며, 비었으면 붙이지 않습니다.
-Uri liquorsUri(String baseUrl, String type, {String q = ''}) {
+Uri liquorsUri(String baseUrl, String type, {String q = '', int? cursor}) {
   final word = q.trim();
   final query = <String, String>{
     'size': '50',
     if (type != allTypes) 'type': type,
     if (word.isNotEmpty) 'q': word.length > 50 ? word.substring(0, 50) : word,
+    if (cursor != null) 'cursor': '$cursor', // 앞 응답의 next_cursor. 처음 받을 때는 생략
   };
   return Uri.parse('$baseUrl/liquors').replace(queryParameters: query);
 }
@@ -43,8 +44,8 @@ class ApiClient {
   final String baseUrl;
 
   /// 제주 전통주 목록. [type] 은 "전체" · "탁주" · "약주" · "증류주" · "과실주".
-  Future<LiquorList> getLiquors(String type, {String q = ''}) async {
-    final json = await _get(liquorsUri(baseUrl, type, q: q));
+  Future<LiquorList> getLiquors(String type, {String q = '', int? cursor}) async {
+    final json = await _get(liquorsUri(baseUrl, type, q: q, cursor: cursor));
     return LiquorList.fromJson(json as Map<String, dynamic>);
   }
 
