@@ -31,7 +31,18 @@ SCRIPT = [
     ([25], "배운 점", 8, "배운 점은 세 가지입니다. 대상을 먼저 정하고, 설명보다 해 보게 하고, 확인은 내 몫입니다."),
     ([26], "다음 단계", 10, "사진 사용 허락처럼 회사 확인이 필요한 부분이 남았습니다. 학습용 결과물이며 공식 안내가 아닙니다. QR로 직접 둘러보세요. 감사합니다."),
 ]
-SKIPPED = "(말하지 않고 넘기는 장 — 5번에서 한 번에 설명했습니다. 시간이 남으면 한 문장만.)"
+# 말하지 않고 넘기는 장: 노트에는 "시간이 남을 때" 쓸 한 문장만 적습니다.
+SKIPPED = {
+    2: "목차 장 — 넘깁니다. (바로 3번 개요로)",
+    6: "내용이 중구난방이라 관광객이 읽는 순서로 다시 짰습니다.",
+    7: "그 결과 역사 → 도감 → 양조장 순으로, 회사 소개는 맨 뒤에 짧게 두었습니다.",
+    8: "메뉴를 눌렀는데 엉뚱한 곳에 멈추던 문제를, 위치 계산을 고쳐 해결했습니다.",
+    9: "글로는 어려운 증류 원리를 3D로 돌려 볼 수 있게 했습니다.",
+    10: "체험이 한 번으로 끝나지 않게 '나의 도감'에 모으게 했습니다.",
+    11: "사진 대신 병 그림을 직접 그렸고, 확인되지 않은 정보는 넣지 않았습니다.",
+    12: "웹과 앱의 글 사전을 한 곳에서 내보내 같은 내용을 유지했습니다.",
+    13: "AI 가 만든 코드는 규칙과 테스트, 직접 실행으로 확인해서 믿었습니다.",
+}
 NOTE_TOP = "시간이 넘으면 21 → 22 → 19번 순서로 뺍니다."
 
 
@@ -44,7 +55,7 @@ def main():
             prs.slides[n - 1].notes_slide.notes_text_frame.text = f"[{name} · {sec}초{tail}]\n{text}"
     for n in range(1, len(prs.slides) + 1):
         if n not in spoken:
-            prs.slides[n - 1].notes_slide.notes_text_frame.text = SKIPPED
+            prs.slides[n - 1].notes_slide.notes_text_frame.text = f"(발표에서는 넘기는 장 — 5번에서 문제 제목만 말했습니다. 시간이 남으면 한 문장만:)"+chr(10)+f"{SKIPPED[n]}" if n != 2 else SKIPPED[n]
     prs.save(PPTX)
 
     total = sum(s for _, _, s, _ in SCRIPT)
@@ -52,7 +63,7 @@ def main():
              "| 슬라이드 | 시간 | 대본 |", "|---|---|---|"]
     for nums, name, sec, text in SCRIPT:
         lines.append(f"| {'·'.join(map(str, nums))} {name} | {sec}초 | {text} |")
-    lines += ["", f"합계 {total}초.", "", f"- {NOTE_TOP}", "- 2번, 6~12번은 말하지 않고 넘깁니다(5번에서 묶어 설명)."]
+    lines += ["", f"합계 {total}초.", "", f"- {NOTE_TOP}", "- 2번, 6~13번은 말하지 않고 넘깁니다. 5번에서 문제 7가지의 제목만 한 줄로 말합니다."]
     MD.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("노트", len(prs.slides), "장 | 합계", total, "초 |", MD.name)
 
