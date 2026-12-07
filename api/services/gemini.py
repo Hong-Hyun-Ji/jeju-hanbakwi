@@ -16,6 +16,15 @@ logger = logging.getLogger("uvicorn.error")  # Vercel 로그에 그대로 보이
 ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 
 
+def _google_reason(response) -> str:
+    """Google 오류 글에서 상태 이름과 설명(앞 150자)만 꺼냅니다. 키·요청 내용은 들어 있지 않습니다."""
+    try:
+        error = response.json()["error"]
+        return f"{error.get('status', '')}: {str(error.get('message', ''))[:150]}"
+    except Exception:  # 응답이 없거나 JSON 이 아니면 이유 없이 넘어갑니다.
+        return ""
+
+
 class GeminiUnavailable(Exception):
     """키가 없어서 AI 를 쓸 수 없음 → 주소는 503"""
 
@@ -62,6 +71,9 @@ class GeminiClient:
             # 원인을 로그에서 찾을 수 있게 "예외 이름 + HTTP 상태 + 모델" 만 남깁니다(키·요청 내용은 제외).
             status = getattr(getattr(error, "response", None), "status_code", None)
             detail = f"{type(error).__name__} status={status} model={self.model}"
+            reason = _google_reason(getattr(error, "response", None))
+            if reason:
+                detail += f" reason={reason}"
             logger.warning("Gemini 호출 실패: %s", detail)
             raise GeminiError(detail) from error
         if not text:

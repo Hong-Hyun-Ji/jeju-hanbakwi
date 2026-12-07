@@ -234,3 +234,11 @@ def test_gemini_error_shows_status_but_not_key(monkeypatch):
         GeminiClient(api_key="secret-key", model="m-1").generate("s", [{"role": "user", "content": "q"}])
     assert "status=403" in str(info.value) and "model=m-1" in str(info.value)
     assert "secret-key" not in str(info.value)
+
+
+def test_gemini_error_includes_google_reason(monkeypatch):
+    fake_post(monkeypatch, {"error": {"status": "INVALID_ARGUMENT", "message": "API key not valid."}}, status=400)
+    with pytest.raises(GeminiError) as info:
+        GeminiClient(api_key="secret-key").generate("s", [{"role": "user", "content": "q"}])
+    assert "INVALID_ARGUMENT: API key not valid." in str(info.value)
+    assert "secret-key" not in str(info.value)
