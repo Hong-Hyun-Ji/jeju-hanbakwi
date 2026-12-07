@@ -5,9 +5,13 @@
 키는 api/.env 의 GEMINI_API_KEY 에서만 읽습니다.
 """
 
+import logging
+
 import httpx
 
 from config import settings
+
+logger = logging.getLogger("uvicorn.error")  # Vercel 로그에 그대로 보이도록
 
 ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 
@@ -55,7 +59,11 @@ class GeminiClient:
             text = "".join(p.get("text", "") for p in parts).strip()
         except (httpx.HTTPError, KeyError, IndexError, ValueError) as error:
             # 키가 주소에 섞이지 않는 헤더 방식이지만, 오류 글에 요청 내용을 싣지 않습니다.
-            raise GeminiError(type(error).__name__) from error
+            # 원인을 로그에서 찾을 수 있게 "예외 이름 + HTTP 상태 + 모델" 만 남깁니다(키·요청 내용은 제외).
+            status = getattr(getattr(error, "response", None), "status_code", None)
+            detail = f"{type(error).__name__} status={status} model={self.model}"
+            logger.warning("Gemini 호출 실패: %s", detail)
+            raise GeminiError(detail) from error
         if not text:
             raise GeminiError("empty")
         return text

@@ -226,3 +226,11 @@ def test_gemini_client_errors_become_gemini_error(monkeypatch, kwargs):
     fake_post(monkeypatch, **kwargs)
     with pytest.raises(GeminiError):
         GeminiClient(api_key="k").generate("s", [{"role": "user", "content": "q"}])
+
+
+def test_gemini_error_shows_status_but_not_key(monkeypatch):
+    fake_post(monkeypatch, status=403)
+    with pytest.raises(GeminiError) as info:
+        GeminiClient(api_key="secret-key", model="m-1").generate("s", [{"role": "user", "content": "q"}])
+    assert "status=403" in str(info.value) and "model=m-1" in str(info.value)
+    assert "secret-key" not in str(info.value)
