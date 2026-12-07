@@ -95,6 +95,16 @@ class LiquorCatalog extends StatelessWidget {
             ),
           ),
         ),
+        // 검색: 이름 · 양조장 · 지역 · 맛 · 음식에서 찾습니다. (서버 /liquors?q=)
+        Padding(
+          padding: const EdgeInsets.only(top: 20),
+          child: _SearchBox(
+            label: t.text('liquor.searchLabel'),
+            hint: t.text('liquor.searchPlaceholder'),
+            onChanged: controller.search,
+            onSubmitted: controller.submit,
+          ),
+        ),
         // 고른 종류의 내력. 술을 고르기 전에 "어디서 온 술인지" 를 먼저 읽게 합니다.
         Container(
           margin: const EdgeInsets.only(top: 28),
@@ -122,17 +132,67 @@ class LiquorCatalog extends StatelessWidget {
               color: AppColors.card,
               border: Border.all(color: AppColors.line),
             ),
-            child: Text(t.text('liquor.empty'), style: const TextStyle(fontSize: 14, color: AppColors.muted)),
+            child: Text(controller.q.isEmpty ? t.text('liquor.empty') : t.text('liquor.noResult').replaceAll('{q}', controller.q), style: const TextStyle(fontSize: 14, color: AppColors.muted)),
           ),
           LoadStatus.ok => _LiquorRail(
             // 종류가 바뀌면 새 목록이라 맨 앞부터 보여 줍니다.
-            key: ValueKey('$type:${controller.items.length}'),
+            key: ValueKey('$type:${controller.q}:${controller.items.length}'),
             items: controller.items,
             total: controller.total,
             t: t,
           ),
         },
       ],
+    );
+  }
+}
+
+/// 도감 검색 칸을 가리키는 열쇠. (테스트에서 챗봇 입력칸과 구분하는 데도 씁니다)
+const liquorSearchKey = ValueKey('liquor-search');
+
+/// 검색 입력 칸. 입력 글자는 이 칸의 상태(TextEditingController)가 들고 있습니다.
+class _SearchBox extends StatefulWidget {
+  const _SearchBox({required this.label, required this.hint, required this.onChanged, required this.onSubmitted});
+  final String label;
+  final String hint;
+  final ValueChanged<String> onChanged;
+  final ValueChanged<String> onSubmitted;
+
+  @override
+  State<_SearchBox> createState() => _SearchBoxState();
+}
+
+class _SearchBoxState extends State<_SearchBox> {
+  final _text = TextEditingController();
+
+  @override
+  void dispose() {
+    _text.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return TextField(
+      key: liquorSearchKey,
+      controller: _text,
+      maxLength: 50,
+      textInputAction: TextInputAction.search,
+      onChanged: widget.onChanged,
+      onSubmitted: widget.onSubmitted,
+      style: const TextStyle(fontSize: 14),
+      decoration: InputDecoration(
+        labelText: widget.label,
+        hintText: widget.hint,
+        counterText: '',
+        isDense: true,
+        filled: true,
+        fillColor: AppColors.card,
+        prefixIcon: const Icon(Icons.search, size: 20),
+        border: const OutlineInputBorder(borderRadius: BorderRadius.zero, borderSide: BorderSide(color: AppColors.line)),
+        enabledBorder: const OutlineInputBorder(borderRadius: BorderRadius.zero, borderSide: BorderSide(color: AppColors.line)),
+        focusedBorder: const OutlineInputBorder(borderRadius: BorderRadius.zero, borderSide: BorderSide(color: AppColors.ink)),
+      ),
     );
   }
 }

@@ -17,7 +17,7 @@ class SlowApi extends ApiClient {
   final Map<String, Completer<LiquorList>> pending = {};
 
   @override
-  Future<LiquorList> getLiquors(String type) => (pending[type] = Completer<LiquorList>()).future;
+  Future<LiquorList> getLiquors(String type, {String q = ''}) => (pending[type] = Completer<LiquorList>()).future;
 }
 
 void main() {
@@ -43,6 +43,29 @@ void main() {
       await c.select('약주');
       expect(api.calls, ['전체', '약주']);
       expect(c.items.single.name, '오메기술');
+    });
+
+    test('검색어를 넣으면 그 검색어로 받고, 같은 검색어는 다시 받지 않고, 비우면 전체입니다', () async {
+      final api = FakeApi(items: items);
+      final c = LiquorsController(api: api);
+      await c.load();
+      await c.submit(' 오메기 ');
+      await c.submit('오메기');
+      expect(api.queries, ['', '오메기']);
+      expect(c.items.single.name, '오메기술');
+      await c.submit('');
+      expect(c.total, 2);
+    });
+
+    test('글자를 칠 때는 0.3초 쉰 뒤 마지막 글자로 한 번만 받습니다', () async {
+      final api = FakeApi(items: items);
+      final c = LiquorsController(api: api);
+      await c.load();
+      c.search('고');
+      c.search('고소');
+      await Future<void>.delayed(const Duration(milliseconds: 450));
+      expect(api.queries, ['', '고소']);
+      c.dispose();
     });
 
     test('서버가 꺼져 있으면 error 와 메시지, 다시 시도로 회복', () async {

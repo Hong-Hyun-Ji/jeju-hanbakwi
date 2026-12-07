@@ -94,7 +94,7 @@ void main() {
       await pumpApp(tester, api);
       await openChat(tester);
       expect(find.text(ko.text('chat.consent.title')), findsOneWidget);
-      expect(find.byType(TextField), findsNothing);
+      expect(chatInput, findsNothing);
       expect(startButton(tester).onPressed, isNull);
 
       await tester.tap(find.byType(Checkbox));
@@ -110,14 +110,14 @@ void main() {
       await tester.pump();
       await tester.tap(find.text(ko.text('chat.consent.start')));
       await tester.pumpAndSettle();
-      expect(find.byType(TextField), findsOneWidget);
+      expect(chatInput, findsOneWidget);
       expect(isConsentValid(store.value), isTrue);
     });
 
     testWidgets('이미 동의한 기기는 바로 채팅창이 열립니다', (tester) async {
       await pumpApp(tester, FakeApi(), record: makeConsent(1));
       await openChat(tester);
-      expect(find.byType(TextField), findsOneWidget);
+      expect(chatInput, findsOneWidget);
       expect(find.text(ko.text('chat.consent.title')), findsNothing);
     });
 
@@ -132,7 +132,7 @@ void main() {
       expect(store.value, isNull);
       expect(find.text(ko.text('chat.errors.consent')), findsOneWidget);
       expect(find.text(ko.text('chat.consent.title')), findsOneWidget);
-      expect(find.byType(TextField), findsNothing);
+      expect(chatInput, findsNothing);
 
       // 다시 동의하면 문구가 사라지고 입력칸이 열립니다.
       await tester.tap(find.byType(Checkbox));
@@ -140,7 +140,7 @@ void main() {
       await tester.tap(find.text(ko.text('chat.consent.start')));
       await tester.pumpAndSettle();
       expect(find.text(ko.text('chat.errors.consent')), findsNothing);
-      expect(find.byType(TextField), findsOneWidget);
+      expect(chatInput, findsOneWidget);
     });
 
     testWidgets('[동의하지 않음] 은 창만 닫습니다', (tester) async {

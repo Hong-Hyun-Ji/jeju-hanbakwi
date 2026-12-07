@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 
 import '../api/api_client.dart';
@@ -15,6 +17,7 @@ class LiquorsController extends ChangeNotifier with SafeNotifier {
   final ApiClient api;
 
   String type = allTypes;
+  String q = ''; // 검색어 (이름 · 양조장 · 지역 · 맛 · 음식에서 찾음)
   LoadStatus status = LoadStatus.loading;
   List<Liquor> items = const [];
   int total = 0;
@@ -22,6 +25,7 @@ class LiquorsController extends ChangeNotifier with SafeNotifier {
 
   // 종류를 빨리 바꾸면 늦게 온 옛 답이 화면을 덮을 수 있습니다. 몇 번째 요청인지 세어 마지막 답만 씁니다.
   int _request = 0;
+  Timer? _debounce;
 
   Future<void> load() async {
     final mine = ++_request;
@@ -29,7 +33,7 @@ class LiquorsController extends ChangeNotifier with SafeNotifier {
     message = null;
     notifyListeners();
     try {
-      final list = await api.getLiquors(type);
+      final list = await api.getLiquors(type, q: q);
       if (isDisposed || mine != _request) return;
       items = list.items;
       total = list.total;
@@ -50,6 +54,27 @@ class LiquorsController extends ChangeNotifier with SafeNotifier {
     await load();
   }
 
+  /// 검색 상자에 글자를 칠 때. 칠 때마다 요청하지 않도록 0.3초 쉬고 보냅니다.
+  void search(String text) {
+    _debounce?.cancel();
+    _debounce = Timer(const Duration(milliseconds: 300), () => submit(text));
+  }
+
+  /// 검색어를 바로 적용합니다. 같은 검색어면 다시 받지 않습니다.
+  Future<void> submit(String text) async {
+    _debounce?.cancel();
+    final next = text.trim();
+    if (next == q && status != LoadStatus.error) return;
+    q = next;
+    await load();
+  }
+
   /// "다시 시도"
   Future<void> retry() => load();
+
+  @override
+  void dispose() {
+    _debounce?.cancel();
+    super.dispose();
+  }
 }

@@ -237,18 +237,18 @@ void main() {
       final api = FakeApi();
       await pumpApp(tester, api);
       await openChat(tester, Lang.ko);
-      await tester.enterText(find.byType(TextField), '  체험은 어떤 게 있어요?  ');
+      await tester.enterText(chatInput, '  체험은 어떤 게 있어요?  ');
       await tester.tap(find.text(dicts[Lang.ko]!.text('chat.send')));
       await tester.pump(const Duration(milliseconds: 600));
       expect(api.chatCalls.single.single.content, '체험은 어떤 게 있어요?');
-      expect(tester.widget<TextField>(find.byType(TextField)).controller!.text, isEmpty);
+      expect(tester.widget<TextField>(chatInput).controller!.text, isEmpty);
     });
 
     testWidgets('500자가 넘으면 보내지 않고 안내합니다', (tester) async {
       final api = FakeApi();
       await pumpApp(tester, api);
       await openChat(tester, Lang.ko);
-      await tester.enterText(find.byType(TextField), '가' * (maxChars + 1));
+      await tester.enterText(chatInput, '가' * (maxChars + 1));
       await tester.tap(find.text(dicts[Lang.ko]!.text('chat.send')));
       await tester.pump(const Duration(milliseconds: 300));
       expect(api.chatCalls, isEmpty);

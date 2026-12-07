@@ -20,6 +20,11 @@ void main() {
       expect(uri.queryParameters['type'], '증류주');
       expect(uri.toString(), contains('type=%EC%A6%9D%EB%A5%98%EC%A3%BC'));
     });
+    test('검색어는 공백을 다듬어 q 로 붙이고, 빈 검색어는 붙이지 않고, 50자로 자릅니다', () {
+      expect(liquorsUri('http://x', '전체', q: '  오메기 ').queryParameters['q'], '오메기');
+      expect(liquorsUri('http://x', '전체', q: '   ').queryParameters.containsKey('q'), isFalse);
+      expect(liquorsUri('http://x', '전체', q: '가' * 80).queryParameters['q'], hasLength(50));
+    });
   });
 
   test('목록을 받아 Liquor 로 바꿉니다 (한글이 깨지지 않음)', () async {

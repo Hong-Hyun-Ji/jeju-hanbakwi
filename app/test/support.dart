@@ -1,11 +1,14 @@
 import 'dart:convert';
 import 'dart:io';
+import 'package:flutter/material.dart' show TextField;
+import 'package:flutter_test/flutter_test.dart' show find;
 
 import 'package:jeju_hanbakwi/api/api_client.dart';
 import 'package:jeju_hanbakwi/chat.dart';
 import 'package:jeju_hanbakwi/dict.dart';
 import 'package:jeju_hanbakwi/i18n.dart';
 import 'package:jeju_hanbakwi/models/liquor.dart';
+import 'package:jeju_hanbakwi/screens/sections/liquor_catalog.dart' show liquorSearchKey;
 
 /// 테스트에서 쓰는 전통주 JSON (docs/api.md 의 Liquor 모양).
 Map<String, dynamic> liquorJson({int id = 1, String name = '고소리술', String type = '증류주', int? price, String? image = '/bottles/j01.svg', Map<String, dynamic>? i18n}) =>
@@ -42,6 +45,7 @@ class FakeApi extends ApiClient {
   final List<Liquor> items;
   bool fail;
   final List<String> calls = [];
+  final List<String> queries = [];
 
   // 챗봇: 정해 둔 답을 주거나 오류 번호로 실패하고, 받은 대화를 기록합니다.
   String chatReply = '고소리술은 증류주예요.';
@@ -60,10 +64,12 @@ class FakeApi extends ApiClient {
   }
 
   @override
-  Future<LiquorList> getLiquors(String type) async {
+  Future<LiquorList> getLiquors(String type, {String q = ''}) async {
     calls.add(type);
+    queries.add(q);
     if (fail) throw const ApiException('서버에 연결할 수 없습니다.');
-    final list = type == allTypes ? items : items.where((l) => l.type == type).toList();
+    var list = type == allTypes ? items : items.where((l) => l.type == type).toList();
+    if (q.isNotEmpty) list = list.where((l) => l.name.contains(q) || l.brewery.contains(q)).toList();
     return LiquorList(items: list, total: list.length);
   }
 }
@@ -73,3 +79,6 @@ Map<Lang, Dict> loadTestDicts() => {
   for (final lang in Lang.values)
     lang: Dict(lang, jsonDecode(File('assets/dict/${lang.name}.json').readAsStringSync()) as Map<String, dynamic>),
 };
+
+/// 챗봇 입력칸. 화면에는 도감 검색 칸(TextField)도 있어서 열쇠로 구분합니다.
+final chatInput = find.byWidgetPredicate((w) => w is TextField && w.key != liquorSearchKey);
