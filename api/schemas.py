@@ -1,8 +1,9 @@
 """주고받는 자료의 모양. docs/api.md 와 같아야 합니다."""
 
+import re
 from typing import Literal
 
-from pydantic import BaseModel, Field, model_validator
+from pydantic import BaseModel, Field, field_validator, model_validator
 
 
 class Spot(BaseModel):
@@ -94,6 +95,22 @@ class LiquorInput(BaseModel):
     source: str = Field(default="", max_length=200)
     source_url: str | None = Field(default=None, max_length=500)
     i18n: LiquorI18n | None = None
+
+    @field_validator("source_url")
+    @classmethod
+    def source_url_is_web_address(cls, value):
+        """javascript: 같은 주소가 링크로 실행되지 않게 http · https 만 받습니다. (비우는 것은 허용)"""
+        if value and not re.match(r"^https?://", value, re.IGNORECASE):
+            raise ValueError("출처 주소는 http:// 또는 https:// 로 시작해야 합니다.")
+        return value or None
+
+    @field_validator("image")
+    @classmethod
+    def image_is_path_or_web_address(cls, value):
+        """그림은 사이트 안 경로(/로 시작, //는 안 됨)나 http · https 주소만 받습니다."""
+        if value and not (re.match(r"^/(?!/)", value) or re.match(r"^https?://", value, re.IGNORECASE)):
+            raise ValueError("그림 경로는 / 로 시작하거나 http(s):// 주소여야 합니다.")
+        return value or None
 
 
 class LiquorList(BaseModel):

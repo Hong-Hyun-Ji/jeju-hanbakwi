@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { LIQUOR_TYPES, localizedText, sourceHost, type LiquorText } from "./liquor";
+import { LIQUOR_TYPES, localizedText, safeHttpUrl, sourceHost, type LiquorText } from "./liquor";
 
 describe("LIQUOR_TYPES", () => {
   it("네 종류가 겹치지 않습니다", () => {
@@ -39,5 +39,13 @@ describe("localizedText — 언어에 맞는 이름 · 설명", () => {
     const text = localizedText(partial, "en");
     expect(text.name).toBe("Gosori-sul");
     expect(text.pairing).toBe("돔베고기");
+  });
+});
+
+describe("safeHttpUrl", () => {
+  it("http · https 만 링크로 쓰게 돌려주고, 나머지는 빈 글로 바꿉니다", () => {
+    expect(safeHttpUrl(" https://thesool.com/a ")).toBe("https://thesool.com/a");
+    expect(safeHttpUrl("HTTP://x.kr")).toBe("HTTP://x.kr");
+    for (const bad of ["javascript:alert(1)", "data:text/html,x", "//evil.kr", "", null, undefined]) expect(safeHttpUrl(bad)).toBe("");
   });
 });

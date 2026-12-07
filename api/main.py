@@ -15,14 +15,17 @@ from fastapi.middleware.cors import CORSMiddleware
 from config import settings
 from routers import admin, chat, liquors, spots, system
 
-app = FastAPI(title="제주 한 바퀴 API", version="1.1.0")
+# 배포(Vercel)에서는 주소 설명 화면(/docs · /redoc · /openapi.json)을 닫아 구조를 덜 드러냅니다. 로컬에서는 그대로 엽니다.
+docs = {} if not settings.is_production else {"docs_url": None, "redoc_url": None, "openapi_url": None}
+app = FastAPI(title="제주 한 바퀴 API", version="1.1.0", **docs)
 
 # 다른 주소의 화면(웹·앱)이 이 서버를 부를 수 있게 허락합니다.
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.allowed_origins,
     # 개발 중에는 localhost 의 어떤 포트든 허용 (Flutter 웹은 실행할 때마다 포트가 바뀝니다)
-    allow_origin_regex=r"http://(localhost|127\.0\.0\.1)(:\d+)?",
+    # 배포에서는 이 허용을 끕니다(아무 localhost 페이지가 부르지 못하게).
+    allow_origin_regex=None if settings.is_production else r"http://(localhost|127\.0\.0\.1)(:\d+)?",
     allow_methods=["*"],
     allow_headers=["*"],
 )

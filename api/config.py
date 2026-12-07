@@ -18,6 +18,9 @@ def _env(name: str, default: str = "") -> str:
 
 
 class Settings:
+    # Vercel 이 배포 서버에 넣어 주는 값으로 "운영 중인지" 알아냅니다. 로컬에는 없습니다.
+    is_production = bool(os.getenv("VERCEL"))
+
     # Supabase (DB)
     supabase_url = _env("SUPABASE_URL").rstrip("/")
     supabase_service_role_key = _env("SUPABASE_SERVICE_ROLE_KEY")

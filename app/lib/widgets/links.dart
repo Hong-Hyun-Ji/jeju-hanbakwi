@@ -5,9 +5,15 @@ import '../theme.dart';
 
 /// 출처 링크 · 전화 · 메일을 바깥 앱(브라우저 · 전화 · 메일)으로 엽니다.
 /// 열 수 없으면(전화 앱이 없는 크롬 등) 앱이 죽지 않고 아무 일도 일어나지 않습니다.
-Future<void> openLink(String url) async {
+/// 웹 주소 · 전화 · 메일만 엽니다. javascript: 같은 다른 종류의 주소는 열지 않습니다.
+bool isOpenableLink(String url) {
   final uri = Uri.tryParse(url);
-  if (uri == null) return;
+  return uri != null && const {'http', 'https', 'tel', 'mailto'}.contains(uri.scheme.toLowerCase());
+}
+
+Future<void> openLink(String url) async {
+  if (!isOpenableLink(url)) return;
+  final uri = Uri.parse(url);
   try {
     await launchUrl(uri, mode: LaunchMode.externalApplication);
   } catch (_) {

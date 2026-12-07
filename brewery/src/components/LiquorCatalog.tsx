@@ -15,7 +15,7 @@ import type { Liquor, LiquorFilter } from "@/lib/api";
 import { getDict, type Dict } from "@/lib/dict";
 import { formatPrice, myPath, type Lang } from "@/lib/i18n";
 import { DOT } from "@/lib/dict/glue";
-import { LIQUOR_TYPES, localizedText, sourceHost } from "@/lib/liquor";
+import { LIQUOR_TYPES, localizedText, safeHttpUrl, sourceHost } from "@/lib/liquor";
 
 const FILTERS: LiquorFilter[] = ["전체", ...LIQUOR_TYPES];
 
@@ -205,10 +205,10 @@ function LiquorCard({ liquor, lang, copy }: { liquor: Liquor; lang: Lang; copy: 
             {formatPrice(liquor.price, lang)} <span className="text-xs text-muted">{copy.priceNote}</span>
           </p>
         )}
-        {liquor.source_url && (
+        {safeHttpUrl(liquor.source_url) && (
           <p className="mt-2 text-xs text-muted">
             {copy.source}:{" "}
-            <a href={liquor.source_url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-red">
+            <a href={safeHttpUrl(liquor.source_url)} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-red">
               {liquor.source || sourceHost(liquor.source_url)}
             </a>
           </p>

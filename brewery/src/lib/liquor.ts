@@ -11,6 +11,11 @@ export type LiquorI18n = { en: LiquorText; zh: LiquorText };
 // 탭 순서. 서버(/liquors?type=)에 보내는 값이기도 해서 한국어 그대로 둡니다. 보이는 글은 dict 에서 바꿉니다.
 export const LIQUOR_TYPES: LiquorType[] = ["탁주", "약주", "증류주", "과실주"];
 
+// 링크로 쓸 주소가 http · https 일 때만 돌려줍니다. javascript: 같은 주소는 빈 글로 바꿔 링크가 실행되지 않게 합니다.
+export function safeHttpUrl(url: string | null | undefined): string {
+  return url && /^https?:\/\//i.test(url.trim()) ? url.trim() : "";
+}
+
 // "https://www.thesool.com/front/..." → "thesool.com". 출처 링크 옆에 짧게 보여 줄 때 씁니다.
 export function sourceHost(url: string | null | undefined): string {
   if (!url) return "";
