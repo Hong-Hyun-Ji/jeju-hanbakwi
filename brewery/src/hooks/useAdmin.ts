@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { adminCheck, adminDeleteLiquor, adminSaveLiquor, AdminError, fetchLiquors, type Liquor, type LiquorFilter, type LiquorInput } from "@/lib/api";
-import { adminErrorMessage } from "@/lib/adminForm";
+import { adminErrorMessage, passwordProblem } from "@/lib/adminForm";
 
 export const ADMIN_PAGE_SIZE = 20;
 
@@ -39,6 +39,8 @@ export function useAdmin() {
   const refresh = useCallback(() => setReload((n) => n + 1), []);
 
   async function login(password: string) {
+    const problem = passwordProblem(password);
+    if (problem) return setLoginError(problem);
     setLoginError("");
     try {
       await adminCheck(password);

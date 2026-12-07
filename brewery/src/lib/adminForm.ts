@@ -122,6 +122,11 @@ export function toInput(form: LiquorForm): FormResult {
   };
 }
 
+/** 비밀번호는 요청 머리글로 보내서 영문 · 숫자 · 기호만 됩니다. 한글 입력 상태로 치면 브라우저가 보내기 전에 막아 "연결 실패"처럼 보이므로, 보내기 전에 알려 줍니다. */
+export function passwordProblem(password: string): string {
+  return /[^ -~]/.test(password) ? "비밀번호에 한글이나 눈에 안 보이는 글자가 들어 있어요. 한/영 키를 영문으로 바꾸고 다시 입력해 주세요." : "";
+}
+
 /** 서버가 돌려준 오류 번호를 관리자에게 보여 줄 말로 바꿉니다. */
 export function adminErrorMessage(status: number | null): string {
   switch (status) {

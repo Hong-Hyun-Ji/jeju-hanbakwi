@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Liquor } from "./api";
-import { adminErrorMessage, emptyForm, toForm, toInput } from "./adminForm";
+import { adminErrorMessage, emptyForm, passwordProblem, toForm, toInput } from "./adminForm";
 
 const filled = () => ({ ...emptyForm(), name: " 한라 술 ", brewery: "양조장", abv: "6.5", volume_ml: "500" });
 
@@ -65,6 +65,15 @@ describe("toForm", () => {
     const form = toForm({ ...liquor, i18n: null });
     expect(form.en.name).toBe("");
     expect(toInput(form).ok && (toInput(form) as { input: { i18n: unknown } }).input.i18n).toBeNull();
+  });
+});
+
+describe("passwordProblem", () => {
+  it("영문 · 숫자 · 기호는 통과, 한글 · 줄바꿈 · 보이지 않는 글자는 안내", () => {
+    expect(passwordProblem("Abc123!@#-_ x")).toBe("");
+    expect(passwordProblem("한글비번")).not.toBe("");
+    expect(passwordProblem("abc" + String.fromCharCode(10))).not.toBe("");
+    expect(passwordProblem("abc" + String.fromCharCode(0x200b))).not.toBe("");
   });
 });
 
