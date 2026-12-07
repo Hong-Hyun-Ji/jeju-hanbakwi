@@ -13,7 +13,7 @@ from pathlib import Path
 from pptx import Presentation
 
 ROOT = Path(__file__).resolve().parent.parent
-PPTX = ROOT / "tamra_portfolio(new2).pptx"
+PPTX = ROOT / "tamra_portfolio(new3).pptx"
 IMG = ROOT / "src" / "img"
 SOURCE_INDEX = 17  # '나의 도감' 슬라이드(0부터 센 번호)
 

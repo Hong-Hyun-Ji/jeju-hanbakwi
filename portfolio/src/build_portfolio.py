@@ -2,7 +2,7 @@
 
 실행:  python portfolio/src/build_portfolio.py
   1) portfolio/src/portfolio.html 을 쓰고
-  2) 크롬(헤드리스)으로 portfolio/tamra_portfolio(new2).pdf 를 뽑습니다.
+  2) 크롬(헤드리스)으로 portfolio/tamra_portfolio(new3).pdf 를 뽑습니다.
 
 글과 수치는 모두 이 저장소의 코드 · 문서 · 테스트 결과에서 가져왔습니다.
 (테스트 개수: pytest 52 · vitest 139 · flutter test 168 — 2026-12-04 실행)
@@ -14,7 +14,7 @@ from pathlib import Path
 
 SRC = Path(__file__).resolve().parent
 OUT_HTML = SRC / "portfolio.html"
-OUT_PDF = SRC.parent / "tamra_portfolio(new2).pdf"
+OUT_PDF = SRC.parent / "tamra_portfolio(new3).pdf"
 CHROME = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
 
 CSS = """
@@ -467,7 +467,8 @@ page(
         ("g", "Supabase", "SQL Editor 에서 실행"),
         ("r", "/liquors", "화면에 반영"),
     )
-    + """<h2>④ 올리기 (배포)</h2>"""
+    + """<div class="note gold">관리자 화면(<code>/admin</code>)에서도 가능합니다. AI 에게 시키면 AI 는 <b>제안만</b> 하고, 사람이 체크한 것만 DB 에 반영됩니다(<code>jeju_liquors.json</code> 에는 반영 안 됨).</div>
+<h2>④ 올리기 (배포)</h2>"""
     + flow(
         ("m", "git push", "<code>my-jeju</code> 브랜치"),
         ("m", "GitHub Actions", "서버 <code>pytest</code><br>웹 lint · tsc · test · build"),
@@ -684,6 +685,7 @@ page(
             ["GET", "<code>/liquors</code>", "-", "제주 전통주 목록 (실제 제주 술, 사실 정보 + 출처)"],
             ["GET", "<code>/liquors/{id}</code>", "-", "전통주 하나 (없으면 404)"],
             ["POST", "<code>/chat</code>", "-", "챗봇 \"아라\"의 답 — 도감 · 양조장 소개를 근거로 AI(Gemini)가 답함. 동의 버전이 다르면 403, 분당 12번까지(429)"],
+            ["모두", "<code>/admin/...</code>", "관리자 비밀번호", "술 추가 · 고치기 · 지우기, AI 로 시키기(제안 <code>/admin/ai/plan</code> → 승인한 것만 <code>/admin/ai/apply</code>)"],
             ["GET", "<code>/meta</code> · <code>/spots</code> · <code>/spots/{id}</code>", "-", "수업 샘플의 관광지 주소 — 양조장 화면은 쓰지 않음"],
         ],
         ["9%", "36%", "9%", "46%"],
@@ -693,8 +695,9 @@ page(
         ["쿼리", "예", "뜻"],
         [
             ["<code>type</code>", "<code>증류주</code>", "종류 하나(탁주 · 약주 · 증류주 · 과실주). 그 밖의 값은 <code>422</code>"],
-            ["<code>page</code>", "<code>1</code>", "쪽 번호(1부터)"],
-            ["<code>size</code>", "<code>20</code>", "한 쪽 개수(1~50, 기본 20)"],
+            ["<code>q</code>", "<code>땅콩</code>", "검색어(이름 · 양조장 · 지역 · 맛 · 음식, 50자까지)"],
+            ["<code>cursor</code>", "<code>44</code>", "이어 받기 표(앞 응답의 <code>next_cursor</code>)"],
+            ["<code>size</code>", "<code>20</code>", "한 번에 받을 개수(1~50, 기본 20)"],
         ],
         ["16%", "20%", "64%"],
     )
@@ -706,7 +709,7 @@ page(
     "ingredients": ["쌀", "입국", "우도땅콩 분말"], "area": "제주시 우도면",
     "price": null, "pairing": "해물파전",
     "source": "이로운넷", "source_url": "https://www.eroun.net/…", ... }, ... ],
-  "total": 20, "page": 1, "size": 20 }</div>
+  "total": 20, "size": 20, "next_cursor": null }</div>
 <h2>나의 도감 저장 모양 (기기에만 · 서버 주소 없음)</h2>
 <div class="term">[ { "id": "…", "name": "나의 제주 술", "createdAt": 1764806400000,
     "grain": "rice", "temp": "mild", "days": 7,
@@ -740,6 +743,7 @@ page(
 <ul class="list"><li>탁주 · 약주 · 증류주 · 과실주 탭, 카드를 옆으로 넘기기</li>
 <li>양조장 · 도수 · 용량 · 원료 · 어울리는 음식, 카드마다 출처 링크</li>
 <li>병 그림은 직접 그린 것 — \"실제 병과 다릅니다\" 표시</li>
+<li>이름 · 양조장 · 지역 · 맛으로 검색(영어 · 중국어 이름도), [더 보기]로 이어 받기</li>
 <li>서버 <code>GET /liquors</code> 에서 받음(웹 · 앱 공통)</li></ul></div>"""
     + fig("d-cards", "웹 — 도감 카드")
     + """</div>
@@ -1007,7 +1011,7 @@ page(
 <div class="cards c3">
 <div class="card"><h3>대상을 먼저 정하면 구조가 정해진다</h3><p style="font-size:8.6pt">'관광객 + 회사 홍보'를 정하고 나서야 무엇을 앞에, 무엇을 짧게 둘지 결정할 수 있었습니다.</p></div>
 <div class="card"><h3>설명보다 해 보게 하는 것</h3><p style="font-size:8.6pt">증류 원리는 3D로, 술 빚기는 체험으로 — 직접 만져 본 내용이 기억에 남습니다.</p></div>
-<div class="card"><h3>AI와 일할 때 확인은 내 몫</h3><p style="font-size:8.6pt">AI는 빠르지만 그럴듯하게 틀립니다. 규칙 · 재현 테스트 · 실제 실행 · 기록으로 결과를 믿을 수 있게 했습니다.</p></div>
+<div class="card"><h3>AI와 일할 때 확인은 내 몫</h3><p style="font-size:8.6pt">AI는 빠르지만 그럴듯하게 틀립니다. 규칙 · 재현 테스트 · 실제 실행 · 기록으로 결과를 믿을 수 있게 했습니다. 관리자 AI 도 제안만, 반영은 사람이 체크.</p></div>
 </div>
 <h2>다음 단계</h2>
 <ul class="list">

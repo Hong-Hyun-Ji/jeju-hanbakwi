@@ -6,15 +6,23 @@
     python portfolio/src/make_intro_video.py http://localhost:3001
 
 필요한 것: pip install playwright edge-tts imageio-ffmpeg, 크롬(설치되어 있어야 함)
-결과: tmp_video/tamra_intro(new2).mp4  (작업 파일은 tmp_video/work/). 마음에 들면 portfolio/ 로 옮깁니다.
+관리자 장면(admin)은 배포 서버의 도감을 바꾸지 않도록 **내 컴퓨터의 서버**에서 녹화합니다. 미리 켜 두세요:
+    api  : ADMIN_TOKEN=local-e2e-token 으로 uvicorn 8010 (로컬 DB, GEMINI_API_KEY 는 api/.env)
+    web  : NEXT_PUBLIC_API_URL=http://localhost:8010 으로 빌드한 웹을 3011 에서 (npx next start -p 3011)
+주소 · 비밀번호는 환경변수 VIDEO_ADMIN_WEB · VIDEO_ADMIN_API · VIDEO_ADMIN_PW 로 바꿀 수 있습니다.
+(비밀번호는 로컬 시험용 임시 값이며 배포 서버의 값이 아닙니다. 녹화가 끝나면 만든 시연용 술은 지웁니다.)
+결과: tmp_video/tamra_intro(new3).mp4  (작업 파일은 tmp_video/work/). 마음에 들면 portfolio/ 로 옮깁니다.
 """
 import asyncio
 import json
+import os
 import re
 import shutil
 import subprocess
 import sys
 import time
+import urllib.parse
+import urllib.request
 from pathlib import Path
 
 import edge_tts
@@ -24,21 +32,28 @@ from playwright.sync_api import sync_playwright
 WEB = (sys.argv[1] if len(sys.argv) > 1 else "https://tamra-aragil-brewery.vercel.app").rstrip("/")
 ROOT = Path(__file__).resolve().parent.parent.parent
 WORK = ROOT / "tmp_video" / "work"
-OUT = ROOT / "tmp_video" / "tamra_intro(new2).mp4"
+OUT = ROOT / "tmp_video" / "tamra_intro(new3).mp4"
 VOICE = "ko-KR-SunHiNeural"
 W, H = 1280, 720
 FFMPEG = imageio_ffmpeg.get_ffmpeg_exe()
+ADMIN_WEB = os.environ.get("VIDEO_ADMIN_WEB", "http://localhost:3011").rstrip("/")
+ADMIN_API = os.environ.get("VIDEO_ADMIN_API", "http://localhost:8010").rstrip("/")
+ADMIN_PW = os.environ.get("VIDEO_ADMIN_PW", "local-e2e-token")
+DEMO_NAME = "시연용 샘플 술"
+DEMO_ASK = f"이름 '{DEMO_NAME}', 양조장 '시연 양조장', 탁주, 도수 6도, 750ml, 원료는 쌀과 누룩, 지역은 제주시. 샘플 데이터로 추가해 줘."
 
 # 장면: (이름, 해설). 설명서처럼 읽지 않고 "왜 만들었는지 → 해 보니 이렇다" 순서로 말합니다.
 SCENES = [
     ("gate", "제주 전통주를 누구나 쉽게 만나게 하려고 만든 탐라아라길 양조장의 웹과 앱입니다. 술 이야기라서, 먼저 열아홉 살 이상인지 묻습니다."),
     ("browse", "첫 화면에서 제주 술의 역사를 연표로 보고, 실제 제주 전통주 스무 종을 모은 도감을 둘러볼 수 있어요."),
+    ("search", "도감에서는 이름이나 지역, 맛으로 술을 찾을 수 있어요. 영어 이름으로 찾아도 나옵니다."),
     ("lang", "영어와 중국어로 바꾸면 술 이름과 맛 설명까지 번역됩니다. 여행 온 외국인도 읽을 수 있어요."),
     ("brew1", "읽기만 하면 심심하니까, 직접 빚어 보는 체험도 넣었어요. 곡식을 고르고, 버튼을 꾹 눌러 불을 올리면 곡식이 익습니다."),
     ("brew2", "누룩을 넣고 발효 날짜를 정하면 도수가 달라지고, 고소리로 내리면 처음 방울일수록 독하다는 걸 숫자로 확인합니다."),
     ("brew3", "이름을 붙이면 비슷한 실제 제주 술까지 알려 주고, 나의 도감에 담아 둡니다."),
     ("consent", "궁금한 건 항아리 캐릭터 아라에게 물어보세요. 질문이 외부 인공지능으로 전달되기 때문에, 처음에는 개인정보 동의를 먼저 받습니다."),
     ("chat", "동의하면 제주어 인사 혼저 옵서예로 맞이하고, 도감을 근거로 바로 답합니다. 근거 없는 건 지어내지 않고 문의로 안내해요."),
+    ("admin", "운영자는 관리자 화면에서 사람이 일일이 고치지 않고, 인공지능에게 말로 시킵니다. 인공지능은 제안만 하고, 사람이 확인해 체크한 것만 도감에 반영돼요."),
     ("outro", "웹과 앱은 같은 서버를 쓰고, 코드는 깃허브에 공개했습니다. 제주 술, 이제 한 번 빚어 보세요."),
 ]
 
@@ -97,7 +112,7 @@ def record(lengths):
             page.evaluate("([t, top]) => { try { sessionStorage.setItem('cap', t); sessionStorage.setItem('captop', top ? '1' : '0'); window.__showCap && window.__showCap(); } catch (e) {} }", [text, top])
 
         def begin(name):
-            caption(dict(SCENES)[name], top=name.startswith("brew") or name in ("lang", "consent", "chat"))
+            caption(dict(SCENES)[name], top=name.startswith("brew") or name in ("lang", "consent", "chat", "search", "admin"))
             marks.append((name, time.time() - t0))
             return time.time() + lengths[name] + 0.7
 
@@ -149,6 +164,16 @@ def record(lengths):
         go("/#liquor-list", 2000)
         caption(dict(SCENES)["browse"])
         scroll(500, steps=16, pause=90); hold(end)
+
+        # 2-2. 검색 — 한글로 찾고, 영어 이름으로도 찾아 봅니다
+        go("/#liquor-list", 2200)
+        box = page.locator("input[type=search]")
+        box.scroll_into_view_if_needed(); page.wait_for_timeout(500)
+        end = begin("search")
+        box.click(); page.keyboard.type("오메기", delay=180)
+        page.wait_for_timeout(1800); page.mouse.wheel(0, 380); page.wait_for_timeout(2000)
+        box.scroll_into_view_if_needed(); box.fill(""); page.keyboard.type("omegi", delay=150)
+        page.wait_for_timeout(1800); page.mouse.wheel(0, 380); hold(end)
 
         # 3. 영어 · 중국어
         go("/en#liquor-list", 2500); page.mouse.wheel(0, 260)
@@ -213,6 +238,23 @@ def record(lengths):
         page.wait_for_timeout(1200)
         hold(end)
 
+        # 8-2. 관리자 — 내 컴퓨터의 서버에서(배포 도감을 건드리지 않음), AI 에게 말로 시키고 사람이 체크해 반영
+        caption("")
+        page.goto(ADMIN_WEB + "/admin"); page.wait_for_timeout(1500)
+        end = begin("admin")
+        page.locator("input[type=password]").click(); page.keyboard.type(ADMIN_PW, delay=60)
+        page.get_by_role("button", name="들어가기").click()
+        page.wait_for_selector("text=AI 에게 시키기", timeout=15000); page.wait_for_timeout(1000)
+        page.get_by_label("AI 에게 시킬 말").click(); page.keyboard.type(DEMO_ASK, delay=45)
+        page.wait_for_timeout(500)
+        page.get_by_role("button", name="보내기").click()
+        page.wait_for_selector("text=/AI 의 제안/", timeout=60000); page.wait_for_timeout(1500)
+        page.locator("section[aria-label='AI 에게 시키기']").evaluate("e => e.scrollIntoView({block: 'start'})")
+        page.wait_for_timeout(2500)
+        page.get_by_role("button", name=re.compile("도감에 반영")).click()
+        page.wait_for_selector("text=반영 결과", timeout=30000); page.wait_for_timeout(1500)
+        hold(end)
+
         # 9. 마무리
         go("/", 2500)
         end = begin("outro")
@@ -242,6 +284,16 @@ def mux(raw, marks):
     subprocess.run(cmd, check=True)
 
 
+def cleanup_admin_demo():
+    """관리자 장면에서 만든 시연용 술을 내 컴퓨터의 DB 에서 지웁니다."""
+    headers = {"Authorization": f"Bearer {ADMIN_PW}"}
+    url = f"{ADMIN_API}/liquors?q={urllib.parse.quote(DEMO_NAME)}&size=50"
+    for item in json.load(urllib.request.urlopen(url))["items"]:
+        if item["name"] == DEMO_NAME:
+            urllib.request.urlopen(urllib.request.Request(f"{ADMIN_API}/admin/liquors/{item['id']}", method="DELETE", headers=headers))
+            print("시연용 술 지움:", item["id"])
+
+
 def main():
     if WORK.exists():
         shutil.rmtree(WORK)
@@ -250,6 +302,7 @@ def main():
     print("해설 길이(초):", {k: round(v, 1) for k, v in lengths.items()}, "합계", round(sum(lengths.values())))
     raw, marks = record(lengths)
     json.dump({"web": WEB, "voice": VOICE, "marks": marks}, open(WORK / "marks.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    cleanup_admin_demo()
     mux(raw, marks)
     print("만든 파일:", OUT, f"{OUT.stat().st_size / 1e6:.1f}MB")
 
