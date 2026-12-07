@@ -25,8 +25,9 @@ class GeminiClient:
         self.api_key = settings.gemini_api_key if api_key is None else api_key
         self.model = model or settings.gemini_model
 
-    def generate(self, system: str, messages: list[dict]) -> str:
-        """messages 는 [{role: 'user'|'assistant', content}]. 답 글을 돌려줍니다."""
+    def generate(self, system: str, messages: list[dict], *, json_mode: bool = False, max_tokens: int = 700) -> str:
+        """messages 는 [{role: 'user'|'assistant', content}]. 답 글을 돌려줍니다.
+        json_mode 면 AI 가 JSON 글만 내도록 하고(관리자 AI), 답이 길 수 있어 max_tokens 를 크게 씁니다."""
         if not self.api_key:
             raise GeminiUnavailable("GEMINI_API_KEY 가 없습니다.")
         body = {
@@ -36,8 +37,10 @@ class GeminiClient:
                 for m in messages
             ],
             # 사실을 지키는 챗봇이라 온도를 낮게, 답은 짧게(화면이 작음).
-            "generationConfig": {"temperature": 0.3, "maxOutputTokens": 700},
+            "generationConfig": {"temperature": 0.2 if json_mode else 0.3, "maxOutputTokens": max_tokens},
         }
+        if json_mode:
+            body["generationConfig"]["responseMimeType"] = "application/json"
         if "2.5-flash" in self.model:
             body["generationConfig"]["thinkingConfig"] = {"thinkingBudget": 0}  # 생각 시간을 줄여 빠르게
         try:

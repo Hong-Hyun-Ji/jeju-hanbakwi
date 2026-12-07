@@ -2,7 +2,7 @@
 
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 
 class Spot(BaseModel):
@@ -101,6 +101,73 @@ class LiquorList(BaseModel):
     total: int
     size: int
     next_cursor: int | None = None  # 더 있으면 마지막 술의 id, 끝이면 None
+
+
+# ---------- 관리자: AI 로 시키기 (제안 → 확인 → 반영) ----------
+AI_MAX_ACTIONS = 10  # 한 번에 바꿀 수 있는 개수의 한도(AI 가 잘못 알아들었을 때 피해를 줄임)
+
+
+class AdminAiMessage(BaseModel):
+    role: Literal["user", "assistant"]
+    content: str = Field(min_length=1, max_length=1000)
+
+
+class AdminAiRequest(BaseModel):
+    messages: list[AdminAiMessage] = Field(min_length=1, max_length=10)
+
+    def model_post_init(self, _):
+        if self.messages[-1].role != "user":
+            raise ValueError("마지막 messages 는 user 여야 합니다.")
+
+
+class AiChange(BaseModel):
+    field: str
+    before: object = None
+    after: object = None
+
+
+class AiActionOut(BaseModel):
+    op: Literal["create", "update", "delete"]
+    id: int | None = None
+    name: str = ""
+    data: LiquorInput | None = None  # problem 이 있으면 None (승인할 수 없음)
+    changes: list[AiChange] = []
+    problem: str | None = None
+
+
+class AdminAiPlan(BaseModel):
+    reply: str
+    actions: list[AiActionOut]
+
+
+class AiApplyAction(BaseModel):
+    op: Literal["create", "update", "delete"]
+    id: int | None = None
+    data: LiquorInput | None = None
+
+    @model_validator(mode="after")
+    def need_fields(self):
+        if self.op in ("create", "update") and self.data is None:
+            raise ValueError("create · update 에는 data 가 필요합니다.")
+        if self.op in ("update", "delete") and self.id is None:
+            raise ValueError("update · delete 에는 id 가 필요합니다.")
+        return self
+
+
+class AdminAiApply(BaseModel):
+    actions: list[AiApplyAction] = Field(min_length=1, max_length=AI_MAX_ACTIONS)
+
+
+class AiResult(BaseModel):
+    op: Literal["create", "update", "delete"]
+    id: int | None = None
+    ok: bool
+    problem: str | None = None
+    liquor: Liquor | None = None
+
+
+class AdminAiResults(BaseModel):
+    results: list[AiResult]
 
 
 # ---------- 챗봇 ----------

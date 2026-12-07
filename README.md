@@ -90,6 +90,8 @@
 | GET | `/meta` | 수업 샘플의 관광지 (양조장 화면은 안 씀) |
 | GET | `/spots` | 수업 샘플의 관광지 (양조장 화면은 안 씀) |
 | GET | `/spots/{spot_id}` | 수업 샘플의 관광지 (양조장 화면은 안 씀) |
+| POST | `/admin/ai/apply` | 관리자 |
+| POST | `/admin/ai/plan` | 관리자 |
 | GET | `/admin/check` | 관리자 |
 | POST | `/admin/liquors` | 관리자 |
 | DELETE | `/admin/liquors/{liquor_id}` | 관리자 |
@@ -211,8 +213,8 @@ cd app && flutter run --dart-define-from-file=env.json
 <!-- AUTO:tests -->
 | 어디 | 검사 | 자동 테스트 |
 |---|---|---|
-| 서버 `api/` | `pytest` | 81건 |
-| 웹 `brewery/` | `vitest` | 152건 |
+| 서버 `api/` | `pytest` | 96건 |
+| 웹 `brewery/` | `vitest` | 153건 |
 | 앱 `app/` | `flutter test` | 174건 |
 
 *(마지막으로 돌린 날 2026-12-07. `tools/sync_readme.py` 가 직접 돌려서 적습니다.)*

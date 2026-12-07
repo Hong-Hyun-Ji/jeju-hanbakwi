@@ -102,7 +102,7 @@
 | GET | `/spots/{id}` | - | 관광지 한 곳 (없으면 404) |
 | GET | `/liquors` | - | 제주 전통주 목록 (실제 제주 술, 사실 정보 + 출처) |
 | GET | `/liquors/{id}` | - | 전통주 하나 (없으면 404) |
-| GET · POST · PUT · DELETE | `/admin/...` | 관리자 | 관리자 확인, 전통주 추가 · 고치기 · 지우기 |
+| GET · POST · PUT · DELETE | `/admin/...` | 관리자 | 관리자 확인, 전통주 추가 · 고치기 · 지우기, AI 로 시키기(제안 → 확인 → 반영) |
 | POST | `/chat` | - | 전통주 · 탐라아라길 안내 챗봇 "아라" |
 | GET | `/weather` | - | 제주시·서귀포시 오늘부터 4일 날씨 |
 | POST | `/agent/plan` | - | AI 일정 짜기 |
@@ -219,6 +219,44 @@ Authorization: Bearer <관리자 비밀번호>
 - `name` · `brewery` 는 비어 있으면 안 되고, `type` 은 네 가지 중 하나, `abv` 는 0 초과 60 이하, `volume_ml` 은 1 이상, `price` 는 0 이상이거나 `null`. 어긋나면 `422`.
 - `i18n` 은 `null` 이거나 `en` · `zh` 둘 다 다섯 칸이 채워져 있어야 합니다.
 - 고친 내용은 `GET /liquors` 와 챗봇이 바로 따라갑니다. (원본 `supabase/jeju_liquors.json` 은 바뀌지 않으므로, DB 를 다시 채우면 관리자 화면에서 고친 내용은 사라집니다.)
+
+#### AI 로 시키기 (제안 → 확인 → 반영)
+
+관리자가 말로 "○○ 술 추가해 줘", "번역 비어 있는 술 채워 줘" 하면 Gemini 가 **할 일을 제안**하고, 관리자가 **눈으로 확인해 승인한 것만** DB 에 반영합니다. AI 는 DB 를 직접 만지지 못합니다. (Gemini 키는 서버 `GEMINI_API_KEY` 에만 있습니다.)
+
+| 메서드 | 주소 | 하는 일 |
+|---|---|---|
+| POST | `/admin/ai/plan` | 말을 AI 에 보내 제안을 받음. **DB 는 바뀌지 않음.** |
+| POST | `/admin/ai/apply` | 승인한 제안만 반영 |
+
+`POST /admin/ai/plan` 요청: `{ "messages": [{ "role": "user", "content": "..." }, ...] }` (1~10개, 한 개 1000자까지, 마지막은 `user`. 앞선 AI 답을 함께 보내면 이어서 말할 수 있음)
+
+응답:
+
+```json
+{
+  "reply": "AI 가 관리자에게 하는 말(모자란 정보를 되묻기도 함)",
+  "actions": [
+    { "op": "create", "id": null, "name": "한라 오메기술", "data": LiquorInput, "changes": [], "problem": null },
+    { "op": "update", "id": 44, "name": "오메기술", "data": LiquorInput, "changes": [{ "field": "area", "before": "제주시", "after": "제주시 애월읍" }], "problem": null },
+    { "op": "delete", "id": 45, "name": "옛 술", "data": null, "changes": [], "problem": null }
+  ]
+}
+```
+
+- `op` 는 `create` · `update` · `delete`. 한 번에 최대 10개.
+- `update` 의 `data` 는 지금 값에 AI 가 바꾼 칸만 얹은 **전체 값**이고, `changes` 는 바뀐 칸의 앞 · 뒤입니다.
+- AI 가 DB 에 없는 `id` 를 말했거나 값이 LiquorInput 규칙(위)에 어긋나면 그 항목은 `problem` 에 이유를 적고 `data` 는 `null` 이라 **승인할 수 없습니다**. 나머지 항목은 그대로 줍니다.
+- AI 는 관리자가 준 사실만 쓰도록 시킵니다. 도수 · 용량 같은 필수 값을 모르면 만들지 않고 `reply` 로 되묻습니다. (그래도 틀릴 수 있으니 반드시 눈으로 확인)
+
+`POST /admin/ai/apply` 요청: `{ "actions": [{ "op": "update", "id": 44, "data": LiquorInput }, { "op": "delete", "id": 45 }] }` (승인한 항목만, 1~10개, 위 `plan` 이 준 `op` · `id` · `data` 를 그대로)
+
+응답: `{ "results": [{ "op": "update", "id": 44, "ok": true, "problem": null, "liquor": Liquor }, ...] }`
+
+- 항목마다 따로 실행하고 따로 알려 줍니다. 하나가 실패해도(없는 `id` · 겹치는 `code` · 값 검사) 나머지는 반영됩니다.
+- 요청의 `data` 는 `POST /admin/liquors` 와 똑같이 `LiquorInput` 규칙으로 다시 검사합니다.
+
+공통 오류: 비밀번호 `401` · `429` · `503`(위와 같음), `GEMINI_API_KEY` 없음 `503`, AI 서비스 오류 `502`, AI 답이 약속한 모양이 아님 `502`, 요청 모양이 틀림 `422`.
 
 ### POST /chat
 

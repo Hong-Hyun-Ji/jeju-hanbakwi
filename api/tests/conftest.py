@@ -37,8 +37,8 @@ class FakeGemini:
         self.error = None
         self.replies = []  # 값이 있으면 부를 때마다 차례로 하나씩 돌려줌
 
-    def generate(self, system, messages):
-        self.calls.append({"system": system, "messages": messages})
+    def generate(self, system, messages, **options):
+        self.calls.append({"system": system, "messages": messages, "options": options})
         if self.error:
             raise self.error
         return self.replies.pop(0) if self.replies else self.reply
