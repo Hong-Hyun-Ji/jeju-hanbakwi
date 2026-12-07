@@ -233,6 +233,7 @@ def test_gemini_error_shows_status_but_not_key(monkeypatch):
     with pytest.raises(GeminiError) as info:
         GeminiClient(api_key="secret-key", model="m-1").generate("s", [{"role": "user", "content": "q"}])
     assert "status=403" in str(info.value) and "model=m-1" in str(info.value)
+    assert "key_len=10 key_head=sec" in str(info.value)  # 길이와 앞 3글자만
     assert "secret-key" not in str(info.value)
 
 

@@ -76,6 +76,8 @@ class GeminiClient:
             # 원인을 로그에서 찾을 수 있게 "예외 이름 + HTTP 상태 + 모델" 만 남깁니다(키·요청 내용은 제외).
             status = getattr(getattr(error, "response", None), "status_code", None)
             detail = f"{type(error).__name__} status={status} model={self.model}"
+            # 키가 잘렸는지 알 수 있게 길이와 앞 3글자(형식 접두사)만 남깁니다. 키 값은 남기지 않습니다.
+            detail += f" key_len={len(self.api_key)} key_head={self.api_key[:3]}"
             reason = _google_reason(getattr(error, "response", None))
             if reason:
                 detail += f" reason={reason}"
