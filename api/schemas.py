@@ -99,8 +99,8 @@ class LiquorInput(BaseModel):
 class LiquorList(BaseModel):
     items: list[Liquor]
     total: int
-    page: int
     size: int
+    next_cursor: int | None = None  # 더 있으면 마지막 술의 id, 끝이면 None
 
 
 # ---------- 챗봇 ----------

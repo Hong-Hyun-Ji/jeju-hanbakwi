@@ -6,7 +6,7 @@
 다른 파일이 기대하는 함수는 아래가 전부입니다. 가짜 DB 도 이 이름과 모양만 맞추면 됩니다.
   list_spots(page, size) → (목록, 전체 개수)
   get_spot(spot_id) → 한 곳 또는 None
-  list_liquors(type, page, size, q) → (목록, 전체 개수)   q 가 있으면 이름 · 양조장 · 지역 · 맛 · 음식에서 찾음
+  list_liquors(type, cursor, size, q) → (목록, 전체 개수, 다음 커서 또는 None)   cursor 보다 id 가 큰 것부터 size 개
   get_liquor(liquor_id) → 하나 또는 None
   create_liquor(data) → 만든 것 (code 가 겹치면 DuplicateCodeError)
   update_liquor(liquor_id, data) → 고친 것 또는 None
@@ -58,20 +58,30 @@ class SupabaseRepo:
         return result.data[0] if result.data else None
 
     # ---------- 제주 전통주 (my-jeju 주제) ----------
-    def list_liquors(self, type=None, page=1, size=20, q=None):
-        """전통주를 id 순서로 쪽을 나눠 돌려줍니다. type 이 있으면 그 종류만, q 가 있으면 글에서 찾은 것만. → (목록, 전체 개수)"""
-        query = self.db.table("liquors").select("*", count="exact")
-        if type:
-            query = query.eq("type", type)
-        word = search_pattern(q or "")
-        if word:
-            # 한국어 칸과 영어 · 중국어 번역(i18n)의 이름 · 양조장 · 지역에서 찾습니다. (영어로 검색해도 나오게)
-            fields = ["name", "brewery", "area", "tasting_note", "pairing"]
-            fields += [f"i18n->{lang}->>{f}" for lang in ("en", "zh") for f in ("name", "brewery", "area")]
-            query = query.or_(",".join(f"{f}.ilike.%{word}%" for f in fields))
-        start = (page - 1) * size
-        result = query.order("id").range(start, start + size - 1).execute()
-        return result.data, result.count or 0
+    def list_liquors(self, type=None, cursor=None, size=20, q=None):
+        """전통주를 id 순서로 돌려줍니다. type 이 있으면 그 종류만, q 가 있으면 글에서 찾은 것만.
+        커서 방식: cursor(앞 쪽 마지막 id) 보다 큰 것부터 size 개. → (목록, 조건에 맞는 전체 개수, 다음 커서 또는 None)"""
+
+        def filtered(query):
+            if type:
+                query = query.eq("type", type)
+            word = search_pattern(q or "")
+            if word:
+                # 한국어 칸과 영어 · 중국어 번역(i18n)의 이름 · 양조장 · 지역에서 찾습니다. (영어로 검색해도 나오게)
+                fields = ["name", "brewery", "area", "tasting_note", "pairing"]
+                fields += [f"i18n->{lang}->>{f}" for lang in ("en", "zh") for f in ("name", "brewery", "area")]
+                query = query.or_(",".join(f"{f}.ilike.%{word}%" for f in fields))
+            return query
+
+        # 전체 개수는 커서와 무관해야 하므로 따로 셉니다.
+        total = filtered(self.db.table("liquors").select("id", count="exact")).limit(1).execute().count or 0
+        query = filtered(self.db.table("liquors").select("*"))
+        if cursor is not None:
+            query = query.gt("id", cursor)
+        # 하나 더 받아 보면 "다음 쪽이 있는지" 를 알 수 있습니다.
+        rows = query.order("id").limit(size + 1).execute().data
+        items = rows[:size]
+        return items, total, (items[-1]["id"] if len(rows) > size else None)
 
     def get_liquor(self, liquor_id: int):
         result = self.db.table("liquors").select("*").eq("id", liquor_id).limit(1).execute()

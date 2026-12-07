@@ -71,7 +71,7 @@ def build_system_prompt(liquors: list[dict], lang: str) -> str:
 
 
 def answer(repo, gemini, messages: list[dict], lang: str) -> str:
-    liquors, _ = repo.list_liquors(size=50)
+    liquors, _, _ = repo.list_liquors(size=50)
     system = build_system_prompt(liquors, lang)
     reply = gemini.generate(system, messages)
     # 한국어가 아닌 답에 한글이 섞였으면, 남은 낱말을 짚어 주며 한글 없이 다시 쓰게 합니다.

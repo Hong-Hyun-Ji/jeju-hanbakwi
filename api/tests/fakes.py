@@ -91,7 +91,7 @@ class FakeRepo:
         self.spots = [dict(spot) for spot in SPOTS]
         self.liquors = [dict(liquor) for liquor in LIQUORS]
 
-    def list_liquors(self, type=None, page=1, size=20, q=None):
+    def list_liquors(self, type=None, cursor=None, size=20, q=None):
         found = [x for x in self.liquors if type is None or x["type"] == type]
         word = (q or "").strip().lower()
         if word:  # 이름 · 양조장 · 지역 · 맛 · 음식에 글자가 들어 있는 것 (대소문자 무시)
@@ -105,8 +105,9 @@ class FakeRepo:
                 return found_texts
 
             found = [x for x in found if any(word in text.lower() for text in texts(x))]
-        start = (page - 1) * size
-        return found[start : start + size], len(found)
+        rest = [x for x in found if cursor is None or x["id"] > cursor]
+        items = rest[:size]
+        return items, len(found), (items[-1]["id"] if len(rest) > size else None)
 
     def get_liquor(self, liquor_id):
         return next((x for x in self.liquors if x["id"] == liquor_id), None)

@@ -1,4 +1,4 @@
-"""제주 전통주 주소: 목록(종류 고르기 · 쪽 나눔), 상세. 누구나 볼 수 있습니다.
+"""제주 전통주 주소: 목록(종류 고르기 · 검색 · 커서로 이어 받기), 상세. 누구나 볼 수 있습니다.
 
 데이터는 가상 샘플 40건입니다. (supabase/seed_liquors.sql)
 """
@@ -15,12 +15,12 @@ router = APIRouter(tags=["전통주"])
 def list_liquors(
     type: LiquorType | None = Query(default=None),
     q: str | None = Query(default=None, max_length=50),
-    page: int = Query(default=1, ge=1),
+    cursor: int | None = Query(default=None, ge=0),
     size: int = Query(default=20, ge=1, le=50),
     repo=Depends(get_repo),
 ):
-    items, total = repo.list_liquors(type=type, page=page, size=size, q=q)
-    return {"items": items, "total": total, "page": page, "size": size}
+    items, total, next_cursor = repo.list_liquors(type=type, cursor=cursor, size=size, q=q)
+    return {"items": items, "total": total, "size": size, "next_cursor": next_cursor}
 
 
 @router.get("/liquors/{liquor_id}", response_model=Liquor)

@@ -211,11 +211,11 @@ cd app && flutter run --dart-define-from-file=env.json
 <!-- AUTO:tests -->
 | 어디 | 검사 | 자동 테스트 |
 |---|---|---|
-| 서버 `api/` | `pytest` | 52건 |
-| 웹 `brewery/` | `vitest` | 139건 |
-| 앱 `app/` | `flutter test` | 168건 |
+| 서버 `api/` | `pytest` | 81건 |
+| 웹 `brewery/` | `vitest` | 152건 |
+| 앱 `app/` | `flutter test` | 171건 |
 
-*(마지막으로 돌린 날 2026-12-04. `tools/sync_readme.py` 가 직접 돌려서 적습니다.)*
+*(마지막으로 돌린 날 2026-12-07. `tools/sync_readme.py` 가 직접 돌려서 적습니다.)*
 <!-- /AUTO:tests -->
 
 웹 글을 고쳤으면 앱에도 옮깁니다: 저장소 루트에서 `node app/tool/export_dict.mjs` → `flutter test`.
