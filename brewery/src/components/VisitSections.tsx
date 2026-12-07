@@ -73,14 +73,6 @@ export function PartnerSection({ lang }: { lang: Lang }) {
       <footer className="border-t border-white/10 px-5 py-6 text-center text-xs leading-relaxed text-white/60">
         <p>{t.brand.drinkingWarning}</p>
         <p className="mt-1">{t.brand.notice}</p>
-        {/* 운영자용 입구. 눈에 띄지 않게 두고, 들어가려면 비밀번호가 필요합니다. 관리자 화면은 한국어뿐이라 한국어 쪽에만 둡니다. */}
-        {lang === "ko" && (
-          <p className="mt-3">
-            <a href="/admin" className="text-white/40 underline-offset-2 hover:text-white/70 hover:underline">
-              관리자
-            </a>
-          </p>
-        )}
       </footer>
     </section>
   );
