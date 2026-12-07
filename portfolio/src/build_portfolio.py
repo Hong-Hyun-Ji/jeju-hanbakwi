@@ -813,6 +813,32 @@ page(
     None,
 )
 
+page(
+    """<h2 style="margin-top:0">기능 한눈에 — 관광객이 쓰는 순서</h2>
+<div class="cards c4">
+<div class="card"><div class="num">知 알기</div><p style="font-size:8.6pt">역사 연표 · 여섯 장 팸플릿 · 퀴즈 3문제</p></div>
+<div class="card"><div class="num">探 찾기</div><p style="font-size:8.6pt">도감 20가지 검색 · 종류 탭 · 챗봇 '아라'에게 질문</p></div>
+<div class="card"><div class="num">體 경험</div><p style="font-size:8.6pt">3D 고소리 · 술 빚기 7단계 · 나의 도감에 저장</p></div>
+<div class="card"><div class="num">通 이어가기</div><p style="font-size:8.6pt">체험 예약 · 단체 · 선물 문의 · 세 언어 · 웹과 앱</p></div>
+</div>
+<div class="feat"><div><div class="k">기능 8</div><h2>제주 술 퀴즈 — 읽고, 뒤집어 맞혀 보기</h2>
+<ul class="list"><li>여섯 장 팸플릿 끝에 퀴즈 카드 3장 — O/X · 오메기떡 가운데 · 황감제</li>
+<li>카드를 누르면 뒤집혀 정답과 풀이가 나옴(웹 · 앱 모두)</li>
+<li>읽기만 하지 않고 맞혀 보며 기억하게 함</li>
+<li>한국어 · 영어 · 중국어 문구는 한 곳(글 사전)에서 관리</li></ul></div>"""
+    + fig("d-quiz", "웹 — 퀴즈 카드를 뒤집은 모습 (배포 주소에서 찍음)")
+    + """</div>
+<div class="feat"><div><div class="k">기능 9</div><h2>관리자 — 사람이 고치지 않고, AI 에게 시킨다</h2>
+<ul class="list"><li>관리자 비밀번호로 들어가 술을 추가 · 고치기 · 지우기, 이름 · 양조장 · 지역 · 맛 검색</li>
+<li>\"AI 에게 시키기\": 말로 시키면 AI 는 <b>제안만</b> 하고, 사람이 확인해 체크한 것만 도감에 반영(한 번에 10개까지)</li>
+<li>지우기는 직접 체크해야 하고, 문제가 있는 제안은 체크할 수 없음</li>
+<li>비밀번호와 AI 키는 서버에만 있고 화면에는 없음</li></ul></div>"""
+    + fig("d-admin", "웹 — /admin, AI 의 제안을 확인하는 화면 (로컬 서버에서 찍음)")
+    + """</div>""",
+    None,
+    None,
+)
+
 # ───────────────────────── 14 문제 7가지 ─────────────────────────
 
 
