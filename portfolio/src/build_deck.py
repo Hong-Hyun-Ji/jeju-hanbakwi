@@ -121,23 +121,28 @@ def browser(slide, name, x, y, max_w, max_h, caption=None, marks=()):
         rect(slide, fx + 0.14 + i * 0.16, y + 0.09, 0.09, 0.09, c, None, MSO_SHAPE.OVAL)
     slide.shapes.add_picture(str(IMG / name), Inches(fx + 0.08), Inches(y + bar), Inches(w), Inches(h))
     for mx, my, no in marks:  # 설명의 번호와 같은 빨간 동그라미를 화면 위에
-        r = 0.17
-        c = rect(slide, fx + 0.08 + mx * w - r, y + bar + my * h - r, 2 * r, 2 * r, RED, WHITE, MSO_SHAPE.OVAL)
-        c.line.width = Pt(2)
-        text(slide, fx + 0.08 + mx * w - r, y + bar + my * h - r, 2 * r, 2 * r, str(no), 13, True, WHITE, PP_ALIGN.CENTER, MSO_ANCHOR.MIDDLE)
+        mark(slide, fx + 0.08 + mx * w, y + bar + my * h, no)
     if caption:
         text(slide, fx, y + h + bar + 0.16, w + 0.16, 0.3, caption, 13, False, MUTED, PP_ALIGN.CENTER)
     return fx, w + 0.16, h + bar + 0.1
 
 
-def phone(slide, name, x, y, max_h):
-    """휴대폰 모양 틀 안에 앱(또는 휴대폰 폭) 화면."""
+def phone(slide, name, x, y, max_h, marks=()):
+    """휴대폰 모양 틀 안에 앱(또는 휴대폰 폭) 화면. marks: 설명 번호와 같은 빨간 동그라미."""
     iw, ih = Image.open(IMG / name).size
     h = max_h - 0.2
     w = h * iw / ih
     rect(slide, x, y, w + 0.2, h + 0.2, INK, None, MSO_SHAPE.ROUNDED_RECTANGLE).adjustments[0] = 0.09
     slide.shapes.add_picture(str(IMG / name), Inches(x + 0.1), Inches(y + 0.1), Inches(w), Inches(h))
+    for mx, my, no in marks:
+        mark(slide, x + 0.1 + mx * w, y + 0.1 + my * h, no)
     return w + 0.2
+
+
+def mark(slide, cx, cy, no, r=0.17):
+    c = rect(slide, cx - r, cy - r, 2 * r, 2 * r, RED, WHITE, MSO_SHAPE.OVAL)
+    c.line.width = Pt(2)
+    text(slide, cx - r, cy - r, 2 * r, 2 * r, str(no), 13, True, WHITE, PP_ALIGN.CENTER, MSO_ANCHOR.MIDDLE)
 
 
 def takeaway(slide, line):
@@ -170,10 +175,10 @@ def menu_slide(no, menu, title, image, items, line, caption=None, second=None, m
     return s
 
 
-def with_phone_slide(no, menu, title, web, phone_img, items, line, caps=(None, None)):
+def with_phone_slide(no, menu, title, web, phone_img, items, line, caps=(None, None), marks=((), ())):
     s = content_slide(f"WEB MENU {no:02d} · {menu}", title)
-    fx, fw, fh = browser(s, web, 0.6, 1.78, 4.9, 3.85, caps[0])
-    phone(s, phone_img, 5.75, 1.78, 4.1 if caps[1] is None else 3.9)
+    fx, fw, fh = browser(s, web, 0.6, 1.78, 4.9, 3.85, caps[0], marks[0])
+    phone(s, phone_img, 5.75, 1.78, 3.9, marks[1])
     if caps[1]:
         text(s, 5.75, 1.78 + 3.9 + 0.16, 2.4, 0.3, caps[1], 13, False, MUTED)
     points(s, items)
@@ -276,41 +281,48 @@ def build_slides():
         ("병은 그림", "사진 저작권을 피하려 직접 그렸고 '실제 병과 다릅니다'라고 표시"),
         ("확정 전 표시", "회사 자료에 없는 체험 시간 · 인원 · 가격은 '예시 · 확정 전'")],
         "확인한 것만 보여 주고, 확인하지 못한 것은 '확정 전'이라고 밝힙니다", "도감 카드", ("d-program.jpg", "체험 프로그램", [(0.5, 0.41, 3)]), marks=[(0.07, 0.92, 1), (0.12, 0.2, 2)], eyebrow="ACCURACY")
-    menu_slide(4, "양조장 · 제품", "탐라아라길 이야기와 꽃술", "s-story.jpg", [
+    menu_slide(4, "양조장 · 제품", "탐라아라길 이야기와 꽃술", "z-story.jpg", [
         ("양조장 이야기", "제주본초에서 시작해 증류소주를 다시 빚는 양조장이 되기까지"),
         ("꽃술 3종", "탭으로 골라 보는 제품 소개 — 병과 꽃 그림이 있는 분홍 화면"),
-        ("원료 · 기술", "제주 원료와 만드는 기술을 짧게 설명")],
-        "회사 소개는 관광객 이야기 다음에, 짧게 보여 줍니다", "양조장", ("s-flowers.jpg", "제품"))
-    menu_slide(5, "빚는 법", "고소리를 돌려 보며 배우는 증류 원리", "d-gosori.jpg", [
+        ("연도별 이야기", "2017 · 2019 … 연도마다 짧은 글로 이어 보여 줌")],
+        "회사 소개는 관광객 이야기 다음에, 짧게 보여 줍니다", "양조장", ("z-flowers.jpg", "제품", [(0.62, 0.49, 2)]),
+        marks=[(0.3, 0.56, 1), (0.72, 0.88, 3)])
+    menu_slide(5, "빚는 법", "고소리를 돌려 보며 배우는 증류 원리", "z-process.jpg", [
         ("한 술독에서 세 가지 술", "탁주 · 약주 · 증류주가 갈라지는 과정을 단계별로"),
         ("3D 고소리", "끌어서 돌려 보고, [속 들여다보기]로 김이 이슬이 되는 길을 확인"),
         ("번호로 연결", "그림의 1 · 2 · 3이 설명 목록의 같은 부분을 가리킴")],
-        "글로는 어려운 증류 원리를, 직접 돌려 보며 이해합니다", "웹 — 3D 고소리 (앱은 단면 그림)", ("d-gosori-cut.jpg", "속 들여다보기"))
-    s = menu_slide(6, "빚는 법 · 체험", "일곱 단계로 직접 빚는 나만의 제주 술", "w-brew.jpg", [
-        ("곡식 → 찌기 → 누룩", "쌀 · 차조 · 보리를 고르고, 누룩을 세 번 뿌림"),
-        ("발효 → 거르기 → 숙성", "날짜 · 온도 슬라이더로 도수가 달라짐, 옹기 · 오크통 선택"),
+        "글로는 어려운 증류 원리를, 직접 돌려 보며 이해합니다", "술독에서 술까지", ("d-gosori.jpg", "3D 고소리 (앱은 단면 그림)", [(0.25, 0.45, 2), (0.62, 0.5, 3)]),
+        marks=[(0.14, 0.53, 1)])
+    menu_slide(6, "빚는 법 · 체험", "일곱 단계로 직접 빚는 나만의 제주 술", "z-brew-ferment.jpg", [
+        ("곡식 → 찌기 → 누룩", "쌀 · 차조 · 보리를 고르고, 꾹 눌러 찌고, 누룩을 세 번 뿌림"),
+        ("발효 → 거르기 → 숙성", "날짜 · 온도 슬라이더를 움직이면 도수가 바로 달라짐"),
         ("이름 짓고 병에 담기", "완성하면 비슷한 실제 제주 술을 추천")],
-        "고른 대로 결과가 달라집니다 — 화면에 '학습용 대략값'이라고 밝혔습니다", "웹 — /brew")
+        "고른 대로 결과가 달라집니다 — 화면에 '학습용 대략값'이라고 밝혔습니다", "4단계 발효", ("z-brew-done.jpg", "7단계 완성", [(0.72, 0.37, 3)]),
+        marks=[(0.14, 0.15, 1), (0.6, 0.63, 2)])
     with_phone_slide(7, "나의 도감", "빚은 술을 모으는 '나의 도감'", "w-my.jpg", "app-card.jpg", [
         ("로그인 없이 저장", "이 기기에만 최근 30병, 지우기 전에 한 번 더 확인"),
         ("카드마다 기록", "병 그림 · 도수 · 만든 법 · 빚은 날, 종류별 개수 요약"),
         ("비었을 때도 할 일", "[술 빚기 체험하기] 버튼, 저장이 막히면 안내 문구")],
-        "체험이 끝나도 남아서, 다시 올 이유가 됩니다", ("웹 — 빈 도감", "앱 — 담긴 카드"))
+        "체험이 끝나도 남아서, 다시 올 이유가 됩니다", ("웹 — 빈 도감", "앱 — 담긴 카드"),
+        marks=([(0.5, 0.93, 1), (0.5, 0.6, 3)], [(0.5, 0.55, 2)]))
     with_phone_slide(8, "챗봇 아라", "헤드셋 낀 항아리 '아라'에게 물어보세요", "w-chat.jpg", "app-chat-ko.jpg", [
-        ("근거로만 답함", "도감 20종 · 양조장 소개에 있는 것만. 가격 · 예약은 모른다고 하고 문의로 안내"),
+        ("근거로만 답함", "도감 20종 · 양조장 소개에 있는 것만 답하고, 가격 · 예약은 문의로"),
         ("안전하게", "처음 열면 개인정보 동의, 주제 밖 질문 거절, 답마다 음주 주의"),
         ("세 언어", "한국어 · English · 中文, 첫 인사는 제주어 '혼저 옵서예'")],
-        "AI 키는 서버에만 있고, 화면은 서버 주소만 부릅니다", ("웹 — '달콤한 술을 추천해 줘'", "앱"))
-    menu_slide(9, "체험 · 문의", "체험이 끝나면, 실제 양조장으로", "s-experience.jpg", [
-        ("찾아가는 양조장", "진 · 소주 · 숙성위스키 1일 양조 체험, 오크통 숙성 · 보관, 술 도슨트 동행"),
+        "AI 키는 서버에만 있고, 화면은 서버 주소만 부릅니다", ("웹 — '달콤한 술을 추천해 줘'", "앱"),
+        marks=([(0.78, 0.68, 1), (0.78, 0.95, 2)], [(0.5, 0.2, 3)]))
+    menu_slide(9, "체험 · 문의", "체험이 끝나면, 실제 양조장으로", "z-experience.jpg", [
+        ("찾아가는 양조장", "'찾아가는 양조장' 지정을 목표로 준비 중인 체험 공간"),
         ("문의", "체험 예약 · 단체 · 기업 선물 · 유통 제휴 · OEM"),
-        ("확정 전 표시", "체험 시간 · 인원 · 가격은 회사 확인 전이라 '예시 · 확정 전'")],
-        "온라인 체험이 실제 방문 · 예약으로 이어지는 길", "체험", ("s-partner.jpg", "문의"))
+        ("프로그램 5가지", "클래스 · 스토리지 · 딜리버리 · 아카데미 · 공간")],
+        "온라인 체험이 실제 방문 · 예약으로 이어지는 길", "체험", ("z-partner.jpg", "문의", [(0.2, 0.52, 2)]),
+        marks=[(0.5, 0.44, 1), (0.5, 0.6, 3)])
     menu_slide(10, "관리자", "관리자 — 사람이 고치지 않고, AI 에게 시킨다", "d-admin.jpg", [
         ("말로 시키기", "'이 술 추가해 줘' — 추가 · 수정 · 삭제, 번역 채우기 · 정리까지"),
-        ("AI 는 제안만", "사람이 확인해 체크한 것만 도감에 반영, 한 번에 10개까지"),
-        ("서버에만 비밀", "비밀번호와 AI 키는 서버에만, 지우기는 직접 체크해야 함")],
-        "AI 는 틀릴 수 있어서, 반영은 반드시 사람이 합니다", "웹 — /admin (로컬 서버에서 캡처)")
+        ("AI 는 제안만", "AI 가 바꿀 내용을 미리 보여 주고, 한 번에 10개까지"),
+        ("사람이 체크", "체크한 것만 도감에 반영, 지우기는 직접 체크해야 함")],
+        "AI 는 틀릴 수 있어서, 반영은 반드시 사람이 합니다", "웹 — /admin (로컬 서버에서 캡처)",
+        marks=[(0.45, 0.4, 1), (0.3, 0.6, 2), (0.2, 0.7, 3)])
     everyone()
     app_slide()
     architecture()
