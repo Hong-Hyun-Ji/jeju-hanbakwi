@@ -242,3 +242,17 @@ def test_gemini_error_includes_google_reason(monkeypatch):
         GeminiClient(api_key="secret-key").generate("s", [{"role": "user", "content": "q"}])
     assert "INVALID_ARGUMENT: API key not valid." in str(info.value)
     assert "secret-key" not in str(info.value)
+
+
+@pytest.mark.parametrize(
+    "payload, expected",
+    [
+        ([{"error": {"status": "FAILED_PRECONDITION", "message": "location"}}], "FAILED_PRECONDITION: location"),  # 목록 모양
+        ({"unexpected": "shape"}, "unexpected"),  # 모양이 달라도 본문 앞부분
+    ],
+)
+def test_gemini_error_reason_handles_other_shapes(monkeypatch, payload, expected):
+    fake_post(monkeypatch, payload, status=400)
+    with pytest.raises(GeminiError) as info:
+        GeminiClient(api_key="secret-key").generate("s", [{"role": "user", "content": "q"}])
+    assert expected in str(info.value) and "secret-key" not in str(info.value)

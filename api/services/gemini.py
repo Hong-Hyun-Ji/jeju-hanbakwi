@@ -18,11 +18,16 @@ ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models/{model}:gene
 
 def _google_reason(response) -> str:
     """Google 오류 글에서 상태 이름과 설명(앞 150자)만 꺼냅니다. 키·요청 내용은 들어 있지 않습니다."""
-    try:
-        error = response.json()["error"]
-        return f"{error.get('status', '')}: {str(error.get('message', ''))[:150]}"
-    except Exception:  # 응답이 없거나 JSON 이 아니면 이유 없이 넘어갑니다.
+    if response is None:
         return ""
+    try:
+        data = response.json()
+        if isinstance(data, list) and data:  # Google 이 오류를 목록으로 줄 때도 있음
+            data = data[0]
+        error = data["error"]
+        return f"{error.get('status', '')}: {str(error.get('message', ''))[:150]}"
+    except Exception:  # 모양이 달라도 본문 앞부분은 남깁니다(Google 오류 글에는 키가 없음).
+        return f"본문 {response.text[:200]!r}"
 
 
 class GeminiUnavailable(Exception):
