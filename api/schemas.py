@@ -75,6 +75,27 @@ class Liquor(BaseModel):
     i18n: LiquorI18n | None = None  # 영어 · 중국어 번역. 없으면 None 이라 화면은 한국어로 대신 보여 줌
 
 
+class LiquorInput(BaseModel):
+    """관리자가 술을 추가하거나 고칠 때 보내는 모양. (id 는 DB 가 정함)"""
+
+    code: str | None = Field(default=None, max_length=40)  # 비우면 서버가 만듭니다
+    name: str = Field(min_length=1, max_length=80)
+    brewery: str = Field(min_length=1, max_length=80)
+    type: LiquorType
+    abv: float = Field(gt=0, le=60)
+    volume_ml: int = Field(ge=1, le=20000)
+    ingredients: list[str] = Field(default=[], max_length=20)
+    area: str = Field(default="", max_length=80)
+    price: int | None = Field(default=None, ge=0)
+    tasting_note: str = Field(default="", max_length=500)
+    pairing: str = Field(default="", max_length=200)
+    image: str | None = Field(default=None, max_length=200)
+    is_sample: bool = False
+    source: str = Field(default="", max_length=200)
+    source_url: str | None = Field(default=None, max_length=500)
+    i18n: LiquorI18n | None = None
+
+
 class LiquorList(BaseModel):
     items: list[Liquor]
     total: int

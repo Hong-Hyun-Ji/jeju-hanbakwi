@@ -102,6 +102,7 @@
 | GET | `/spots/{id}` | - | 관광지 한 곳 (없으면 404) |
 | GET | `/liquors` | - | 제주 전통주 목록 (실제 제주 술, 사실 정보 + 출처) |
 | GET | `/liquors/{id}` | - | 전통주 하나 (없으면 404) |
+| GET · POST · PUT · DELETE | `/admin/...` | 관리자 | 관리자 확인, 전통주 추가 · 고치기 · 지우기 |
 | POST | `/chat` | - | 전통주 · 탐라아라길 안내 챗봇 "아라" |
 | GET | `/weather` | - | 제주시·서귀포시 오늘부터 4일 날씨 |
 | POST | `/agent/plan` | - | AI 일정 짜기 |
@@ -164,6 +165,7 @@
 | 이름 | 예 | 뜻 |
 |---|---|---|
 | `type` | `증류주` | 종류 하나 (탁주 · 약주 · 증류주 · 과실주, 그 밖의 값은 `422`) |
+| `q` | `땅콩` | 검색어. 이름 · 양조장 · 지역 · 맛 설명 · 어울리는 음식에서 찾음(대소문자 무시, 50자까지). `type` 과 함께 쓰면 둘 다 맞는 것만 |
 | `page` | `1` | 쪽 번호(1부터) |
 | `size` | `20` | 한 쪽 개수(1~50, 기본 20) |
 
@@ -172,6 +174,46 @@
 ```json
 { "items": [ Liquor, ... ], "total": 20, "page": 1, "size": 20 }
 ```
+
+### 관리자 주소 (`/admin/...`)
+
+전통주 도감을 직접 고치는 주소입니다. **관리자 비밀번호**(`ADMIN_TOKEN`, `api/.env`)를 요청 머리글에 넣어야 합니다. 화면(웹 `/admin`)이 사용자에게 비밀번호를 받아 매번 보냅니다.
+
+```
+Authorization: Bearer <관리자 비밀번호>
+```
+
+| 상황 | 응답 |
+|---|---|
+| 서버에 `ADMIN_TOKEN` 이 없음 | `503` — 관리자 기능이 꺼져 있음 |
+| 머리글이 없거나 비밀번호가 다름 | `401` |
+| 1분에 10번이 넘게 틀림 | `429` |
+
+| 방법 | 주소 | 설명 |
+|---|---|---|
+| GET | `/admin/check` | 비밀번호가 맞는지 확인 → `{ "ok": true }` |
+| POST | `/admin/liquors` | 술 추가 → `201` + Liquor |
+| PUT | `/admin/liquors/{id}` | 술 고치기(보낸 값으로 통째로 바꿈) → Liquor, 없으면 `404` |
+| DELETE | `/admin/liquors/{id}` | 술 지우기 → `204`, 없으면 `404` |
+
+`POST` · `PUT` 의 요청(LiquorInput):
+
+```json
+{
+  "code": "x01",
+  "name": "한라 오메기술", "brewery": "탐라아라길 양조장", "type": "탁주",
+  "abv": 6.0, "volume_ml": 750, "ingredients": ["차조", "누룩"],
+  "area": "제주시 구좌읍", "price": null,
+  "tasting_note": "", "pairing": "", "image": null,
+  "is_sample": false, "source": "출처 이름", "source_url": "https://...",
+  "i18n": null
+}
+```
+
+- `code` 는 비워 두면 서버가 만듭니다. 이미 있는 `code` 면 `409`.
+- `name` · `brewery` 는 비어 있으면 안 되고, `type` 은 네 가지 중 하나, `abv` 는 0 초과 60 이하, `volume_ml` 은 1 이상, `price` 는 0 이상이거나 `null`. 어긋나면 `422`.
+- `i18n` 은 `null` 이거나 `en` · `zh` 둘 다 다섯 칸이 채워져 있어야 합니다.
+- 고친 내용은 `GET /liquors` 와 챗봇이 바로 따라갑니다. (원본 `supabase/jeju_liquors.json` 은 바뀌지 않으므로, DB 를 다시 채우면 관리자 화면에서 고친 내용은 사라집니다.)
 
 ### POST /chat
 

@@ -14,11 +14,12 @@ router = APIRouter(tags=["전통주"])
 @router.get("/liquors", response_model=LiquorList)
 def list_liquors(
     type: LiquorType | None = Query(default=None),
+    q: str | None = Query(default=None, max_length=50),
     page: int = Query(default=1, ge=1),
     size: int = Query(default=20, ge=1, le=50),
     repo=Depends(get_repo),
 ):
-    items, total = repo.list_liquors(type=type, page=page, size=size)
+    items, total = repo.list_liquors(type=type, page=page, size=size, q=q)
     return {"items": items, "total": total, "page": page, "size": size}
 
 

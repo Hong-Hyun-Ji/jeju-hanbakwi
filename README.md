@@ -90,6 +90,10 @@
 | GET | `/meta` | 수업 샘플의 관광지 (양조장 화면은 안 씀) |
 | GET | `/spots` | 수업 샘플의 관광지 (양조장 화면은 안 씀) |
 | GET | `/spots/{spot_id}` | 수업 샘플의 관광지 (양조장 화면은 안 씀) |
+| GET | `/admin/check` | 관리자 |
+| POST | `/admin/liquors` | 관리자 |
+| DELETE | `/admin/liquors/{liquor_id}` | 관리자 |
+| PUT | `/admin/liquors/{liquor_id}` | 관리자 |
 
 *(이 표는 `tools/sync_readme.py` 가 서버 코드에서 만듭니다. 요청 · 응답 모양은 [docs/api.md](docs/api.md).)*
 <!-- /AUTO:api -->

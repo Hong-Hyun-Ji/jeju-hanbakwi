@@ -1,5 +1,7 @@
 """테스트용 가짜 DB. repo.SupabaseRepo 와 같은 함수를 메모리 안에서 흉내 냅니다."""
 
+from repo import DuplicateCodeError
+
 
 def make_spot(spot_id: int, title: str, category: str, area: str, theme_tags: list[str], indoor: bool) -> dict:
     """필드는 schemas.Spot 과 같습니다."""
@@ -89,13 +91,40 @@ class FakeRepo:
         self.spots = [dict(spot) for spot in SPOTS]
         self.liquors = [dict(liquor) for liquor in LIQUORS]
 
-    def list_liquors(self, type=None, page=1, size=20):
+    def list_liquors(self, type=None, page=1, size=20, q=None):
         found = [x for x in self.liquors if type is None or x["type"] == type]
+        word = (q or "").strip().lower()
+        if word:  # 이름 · 양조장 · 지역 · 맛 · 음식에 글자가 들어 있는 것 (대소문자 무시)
+            fields = ("name", "brewery", "area", "tasting_note", "pairing")
+            found = [x for x in found if any(word in (x[f] or "").lower() for f in fields)]
         start = (page - 1) * size
         return found[start : start + size], len(found)
 
     def get_liquor(self, liquor_id):
         return next((x for x in self.liquors if x["id"] == liquor_id), None)
+
+    def create_liquor(self, data):
+        if any(x["code"] == data["code"] for x in self.liquors):
+            raise DuplicateCodeError(data["code"])
+        row = {**data, "id": max((x["id"] for x in self.liquors), default=0) + 1}
+        self.liquors.append(row)
+        return row
+
+    def update_liquor(self, liquor_id, data):
+        row = self.get_liquor(liquor_id)
+        if row is None:
+            return None
+        if "code" in data and any(x["code"] == data["code"] and x["id"] != liquor_id for x in self.liquors):
+            raise DuplicateCodeError(data["code"])
+        row.update(data)
+        return row
+
+    def delete_liquor(self, liquor_id):
+        row = self.get_liquor(liquor_id)
+        if row is None:
+            return False
+        self.liquors.remove(row)
+        return True
 
     def list_spots(self, page=1, size=20):
         start = (page - 1) * size

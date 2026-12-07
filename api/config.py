@@ -26,6 +26,9 @@ class Settings:
     gemini_api_key = _env("GEMINI_API_KEY")
     gemini_model = _env("GEMINI_MODEL", "gemini-3.5-flash-lite")
 
+    # 관리자 비밀번호(전통주 도감 고치기). 비어 있으면 /admin 주소는 꺼져 있습니다(503). 길고 추측하기 어려운 값으로 정하세요.
+    admin_token = _env("ADMIN_TOKEN")
+
     # 이 서버를 불러도 되는 화면 주소들(쉼표로 구분). 배포한 웹·앱 주소를 여기에 추가합니다.
     allowed_origins = [o.strip() for o in _env("ALLOWED_ORIGINS", "http://localhost:3000").split(",") if o.strip()]
 
