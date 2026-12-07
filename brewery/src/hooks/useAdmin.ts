@@ -72,7 +72,7 @@ export function useAdmin() {
   }
 
   return {
-    loggedIn: token !== null, login, loginError, logout: () => setToken(null),
+    loggedIn: token !== null, token: token ?? "", login, loginError, logout: () => setToken(null),
     list, type, q, refresh, save, remove,
     pageNo: cursors.length,
     hasPrev: cursors.length > 1,

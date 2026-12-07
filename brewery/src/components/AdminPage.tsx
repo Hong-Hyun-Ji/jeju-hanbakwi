@@ -3,6 +3,7 @@
 // 관리자 화면(/admin): 도감의 술을 찾고 · 추가하고 · 고치고 · 지웁니다. 공개 메뉴에는 연결하지 않습니다.
 // 비밀번호는 서버가 확인하고(ADMIN_TOKEN), 이 화면은 메모리에만 들고 있습니다. 안내 글은 관리자용이라 한국어뿐입니다.
 import { useState } from "react";
+import { AdminAiPanel } from "@/components/AdminAiPanel";
 import { useAdmin } from "@/hooks/useAdmin";
 import { emptyForm, TEXT_FIELDS, toForm, toInput, type FormErrors, type LiquorForm, type TextField } from "@/lib/adminForm";
 import type { Liquor, LiquorFilter, LiquorInput } from "@/lib/api";
@@ -37,6 +38,8 @@ export function AdminPage() {
         </div>
       </div>
       <p className="mt-2 text-xs text-muted">여기서 고친 내용은 데이터베이스에 바로 저장되어 도감 · 챗봇에 반영됩니다. (supabase/jeju_liquors.json 은 바뀌지 않으니, 처음부터 다시 넣으면 이 변경이 덮어써져요.)</p>
+
+      <AdminAiPanel token={admin.token} onApplied={admin.refresh} />
 
       {editing && (
         <Editor

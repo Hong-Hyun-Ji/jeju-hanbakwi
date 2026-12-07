@@ -92,6 +92,28 @@ export async function adminDeleteLiquor(token: string, id: number): Promise<void
   await adminCall(token, `/admin/liquors/${id}`, { method: "DELETE" });
 }
 
+// ---------- 관리자 AI 로 시키기 (docs/api.md 의 "AI 로 시키기") ----------
+export type AiChange = { field: string; before: unknown; after: unknown };
+export type AiOp = "create" | "update" | "delete";
+/** AI 가 제안한 일 하나. problem 이 있으면 data 가 null 이라 승인할 수 없습니다. */
+export type AiAction = { op: AiOp; id: number | null; name: string; data: LiquorInput | null; changes: AiChange[]; problem: string | null };
+export type AiPlan = { reply: string; actions: AiAction[] };
+export type AiApplyItem = { op: AiOp; id?: number | null; data?: LiquorInput | null };
+export type AiResult = { op: AiOp; id: number | null; ok: boolean; problem: string | null; liquor: Liquor | null };
+export type AiMessage = { role: "user" | "assistant"; content: string };
+
+/** 말을 AI 에 보내 제안을 받습니다. DB 는 바뀌지 않습니다. */
+export async function adminAiPlan(token: string, messages: AiMessage[]): Promise<AiPlan> {
+  const res = await adminCall(token, "/admin/ai/plan", { method: "POST", body: JSON.stringify({ messages }) });
+  return res.json();
+}
+
+/** 관리자가 승인한 제안만 반영합니다. */
+export async function adminAiApply(token: string, actions: AiApplyItem[]): Promise<AiResult[]> {
+  const res = await adminCall(token, "/admin/ai/apply", { method: "POST", body: JSON.stringify({ actions }) });
+  return (await res.json()).results;
+}
+
 // ---------- 챗봇 (docs/api.md 의 POST /chat) ----------
 /** 서버가 오류 번호로 답했을 때. status 가 null 이면 서버에 닿지도 못한 것(꺼져 있음 · 인터넷 끊김). */
 export class ChatError extends Error {
