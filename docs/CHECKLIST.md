@@ -649,4 +649,4 @@ VS Code 에서는 `Ctrl+Shift+P` → `Tasks: Run Task` 의 "검사: …" 작업�
 | 앱 도감 검색 상자 (0.3초 쉬고 요청, 결과 없음 안내; 관리자 화면은 앱에 만들지 않고 웹에서만 관리) | ✅ flutter test 171건(주소 q · 컨트롤러 검색 · 0.3초 쉼), analyze 오류 0 | ✅ 에뮬레이터: `omegi` 입력 → 2가지(배포 서버). 한글 입력은 adb 로 못 쳐서 ⏳ 실제 휴대폰 확인 필요 |
 | 원본 `supabase/jeju_liquors.json` 과의 차이 | ⏳ 관리자 화면에서 고친 내용은 DB 에만 있고, DB 를 JSON 으로 다시 채우면 사라짐 |
 | 챗봇 도감 근거는 최대 50종까지만 읽음 | ⏳ 50종이 넘으면 일부가 빠짐(`services/chat.py`) |
-| 검색 로봇 안내 `robots.txt` · 탭 아이콘 `favicon.ico` (관리자 화면은 검색에서 제외) | ✅ tsc · lint · build 통과, 빌드 결과 `robots.txt` 내용 확인 | ⏳ 배포 후 주소에서 200 으로 열리는지는 푸시 뒤 확인 |
+| 검색 로봇 안내 `robots.txt` · 탭 아이콘 `favicon.ico` (관리자 화면은 검색에서 제외) | ✅ tsc · lint · build 통과, 빌드 결과 `robots.txt` 내용 확인 | ✅ 배포 주소에서 `/robots.txt` · `/favicon.ico` 모두 200 확인 |
