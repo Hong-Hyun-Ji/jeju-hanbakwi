@@ -374,7 +374,7 @@ def architecture():
         if i < 2:
             text(s, x + 3.5, 2.55, 0.8, 0.5, "→", 28, True, RED, PP_ALIGN.CENTER)
     text(s, 4.9, 4.05, 3.6, 0.35, "챗봇 · 관리자 AI 는 서버가 Gemini 를 대신 부름", 14, False, MUTED, PP_ALIGN.CENTER)
-    ops = [("배포", "GitHub 에 올리면 Vercel 이 자동 배포"), ("검사", "GitHub Actions CI 가 테스트를 통과해야 배포"), ("테스트", "서버 117 · 웹 159 · 앱 175")]
+    ops = [("배포", "배포 표시를 붙인 커밋만 Vercel 이 배포"), ("검사", "GitHub Actions CI 가 테스트를 통과해야 배포"), ("테스트", "서버 117 · 웹 159 · 앱 175")]
     for i, (head, body) in enumerate(ops):
         x = 0.6 + i * 4.1
         text(s, x, 4.65, 3.8, 0.4, head, 18, True, INK)
@@ -405,7 +405,7 @@ def challenges():
 def built_with_ai():
     s = content_slide("BUILT WITH AI", "AI(Claude Code)와 함께 일한 방식")
     steps = [("규칙", "AGENTS.md 에 구조 · 보안 · 문구 규칙"), ("요청", "기능 하나씩 말로 요청"), ("테스트", "단위 · 화면 테스트 작성"),
-             ("실행 확인", "크롬 · 에뮬레이터로 직접 눌러 봄"), ("기록 · 배포", "CHECKLIST 갱신 → 푸시 → 자동 배포")]
+             ("실행 확인", "크롬 · 에뮬레이터로 직접 눌러 봄"), ("기록 · 배포", "CHECKLIST 갱신 → 푸시 → 표시한 것만 배포")]
     for i, (head, body) in enumerate(steps):
         x = 0.6 + i * 2.45
         rect(s, x, 1.9, 2.2, 2.0, PAPER, LINE)

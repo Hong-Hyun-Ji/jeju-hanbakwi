@@ -21,7 +21,8 @@
 | GitHub | https://github.com/Hong-Hyun-Ji/jeju-hanbakwi |
 | 발표 영상 (2분 50초, 기능 · 구조 설명) | https://github.com/Hong-Hyun-Ji/jeju-hanbakwi/blob/my-jeju/portfolio/tamra_talk%28new1%29.mp4 |
 | 소개 영상 (2분 21초, 웹을 직접 조작) | https://github.com/Hong-Hyun-Ji/jeju-hanbakwi/blob/my-jeju/portfolio/tamra_intro%28new3%29.mp4 |
-| 발표 PPT · 포트폴리오 PDF · 대본 | https://github.com/Hong-Hyun-Ji/jeju-hanbakwi/tree/my-jeju/portfolio |
+| 요약 PPT 7장 (PDF) | https://github.com/Hong-Hyun-Ji/jeju-hanbakwi/blob/my-jeju/portfolio/tamra_portfolio_short%28new1%29.pdf |
+| 발표 PPT 22장 · 포트폴리오 PDF · 대본 | https://github.com/Hong-Hyun-Ji/jeju-hanbakwi/tree/my-jeju/portfolio |
 
 ---
 

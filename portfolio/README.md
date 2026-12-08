@@ -4,6 +4,7 @@
 |---|---|
 | [tamra_portfolio(new3).pdf](tamra_portfolio%28new3%29.pdf) | 포트폴리오 문서 26쪽(기능 한눈에 · 퀴즈 · 관리자 기능 쪽 추가) — 도감 검색 · 커서 방식 API · 관리자 주소 · 관리자 AI 글 추가 |
 | [tamra_portfolio(new4).pptx](tamra_portfolio%28new4%29.pptx) | **발표용 슬라이드 새 판 22장** — 흰 바탕 한 틀로 통일(어두운 장은 표지 · 마지막 장만), 웹 메뉴 8개를 장마다 확대한 화면 + 번호 표시 + 설명 3가지로 소개, 정보 정확성(출처 · 그림 · 확정 전) 장, 발표자 노트(3분 대본) · 마지막 장 QR. 대본은 [tamra_script(new4).md](tamra_script%28new4%29.md), 발표 뒤 질문 대비는 [tamra_qna.md](tamra_qna.md), 노션에 붙여 넣을 한 장은 [tamra_notion_page.md](tamra_notion_page.md) |
+| [tamra_portfolio_short(new1).pptx](tamra_portfolio_short%28new1%29.pptx) · [PDF](tamra_portfolio_short%28new1%29.pdf) | **요약판 7장** — 22장 판에서 뽑음(한 줄 소개 · 풀려는 문제 · 시연 화면 · 구조 · 내가 한 일 · 막힌 것과 해결 · 다음 계획). 노션에 올리거나 짧게 발표할 때 |
 | [tamra_portfolio_slides(new4).pdf](tamra_portfolio_slides%28new4%29.pdf) | 위 새 PPT 를 PowerPoint 로 내보낸 PDF(22쪽) |
 | [tamra_intro(new3).mp4](tamra_intro%28new3%29.mp4) | **소개 영상(3분 발표용) 2분 21초** (제주어 인사 포함) — 나이 확인 · 역사 · 도감 · **도감 검색** · 번역 · 술 빚기 체험 · 개인정보 동의 · 챗봇 · **관리자 AI** · 마무리 |
 | [tamra_talk(new1).mp4](tamra_talk%28new1%29.mp4) | **발표 영상 2분 50초** — PPT 슬라이드 17장을 화면으로, 기능 · 구조 설명을 음성 해설(edge-tts)과 자막(Noto Sans KR 굵은체)으로 붙임. 3분 이내 |
