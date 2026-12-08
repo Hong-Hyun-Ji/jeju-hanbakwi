@@ -41,7 +41,7 @@
 | 1 | 포트폴리오 (PDF 26쪽, 개요 · 아키텍처 · 유스케이스 · 기능/화면 명세 · DB · API · 테스트 · 배포) | [portfolio/tamra_portfolio(new3).pdf](portfolio/tamra_portfolio%28new3%29.pdf) |
 | 2 | 포트폴리오 PPT (22장, 발표용 새 판) | [portfolio/tamra_portfolio(new4).pptx](portfolio/tamra_portfolio%28new4%29.pptx) · PDF로 내보낸 것 [portfolio/tamra_portfolio_slides(new4).pdf](portfolio/tamra_portfolio_slides%28new4%29.pdf) · 3분 발표 대본 [portfolio/tamra_script(new4).md](portfolio/tamra_script%28new4%29.md) · 예상 질문 [portfolio/tamra_qna.md](portfolio/tamra_qna.md) · 노션용 한 장 [portfolio/tamra_notion_page.md](portfolio/tamra_notion_page.md) |
 | 3 | 소개 영상 (2분 21초, 배포한 웹을 직접 조작하며 음성 해설 — 도감 검색 · 번역 · 술 빚기 · 개인정보 동의 · 챗봇 "아라" · 관리자 AI 포함) | [portfolio/tamra_intro(new3).mp4](portfolio/tamra_intro%28new3%29.mp4) |
-| 4 | Vercel 배포 주소 | 웹 <https://tamra-aragil-brewery.vercel.app> · 서버 <https://tamra-aragil-api.vercel.app/docs> |
+| 4 | Vercel 배포 주소 | 웹 <https://tamra-aragil-brewery.vercel.app> · 서버 <https://tamra-aragil-api.vercel.app/liquors> (도감 데이터, 주소 설명 화면 `/docs` 는 보안상 배포에서 닫음) |
 | 5 | 배포 주소 QR 코드 (웹으로 갑니다) | [portfolio/qr_web.png](portfolio/qr_web.png) |
 
 <img src="portfolio/qr_web.png" alt="탐라아라길 양조장 웹으로 가는 QR 코드" width="180">
