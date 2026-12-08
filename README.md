@@ -14,10 +14,17 @@
 [supabase/build_liquors.py]  jeju_liquors.json → seed_liquors.sql (DB 에 넣을 SQL 만들기)
 ```
 
+### 화면
+
+| 도감 (종류 탭 · 검색 · 출처 링크) | 술 빚기 체험 (고른 대로 다른 술) | 챗봇 "아라" |
+|---|---|---|
+| <img src="portfolio/src/img/z-catalog.jpg" alt="전통주 도감 화면" width="300"> | <img src="portfolio/src/img/z-brew-done.jpg" alt="술 빚기 체험 결과 화면" width="300"> | <img src="portfolio/src/img/w-chat.jpg" alt="챗봇 아라 화면" width="300"> |
+
 ## 목차
 
 1. [제출물 — 포트폴리오 · 영상 · 배포 주소 · QR](#1-제출물--포트폴리오--영상--배포-주소--qr)
 2. [무엇을 만들었나](#2-무엇을-만들었나)
+   - [2-1. 쓴 기술](#2-1-쓴-기술) · [2-2. 내가 한 일 · AI가 한 일](#2-2-내가-한-일--ai가-한-일) · [2-3. 막힌 것과 해결](#2-3-막힌-것과-해결)
 3. [폴더 구조](#3-폴더-구조)
 4. [지키는 규칙](#4-지키는-규칙)
 5. [다시 열었을 때 실행하기 (튜토리얼)](#5-다시-열었을-때-실행하기-튜토리얼)
@@ -32,7 +39,7 @@
 | 번호 | 무엇 | 어디 |
 |---|---|---|
 | 1 | 포트폴리오 (PDF 26쪽, 개요 · 아키텍처 · 유스케이스 · 기능/화면 명세 · DB · API · 테스트 · 배포) | [portfolio/tamra_portfolio(new3).pdf](portfolio/tamra_portfolio%28new3%29.pdf) |
-| 2 | 포트폴리오 PPT (22장, 발표용 새 판) | [portfolio/tamra_portfolio(new4).pptx](portfolio/tamra_portfolio%28new4%29.pptx) · PDF로 내보낸 것 [portfolio/tamra_portfolio_slides(new4).pdf](portfolio/tamra_portfolio_slides%28new4%29.pdf) · 3분 발표 대본 [portfolio/tamra_script(new4).md](portfolio/tamra_script%28new4%29.md) |
+| 2 | 포트폴리오 PPT (22장, 발표용 새 판) | [portfolio/tamra_portfolio(new4).pptx](portfolio/tamra_portfolio%28new4%29.pptx) · PDF로 내보낸 것 [portfolio/tamra_portfolio_slides(new4).pdf](portfolio/tamra_portfolio_slides%28new4%29.pdf) · 3분 발표 대본 [portfolio/tamra_script(new4).md](portfolio/tamra_script%28new4%29.md) · 예상 질문 [portfolio/tamra_qna.md](portfolio/tamra_qna.md) · 노션용 한 장 [portfolio/tamra_notion_page.md](portfolio/tamra_notion_page.md) |
 | 3 | 소개 영상 (2분 21초, 배포한 웹을 직접 조작하며 음성 해설 — 도감 검색 · 번역 · 술 빚기 · 개인정보 동의 · 챗봇 "아라" · 관리자 AI 포함) | [portfolio/tamra_intro(new3).mp4](portfolio/tamra_intro%28new3%29.mp4) |
 | 4 | Vercel 배포 주소 | 웹 <https://tamra-aragil-brewery.vercel.app> · 서버 <https://tamra-aragil-api.vercel.app/docs> |
 | 5 | 배포 주소 QR 코드 (웹으로 갑니다) | [portfolio/qr_web.png](portfolio/qr_web.png) |
@@ -55,6 +62,43 @@
 | 나의 도감 | ✅ `/my` | ✅ | 체험에서 빚은 술을 이 기기에만 모아 보기(최대 30병, 로그인 없음) |
 | 챗봇 "아라" | ✅ | ✅ | 헤드셋 낀 항아리 캐릭터. 도감 · 양조장 소개를 근거로 서버(`POST /chat`)가 AI 에 물어 답함. 처음 쓸 때 동의를 받음 |
 | 개인정보 처리방침 | ✅ `/privacy` | ✅ | 챗봇 글이 외부 AI 로 넘어가는 것에 대한 안내 · 동의 · 철회 (초안, 회사 확인 전) |
+
+## 2-1. 쓴 기술
+
+| 층 | 쓴 것 |
+|---|---|
+| 웹 `brewery/` | Next.js 16 · React 19 · TypeScript · Tailwind CSS 4 · three.js(3D 고소리) |
+| 앱 `app/` | Flutter (Dart 3.9) — 웹과 같은 글 사전 · 같은 규칙 |
+| 서버 `api/` | FastAPI (Python) — `routers → services → repo` 세 층 |
+| DB · 로그인 | Supabase (PostgreSQL, 서버만 비밀 키로 접근) |
+| AI | Google Gemini (챗봇 "아라" · 관리자 AI) — 키는 서버에만 |
+| 배포 · 검사 | Vercel · GitHub Actions (pytest · vitest · flutter test) |
+
+## 2-2. 내가 한 일 · AI가 한 일
+
+AI 코딩 도구(Claude Code)와 함께 만들었습니다. 역할을 나눠서 일했습니다.
+
+| 내가 정하고 확인한 것 | AI(Claude Code)가 한 것 |
+|---|---|
+| 누구를 위한 것인지(19세 이상 관광객)와 화면의 순서(역사 → 도감 → 양조장 → 체험) | 정한 순서대로 화면 · 서버 코드 작성 |
+| 구조 · 보안 · 문구 규칙(`AGENTS.md`) | 규칙을 지키며 기능을 하나씩 구현 |
+| 기능을 하나씩 요청하고, 결과를 크롬 · 에뮬레이터로 직접 눌러 확인 | 단위 테스트 · 화면 테스트 작성 |
+| 사진 저작권 · 확인 안 된 정보를 걸러냄(직접 그린 병 그림, 출처 링크) | 출처 있는 사실만 도감에 넣는 코드 |
+| 무엇을 확인했고 무엇이 남았는지 기록(`docs/CHECKLIST.md`) | 기록 갱신 · 커밋 · 푸시 |
+
+AI 는 그럴듯하게 틀릴 수 있어서, **확인은 사람 몫**으로 두었습니다. 확인하지 못한 것은 ✅ 대신 ⏳ 로 남깁니다.
+
+## 2-3. 막힌 것과 해결
+
+| 막힌 곳 | 어떻게 풀었나 |
+|---|---|
+| 내용이 중구난방 | 관광객이 읽는 순서로 다시 짬 |
+| 메뉴를 눌러도 엉뚱한 곳에 멈춤 | 처음 4초 동안 위치를 다시 맞춤 · 앱은 실제 스크롤 위치로 계산 |
+| 글로는 어려운 증류 원리 | 돌려 보는 3D 고소리 + 속 들여다보기 |
+| 한 번으로 끝나는 체험 | 로그인 없이 모으는 "나의 도감" |
+| 사진 저작권 · 확인 안 된 정보 | 병 그림을 직접 그림 + 출처 링크 + "예시 · 확정 전" 표시 |
+| 웹과 앱, 두 벌 유지 | 글 사전 한 곳 · 같은 규칙 · 같은 테스트 |
+| AI 가 만든 코드 믿기 | `AGENTS.md` 규칙 · 재현 테스트 · 실제 실행 · `CHECKLIST` |
 
 ## 3. 폴더 구조
 
