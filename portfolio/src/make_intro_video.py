@@ -6,12 +6,15 @@
     python portfolio/src/make_intro_video.py http://localhost:3001
 
 필요한 것: pip install playwright edge-tts imageio-ffmpeg, 크롬(설치되어 있어야 함)
+앱 장면(app1~3)은 Flutter 앱을 웹으로 빌드해 휴대폰 틀 안에서 녹화합니다. 미리 만들어 두세요:
+    app  : flutter build web --release --base-href /app/ --dart-define=API_URL=http://localhost:8010  (app/ 에서)
+           결과 폴더를 tmp_video/app_site/app 로 복사하고 index.html(휴대폰 틀)과 함께 python -m http.server 3012
 관리자 장면(admin)은 배포 서버의 도감을 바꾸지 않도록 **내 컴퓨터의 서버**에서 녹화합니다. 미리 켜 두세요:
     api  : ADMIN_TOKEN=local-e2e-token 으로 uvicorn 8010 (로컬 DB, GEMINI_API_KEY 는 api/.env)
     web  : NEXT_PUBLIC_API_URL=http://localhost:8010 으로 빌드한 웹을 3011 에서 (npx next start -p 3011)
 주소 · 비밀번호는 환경변수 VIDEO_ADMIN_WEB · VIDEO_ADMIN_API · VIDEO_ADMIN_PW 로 바꿀 수 있습니다.
 (비밀번호는 로컬 시험용 임시 값이며 배포 서버의 값이 아닙니다. 녹화가 끝나면 만든 시연용 술은 지웁니다.)
-결과: tmp_video/tamra_intro(new3).mp4  (작업 파일은 tmp_video/work/). 마음에 들면 portfolio/ 로 옮깁니다.
+결과: tmp_video/tamra_intro(new4).mp4  (작업 파일은 tmp_video/work/). 마음에 들면 portfolio/ 로 옮깁니다.
 """
 import asyncio
 import json
@@ -32,7 +35,8 @@ from playwright.sync_api import sync_playwright
 WEB = (sys.argv[1] if len(sys.argv) > 1 else "https://tamra-aragil-brewery.vercel.app").rstrip("/")
 ROOT = Path(__file__).resolve().parent.parent.parent
 WORK = ROOT / "tmp_video" / "work"
-OUT = ROOT / "tmp_video" / "tamra_intro(new3).mp4"
+OUT = ROOT / "tmp_video" / "tamra_intro(new4).mp4"
+APP_WRAP = os.environ.get("VIDEO_APP_WRAP", "http://localhost:3012/")  # 휴대폰 틀 안에 Flutter 웹 앱을 넣은 쪽(tmp_video/app_site)
 VOICE = "ko-KR-SunHiNeural"
 W, H = 1280, 720
 FFMPEG = imageio_ffmpeg.get_ffmpeg_exe()
@@ -54,11 +58,15 @@ SCENES = [
     ("consent", "궁금한 건 항아리 캐릭터 아라에게 물어보세요. 질문이 외부 인공지능으로 전달되기 때문에, 처음에는 개인정보 동의를 먼저 받습니다."),
     ("chat", "동의하면 제주어 인사 혼저 옵서예로 맞이하고, 도감을 근거로 바로 답합니다. 근거 없는 건 지어내지 않고 문의로 안내해요."),
     ("admin", "운영자는 관리자 화면에서 사람이 일일이 고치지 않고, 인공지능에게 말로 시킵니다. 인공지능은 제안만 하고, 사람이 확인해 체크한 것만 도감에 반영돼요."),
+    ("app1", "같은 기능을 휴대폰 앱으로도 만들었습니다. 웹과 같은 서버와 글 사전을 쓰기 때문에, 역사 연표가 그대로 나옵니다."),
+    ("app2", "도감은 종류 탭으로 나눠 보고, 고소리 증류 원리도 앱에서 볼 수 있어요."),
+    ("app3", "챗봇 아라도 앱에 있습니다. 처음에는 개인정보 동의를 받고, 같은 서버에서 도감을 근거로 답합니다."),
     ("outro", "웹과 앱은 같은 서버를 쓰고, 코드는 깃허브에 공개했습니다. 제주 술, 이제 한 번 빚어 보세요."),
 ]
 
 CAPTION_JS = """
 (() => {
+  if (window.top !== window) return;  // 휴대폰 틀 안의 앱(iframe)에는 자막을 붙이지 않음
   const show = () => {
     let text = ''; try { text = sessionStorage.getItem('cap') || ''; } catch (e) { return; }
     let el = document.getElementById('__cap');
@@ -72,6 +80,10 @@ CAPTION_JS = """
     }
     let top = false; try { top = sessionStorage.getItem('captop') === '1'; } catch (e) {}
     el.style.top = top ? '64px' : 'auto'; el.style.bottom = top ? 'auto' : '22px';
+    if (location.port === '3012') {  // 앱 장면: 왼쪽 아래에 두어 휴대폰을 가리지 않게
+      el.style.left = '90px'; el.style.right = 'auto'; el.style.top = 'auto'; el.style.bottom = '120px';
+      el.style.transform = 'none'; el.style.maxWidth = '520px'; el.style.textAlign = 'left';
+    }
     el.textContent = text;
     el.style.display = text ? 'block' : 'none';
   };
@@ -236,6 +248,14 @@ def record(lengths):
         page.keyboard.press("Enter")
         page.wait_for_selector("[role=log] p:has-text('아라가 생각')", state="detached", timeout=40000)
         page.wait_for_timeout(1200)
+        for _ in range(2):  # 서버가 잠깐 실패하면 다시 시도(오류 화면이 영상에 남지 않게)
+            if not page.get_by_text("답을 가져오지 못했어요").count():
+                break
+            page.get_by_role("button", name="다시 시도").click()
+            page.wait_for_selector("[role=log] p:has-text('아라가 생각')", state="detached", timeout=40000)
+            page.wait_for_timeout(1200)
+        if page.get_by_text("답을 가져오지 못했어요").count():
+            raise RuntimeError("챗봇이 답하지 못했습니다. 서버를 확인한 뒤 다시 녹화하세요.")
         hold(end)
 
         # 8-2. 관리자 — 내 컴퓨터의 서버에서(배포 도감을 건드리지 않음), AI 에게 말로 시키고 사람이 체크해 반영
@@ -253,6 +273,47 @@ def record(lengths):
         page.wait_for_timeout(2500)
         page.get_by_role("button", name=re.compile("도감에 반영")).click()
         page.wait_for_selector("text=반영 결과", timeout=30000); page.wait_for_timeout(1500)
+        hold(end)
+
+        # 8-3. 앱 — Flutter 웹 앱을 휴대폰 틀 안에서(웹과 같은 서버, 접근성 모드를 켜서 이름으로 누름)
+        def rx(label):  # Flutter 접근성 글자 사이에 보이지 않는 U+2060 이 끼어 있어 무시하고 찾음
+            return re.compile(r"⁠?".join(r"[\s ]" if c == " " else re.escape(c) for c in label))
+
+        caption("")
+        page.goto(APP_WRAP, wait_until="domcontentloaded")
+        end = begin("app1")
+        app = page.frame_locator("#app")
+        page.wait_for_selector("#app", timeout=15000)
+        app.locator("flt-semantics-placeholder").wait_for(state="attached", timeout=30000)
+        app.locator("flt-semantics-placeholder").evaluate("e => e.click()"); page.wait_for_timeout(1200)
+        app.get_by_role("button", name="예").click(); page.wait_for_timeout(2500)
+        page.mouse.move(858, 380)
+        for _ in range(10):
+            page.mouse.wheel(0, 70); page.wait_for_timeout(120)
+        app.get_by_role("button", name=rx("구역 이동 역사")).click(); page.wait_for_timeout(1500)
+        for _ in range(12):
+            page.mouse.wheel(0, 60); page.wait_for_timeout(120)
+        hold(end)
+
+        end = begin("app2")
+        app.get_by_role("button", name=rx("구역 이동 도감")).click(); page.wait_for_timeout(2200)
+        app.get_by_role("button", name=re.compile(r"^" + r"⁠?".join("증류주") + r"$")).first.click(); page.wait_for_timeout(2000)
+        for _ in range(8):
+            page.mouse.wheel(0, 50); page.wait_for_timeout(130)
+        app.get_by_role("button", name=rx("구역 이동 빚는 법")).click(); page.wait_for_timeout(1800)
+        for _ in range(8):
+            page.mouse.wheel(0, 50); page.wait_for_timeout(130)
+        hold(end)
+
+        end = begin("app3")
+        app.get_by_role("button", name=rx("아라에게 물어보기")).click(); page.wait_for_timeout(2000)
+        app.get_by_role("checkbox").first.click(); page.wait_for_timeout(900)
+        app.get_by_role("button", name=rx("동의하고 시작하기")).click(); page.wait_for_timeout(1800)
+        app.get_by_role("textbox").first.click(); page.keyboard.type("고소리술이 뭐예요?", delay=80)
+        page.wait_for_timeout(400); page.keyboard.press("Enter")
+        page.wait_for_timeout(9000)
+        if app.get_by_text(rx("답을 가져오지 못했어요")).count():
+            raise RuntimeError("앱 챗봇이 답하지 못했습니다. 로컬 서버(8010)를 확인하세요.")
         hold(end)
 
         # 9. 마무리
