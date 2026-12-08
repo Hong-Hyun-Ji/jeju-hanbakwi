@@ -43,6 +43,7 @@
 | 3 | 소개 영상 (2분 21초, 배포한 웹을 직접 조작하며 음성 해설 — 도감 검색 · 번역 · 술 빚기 · 개인정보 동의 · 챗봇 "아라" · 관리자 AI 포함) | [portfolio/tamra_intro(new3).mp4](portfolio/tamra_intro%28new3%29.mp4) |
 | 4 | Vercel 배포 주소 | 웹 <https://tamra-aragil-brewery.vercel.app> · 서버 <https://tamra-aragil-api.vercel.app/liquors> (도감 데이터, 주소 설명 화면 `/docs` 는 보안상 배포에서 닫음) |
 | 5 | 배포 주소 QR 코드 (웹으로 갑니다) | [portfolio/qr_web.png](portfolio/qr_web.png) |
+| 6 | 노션 프로젝트 한 장 (왜 → 무엇을 → 어떻게 → 결과 → 배운 점, 링크 모음) | <https://app.notion.com/p/Notion-2c50634359148181b9c8fa4a4153b3f4> (로그인 없이 열림, 원본 글은 [portfolio/tamra_notion_page.md](portfolio/tamra_notion_page.md)) |
 
 <img src="portfolio/qr_web.png" alt="탐라아라길 양조장 웹으로 가는 QR 코드" width="180">
 
